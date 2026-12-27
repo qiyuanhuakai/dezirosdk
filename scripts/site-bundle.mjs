@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {mkdir,mkdtemp,readFile,rm,writeFile} from 'node:fs/promises';
+import {copyFile,mkdir,mkdtemp,readFile,rm,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {dirname,join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -36,12 +36,13 @@ async function preview(dir,tmp,copy,body){
   await write('index.html');
   return {files:Object.keys(data).length,entry:'index.html#dezirclip',sha256:sha(data['index.html'])};
 }
-const patch=join(kit,'dist','Deziro-Pages-0.2.0-dev.1.patch');
+const patch=join(kit,'dist','Deziro-Pages-0.2.0-dev.2.patch');
 let diff=await read(join(kit,'site/pages.patch'));
-for(const path of ['manual-downloads.json','update-keys.json','update-products.json','scripts/prepare-updates.mjs']){
+for(const path of ['manual-downloads.json','update-keys.json','update-products.json','update-roots/dezirocanvas.json','scripts/prepare-updates.mjs']){
   const text=await read(join(kit,'site',path));
   const lines=text.trimEnd().split('\n');
   diff+='diff --git a/'+path+' b/'+path+'\nnew file mode 100644\n--- /dev/null\n+++ b/'+path+'\n@@ -0,0 +1,'+lines.length+' @@\n'+lines.map(l=>'+'+l+'\n').join('');
+  if(!text.endsWith('\n'))diff+='\\ No newline at end of file\n';
 }
 await mkdir(dirname(patch),{recursive:true});
 await writeFile(patch,diff);
@@ -173,12 +174,15 @@ if(options.source){
       }
     }
     const args=['scripts/prepare-updates.mjs','_site','--static-only'];
+    run(process.execPath,args,3);
+    const registry=JSON.parse(await read(join(tmp,'update-products.json')));
+    assert.deepEqual(registry.products.filter(p=>p.state==='active').map(p=>p.id),['dezirocanvas']);
+    assert.equal(sha(await readFile(join(tmp,'update-roots/dezirocanvas.json'))),'249ff00a582f027657c4fd7d8bdf9e1000eff16363cb627372819db80914c5fc');
+    await copyFile(join(kit,'site/testdata/pending/update-products.json'),join(tmp,'update-products.json'));
     run(process.execPath,args);
     await mkdir(join(tmp,'updates'));
     run(process.execPath,args,3);
     await rm(join(tmp,'updates'),{recursive:true});
-    const registry=JSON.parse(await read(join(tmp,'update-products.json')));
-    registry.products[0].state='active';
     await writeFile(join(tmp,'update-products.json'),JSON.stringify(registry));
     run(process.execPath,args,3);
     if(options.preview)result.preview=await preview(options.preview,tmp,copy,body);

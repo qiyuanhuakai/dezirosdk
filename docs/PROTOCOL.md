@@ -1,6 +1,6 @@
 # 目录校验、信任历史与手动暂存
 
-本页描述 0.2.0-dev.1 的实现。长期设计见 [规范第 4 至 7 节](../Deziro-Native-Spec.md)。客户端和命令行在受信主机上运行，配置目录和信任状态由宿主保护。远端不提供任意脚本、初始根、产品公钥或安装入口。
+本页描述 0.2.0-dev.2 的实现。长期设计见 [规范第 4 至 7 节](../Deziro-Native-Spec.md)。客户端和命令行在受信主机上运行，配置目录和信任状态由宿主保护。远端不提供任意脚本、初始根、产品公钥或安装入口。
 
 ## 离线演练
 
@@ -45,7 +45,7 @@ $LASTEXITCODE
 
 ## v1 兼容目录
 
-[verify.Engine](../sdk/verify/engine.go) 接受 `inspect`、`discover`、`publish`。`verify.Policy` 由调用方提供，绑定产品、仓库、公钥、策略和目标。策略摘要包含版本和排序后的目标。`publish` 遇到单独的 v1 目录只会拒绝或等待证据。
+[verify.Engine](../sdk/verify/engine.go) 接受 `inspect`、`discover`、`publish`。`verify.Policy` 由调用方提供，绑定产品、仓库、公钥、策略和目标。策略摘要包含版本和排序后的目标。`publish` 遇到单独的 v1 目录只会拒绝或等待证据。受信发布会话将 TUF、账本和逐个目标的实物、GitHub 附件与来源证明交给[统一决定](../sdk/verify/publish.go)。
 
 - 目录上限 1 MiB 与 64 条记录。每个信封的 Ed25519 签名覆盖原始 payload。所有记录先验签并校验目标，包含过期和未选中的记录。拒绝重复键、键名别名、歧义字节编码、额外值和重复版本。
 - 完整规范版本使用 `vX.Y.Z` 或正式的预发布形式。稳定通道不选预发布。预览通道按 SemVer 比较预发布编号。改回稳定通道不会降级。已安装版本可以省略 `v`。v1 不接受构建元数据后缀。
@@ -56,7 +56,7 @@ $LASTEXITCODE
 
 ## v2 便携包试点
 
-[trust.Config](../sdk/verify/trust/store.go) 接收宿主提供的 `InitialRoot`、`Policy` 和 `StateDir`。`Load` 从指定文件读取根和策略。`Refresh` 接受已物化的离线包。`RefreshSite` 使用同一验证逻辑，网址固定为 `https://deziro.qiyuaner.moe/updates/v2/<id>/`，拒绝重定向。未向该地址部署目录。
+[trust.Config](../sdk/verify/trust/store.go) 接收宿主提供的 `InitialRoot`、`Policy` 和 `StateDir`。`Load` 从指定文件读取根和策略。`Refresh` 接受已物化的离线包。`RefreshSite` 使用同一验证逻辑，网址固定为 `https://deziro.qiyuaner.moe/updates/v2/<id>/`，拒绝重定向。便携应用的目录由[统一发布流程](RELEASE.md)生成。
 
 | 离线包中的文件 | 相对于该产品网址的对象 | 校验 |
 | --- | --- | --- |

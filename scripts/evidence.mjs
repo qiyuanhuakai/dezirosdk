@@ -74,7 +74,7 @@ assert.deepEqual(client.builds.map(b=>[b.tag,b.revision,b.endpoints,b.publishedS
 ]);
 assert(raw['verification.md'].includes('本次开发验收通过')&&v.steps.every(x=>raw['verification.md'].includes('| '+x.name+' | pass |')));
 assert.equal(raw['discovery-benchmark.txt'].match(/^BenchmarkDiscovery\//gm)?.length,6);
-assert.deepEqual(fixtures,{matched:184,bytes:2709714281,downloaded:0});
+assert.deepEqual(fixtures,{matched:198,bytes:2855677857,downloaded:0});
 assert.equal(registry.products.length,6);
 assert.equal(registry.active,0);
 const gate=data['release-gate'];
@@ -84,7 +84,7 @@ const final=data['clip-v0.3.3'],cutover=data['clip-cutover'];
 for(const result of [native,hosts,menu,clip,final,cutover,registry]){
   assert.equal(result.status,'allow');
   assert.equal(result.code,'OK');
-  assert.equal(result.engineBuild,'0.2.0-dev.1');
+  assert.equal(result.engineBuild,'0.2.0-dev.2');
 }
 assert.equal(native.evidence.length,15);
 assert(native.evidence.every(e=>e.archive?.binary?.size>0&&/^[a-f0-9]{64}$/.test(e.archive.binary.sha256)));

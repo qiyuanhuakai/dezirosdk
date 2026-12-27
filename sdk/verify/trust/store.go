@@ -205,8 +205,12 @@ func (c Config) roots(prev *state, rotations [][]byte, now time.Time, get getter
 		prev.Roots = append(prev.Roots, slices.Clone(raw))
 		// Persist each authenticated rotation even if a later role is invalid.
 		// Revoked keys must not regain authority after a failed refresh.
-		if err := c.save(*prev); err != nil {
-			return nil, err
+		// A publication review is side-effect free. Its state is committed
+		// only by the protected remote compare-and-swap, never by a runner.
+		if c.StateDir != "" {
+			if err := c.save(*prev); err != nil {
+				return nil, err
+			}
 		}
 	}
 	if !now.Before(trusted.Root.Signed.Expires) {

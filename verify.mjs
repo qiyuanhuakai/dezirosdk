@@ -182,14 +182,16 @@ try {
     return {scope:second.scope,bridge:'identical',conflict:conflict.code,retry:retry.code,rollback:rollback.code};
   });
   await step('Registry and six frozen release samples',()=>{
-    const info=JSON.parse(run(root,dz,['verify','--workspace',root,'--profile','ci','--report',join(build,'registry.json')]));
+    const pending=join(root,'site/testdata/pending');
+    const info=JSON.parse(run(root,dz,['verify','--workspace',pending,'--profile','ci','--report',join(build,'registry.json')]));
     assert.equal(info.products.length,6);
     assert.equal(info.active,0);
-    const release=JSON.parse(run(root,dz,['verify','--workspace',root,'--profile','release','--report',join(build,'release-gate.json')],2));
+    const release=JSON.parse(run(root,dz,['verify','--workspace',pending,'--profile','release','--report',join(build,'release-gate.json')],2));
     assert.equal(release.status,'pending');
     assert.equal(release.code,'NO_TARGET');
-    run(join(root,'site'),process.execPath,[site,'_site','--static-only']);
-    return {registered:info.products.length,approved:info.approved,release:release.status,missing:release.missing};
+    run(pending,process.execPath,[site,'_site','--static-only']);
+    run(join(root,'site'),process.execPath,[site,'_site','--static-only'],3);
+    return {scope:'inactive_regression_fixture',registered:info.products.length,approved:info.approved,release:release.status,missing:release.missing};
   });
   if(flags.website)await step('Website patch and manual-download replay',()=>{
     const r=JSON.parse(run(root,process.execPath,['scripts/site-bundle.mjs','--source',resolve(flags.website)]));
@@ -480,7 +482,7 @@ func TestPublished(t *testing.T) {
     '运行环境为 '+[report.host,report.go,report.node].filter(Boolean).join(' · ')+'。','',
     flags['public-range']?'使用公开的 DezirClip v0.3.3 Windows x64 MyGo 附件实测 HTTPS 续传。其余客户端下载场景使用模拟响应。':'客户端下载场景使用模拟响应。',
     ...(flags['public-clip']?['GitHub CLI 读取了真实公开清单与当前通道，后续验签和索引重建在本地完成。']:[]),
-    flags['clip-previews']?'DezirClip RC1、RC2 各核验 14 份桌面附件，重建预览通道并逐字节比对。':'DezirClip RC1、RC2 只检查随附元数据，未核验本次安装包。',
+    flags['clip-previews']?'DezirClip RC1、RC2、RC3 各核验 14 份桌面附件，重建预览通道并逐字节比对。':'DezirClip RC1、RC2、RC3 只检查随附元数据，未核验本次安装包。',
     '交叉编译和归档检查没有在其他系统上运行程序。安装、自动重启及产品数据恢复仍需宿主验收。','',
     '| 验收项 | 结果 | 耗时 |','| --- | --- | ---: |',
     ...report.steps.map(s=>'| '+s.name+' | '+s.status+' | '+(s.ms/1000).toFixed(1)+' s |'),

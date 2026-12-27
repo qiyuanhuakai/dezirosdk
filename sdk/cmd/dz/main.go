@@ -3,7 +3,6 @@ package main
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"flag"
 	"fmt"
@@ -21,6 +20,7 @@ import (
 )
 
 const usage = `dz verify --workspace DIR [--profile dev|ci|release] [--previous SITE] [--out SITE] [--report FILE]
+dz verify --workspace DIR --profile release [--candidate BUNDLES [--promote EXPECTED_GIT_SHA]] [--report FILE]
 dz verify --catalog FILE --id PRODUCT --public-key BASE64 [--target TARGET --current VERSION [--preview]]
 dz new ID --name NAME [--owner GITHUB_OWNER] [--dest DIR] [--preset desktop] [--dry-run]
 dz pack --project DIR [--target TARGET] [--profile dev|candidate] (--out NEW_DIR | --dry-run)
@@ -149,7 +149,7 @@ func exitStatus(s verify.Status) int {
 	return 3
 }
 func report(out io.Writer, path string, v any) error {
-	b, err := json.MarshalIndent(v, "", "  ")
+	b, err := marshalReport(v)
 	if err != nil {
 		return err
 	}
@@ -168,6 +168,8 @@ func verifyCmd(ctx context.Context, args []string, out, stderr io.Writer) (int, 
 	workspace := f.String("workspace", "", "site or kit root")
 	profile := f.String("profile", "dev", "dev, ci, or release")
 	previous := f.String("previous", "", "last trusted site directory")
+	candidate := f.String("candidate", "", "directory of proposed per-product signed bundles (read-only by default)")
+	promote := f.String("promote", "", "atomically promote candidates against this exact protected Git commit")
 	dest := f.String("out", "", "fresh Pages staging root")
 	check := f.Bool("check-releases", false, "require public GitHub release attachment checks")
 	path := f.String("report", "", "also write the JSON report atomically")
@@ -192,7 +194,7 @@ func verifyCmd(ctx context.Context, args []string, out, stderr io.Writer) (int, 
 		if _, err := os.Stat(filepath.Join(root, "update-products.json")); os.IsNotExist(err) {
 			root = filepath.Join(root, "site")
 		}
-		protected := []string{filepath.Join(root, "update-products.json"), filepath.Join(root, "update-keys.json"), filepath.Join(root, "updates")}
+		protected := []string{filepath.Join(root, "update-products.json"), filepath.Join(root, "update-keys.json"), filepath.Join(root, "update-roots"), filepath.Join(root, "updates"), *candidate}
 		for _, dir := range []string{*previous, *dest} {
 			if dir != "" {
 				protected = append(protected, filepath.Join(dir, "updates"))
@@ -201,7 +203,7 @@ func verifyCmd(ctx context.Context, args []string, out, stderr io.Writer) (int, 
 		if err := protectReport(*path, protected...); err != nil {
 			return 3, err
 		}
-		r, err := site.Build(ctx, site.Options{Root: root, Previous: *previous, Out: *dest, Profile: *profile, Now: now,
+		r, err := site.Build(ctx, site.Options{Root: root, Previous: *previous, Out: *dest, Profile: *profile, Now: now, Candidate: *candidate, Promote: *promote,
 			CheckReleases: *check, Remote: site.GitHub{Token: os.Getenv("GITHUB_TOKEN")}})
 		if err != nil {
 			return 3, err
@@ -209,7 +211,7 @@ func verifyCmd(ctx context.Context, args []string, out, stderr io.Writer) (int, 
 		fmt.Fprintf(stderr, "%s: %d approved, %d retained, %d registered (%s)\n", r.Status, r.Approved, r.Retained, len(r.Products), r.Profile)
 		return exitStatus(r.Status), report(out, *path, r)
 	}
-	if *check || *previous != "" || *dest != "" || (*target == "") != (*current == "") || *preview && *current == "" {
+	if *check || *previous != "" || *dest != "" || *candidate != "" || *promote != "" || (*target == "") != (*current == "") || *preview && *current == "" {
 		return 3, errors.New("invalid catalog flags")
 	}
 	if err := protectReport(*path, *catalog); err != nil {

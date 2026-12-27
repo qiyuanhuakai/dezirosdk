@@ -1,10 +1,72 @@
 {
-  "schema": 1,
-  "engineBuild": "0.2.0-dev.1",
-  "scope": "bridge_release_files",
-  "status": "allow",
+  "appImages": [
+    {
+      "asset": {
+        "name": "DezirClip-MyGo_0.3.3_amd64.AppImage",
+        "size": 31349240,
+        "sha256": "bc194d124dcae562d231cbe2b3d669f85427a0f0884ca5dc21a1058e4808a07a"
+      },
+      "control": {
+        "name": "DezirClip-MyGo_0.3.3_amd64.AppImage.zsync",
+        "size": 107464,
+        "sha256": "59dd35070b87955cb0bad9e9e07055f0cc9de4e76fd1dbc93cd54ebc4e2c6795"
+      },
+      "architecture": "amd64",
+      "route": "gh-releases-zsync|qiyuanhuakai|dezirclip|latest|DezirClip-MyGo_*_amd64.AppImage.zsync",
+      "blockSize": 2048
+    },
+    {
+      "asset": {
+        "name": "DezirClip-MyGo_0.3.3_aarch64.AppImage",
+        "size": 29096456,
+        "sha256": "d967d1561e94809b9b29682825d04fbd4a7b84b06e3c89cbc932cc4cf004bc9f"
+      },
+      "control": {
+        "name": "DezirClip-MyGo_0.3.3_aarch64.AppImage.zsync",
+        "size": 99768,
+        "sha256": "5588f287b43dd94f41672d0ad61dd2f520549b704989ee340f2de9e2403003ae"
+      },
+      "architecture": "arm64",
+      "route": "gh-releases-zsync|qiyuanhuakai|dezirclip|latest|DezirClip-MyGo_*_aarch64.AppImage.zsync",
+      "blockSize": 2048
+    },
+    {
+      "asset": {
+        "name": "DezirClip_0.3.3_amd64.AppImage",
+        "size": 97602040,
+        "sha256": "870093cabfb8a6aa0ce382a34bd6f71e3ebb67af952ca618ed73b8f689c5995f"
+      },
+      "control": {
+        "name": "DezirClip_0.3.3_amd64.AppImage.zsync",
+        "size": 333904,
+        "sha256": "ef2ed6aec4ffc3dc12e4538b9ee91dcdbc8b1c4c95e5fded2eb830df0b0b33d1"
+      },
+      "architecture": "amd64",
+      "route": "zsync|https://github.com/qiyuanhuakai/dezirclip/releases/download/v0.3.3/DezirClip_0.3.3_amd64.AppImage.zsync",
+      "blockSize": 2048
+    },
+    {
+      "asset": {
+        "name": "DezirClip_0.3.3_aarch64.AppImage",
+        "size": 94689800,
+        "sha256": "932aabff79dd342363e3a104caedd77bb046cf3a7c155719ce4a29998318885a"
+      },
+      "control": {
+        "name": "DezirClip_0.3.3_aarch64.AppImage.zsync",
+        "size": 323954,
+        "sha256": "95a1ffc6e4359156f66468a8b0cf267b4d36017561299aaa794c8b56fd8ca452"
+      },
+      "architecture": "arm64",
+      "route": "zsync|https://github.com/qiyuanhuakai/dezirclip/releases/download/v0.3.3/DezirClip_0.3.3_aarch64.AppImage.zsync",
+      "blockSize": 2048
+    }
+  ],
+  "candidateProducts": 52,
+  "channelEntriesVerified": 10,
+  "channelFilesMatched": 2,
+  "cliBinariesInspected": 4,
   "code": "OK",
-  "planSHA256": "6bf1d12d9e9e2c2e67c8fc699416f714617b92153d36245ee3f20b0b91d7cdb4",
+  "engineBuild": "0.2.0-dev.2",
   "evidence": [
     {
       "id": "dezirclip",
@@ -461,81 +523,273 @@
       }
     }
   ],
-  "releaseFilesMatched": 53,
-  "minisignVerified": 18,
-  "cliBinariesInspected": 4,
-  "channelEntriesVerified": 10,
-  "historicalChannelSHA256": "e0e2b70acfef5d5606e036cec3cf671b0f3b250474c1216e77708646ca773a76",
-  "appImages": [
+  "evidenceRefs": [
     {
-      "asset": {
-        "name": "DezirClip-MyGo_0.3.3_amd64.AppImage",
-        "size": 31349240,
-        "sha256": "bc194d124dcae562d231cbe2b3d669f85427a0f0884ca5dc21a1058e4808a07a"
-      },
-      "control": {
-        "name": "DezirClip-MyGo_0.3.3_amd64.AppImage.zsync",
-        "size": 107464,
-        "sha256": "59dd35070b87955cb0bad9e9e07055f0cc9de4e76fd1dbc93cd54ebc4e2c6795"
-      },
-      "architecture": "amd64",
-      "route": "gh-releases-zsync|qiyuanhuakai|dezirclip|latest|DezirClip-MyGo_*_amd64.AppImage.zsync",
-      "blockSize": 2048
+      "kind": "host_inventory",
+      "id": "dezirclip",
+      "version": "v0.3.3",
+      "target": "windows-amd64-setup",
+      "name": "DezirClip-v0.3.3-windows-x64-MyGo-setup.exe",
+      "size": 19050825,
+      "sha256": "d05542d401ce26cc8ae3f597c4479d44e1e0b957fcd8c9b221773c121a3d2407",
+      "source": "bridge_release_files"
     },
     {
-      "asset": {
-        "name": "DezirClip-MyGo_0.3.3_aarch64.AppImage",
-        "size": 29096456,
-        "sha256": "d967d1561e94809b9b29682825d04fbd4a7b84b06e3c89cbc932cc4cf004bc9f"
-      },
-      "control": {
-        "name": "DezirClip-MyGo_0.3.3_aarch64.AppImage.zsync",
-        "size": 99768,
-        "sha256": "5588f287b43dd94f41672d0ad61dd2f520549b704989ee340f2de9e2403003ae"
-      },
-      "architecture": "arm64",
-      "route": "gh-releases-zsync|qiyuanhuakai|dezirclip|latest|DezirClip-MyGo_*_aarch64.AppImage.zsync",
-      "blockSize": 2048
+      "kind": "host_inventory",
+      "id": "dezirclip",
+      "version": "v0.3.3",
+      "target": "windows-arm64-setup",
+      "name": "DezirClip-v0.3.3-windows-arm64-MyGo-setup.exe",
+      "size": 17447396,
+      "sha256": "7846392f2110cf448fe74dc08f5a0c0862b95a1f589cb82bbf53538fedb70fbe",
+      "source": "bridge_release_files"
     },
     {
-      "asset": {
-        "name": "DezirClip_0.3.3_amd64.AppImage",
-        "size": 97602040,
-        "sha256": "870093cabfb8a6aa0ce382a34bd6f71e3ebb67af952ca618ed73b8f689c5995f"
-      },
-      "control": {
-        "name": "DezirClip_0.3.3_amd64.AppImage.zsync",
-        "size": 333904,
-        "sha256": "ef2ed6aec4ffc3dc12e4538b9ee91dcdbc8b1c4c95e5fded2eb830df0b0b33d1"
-      },
-      "architecture": "amd64",
-      "route": "zsync|https://github.com/qiyuanhuakai/dezirclip/releases/download/v0.3.3/DezirClip_0.3.3_amd64.AppImage.zsync",
-      "blockSize": 2048
+      "kind": "host_inventory",
+      "id": "dezirclip",
+      "version": "v0.3.3",
+      "target": "linux-amd64-appimage",
+      "name": "DezirClip-MyGo_0.3.3_amd64.AppImage",
+      "size": 31349240,
+      "sha256": "bc194d124dcae562d231cbe2b3d669f85427a0f0884ca5dc21a1058e4808a07a",
+      "source": "bridge_release_files"
     },
     {
-      "asset": {
-        "name": "DezirClip_0.3.3_aarch64.AppImage",
-        "size": 94689800,
-        "sha256": "932aabff79dd342363e3a104caedd77bb046cf3a7c155719ce4a29998318885a"
-      },
-      "control": {
-        "name": "DezirClip_0.3.3_aarch64.AppImage.zsync",
-        "size": 323954,
-        "sha256": "95a1ffc6e4359156f66468a8b0cf267b4d36017561299aaa794c8b56fd8ca452"
-      },
-      "architecture": "arm64",
-      "route": "zsync|https://github.com/qiyuanhuakai/dezirclip/releases/download/v0.3.3/DezirClip_0.3.3_aarch64.AppImage.zsync",
-      "blockSize": 2048
+      "kind": "host_inventory",
+      "id": "dezirclip",
+      "version": "v0.3.3",
+      "target": "linux-arm64-appimage",
+      "name": "DezirClip-MyGo_0.3.3_aarch64.AppImage",
+      "size": 29096456,
+      "sha256": "d967d1561e94809b9b29682825d04fbd4a7b84b06e3c89cbc932cc4cf004bc9f",
+      "source": "bridge_release_files"
+    },
+    {
+      "kind": "host_inventory",
+      "id": "dezirclip",
+      "version": "v0.3.3",
+      "target": "darwin-amd64-dmg",
+      "name": "DezirClip-MyGo_0.3.3_x86_64.dmg",
+      "size": 18430610,
+      "sha256": "8ee6136c787eb481d292c95bcc7f2751953b614304afb5ed1eeaa86e524f0945",
+      "source": "bridge_release_files"
+    },
+    {
+      "kind": "host_inventory",
+      "id": "dezirclip",
+      "version": "v0.3.3",
+      "target": "darwin-arm64-dmg",
+      "name": "DezirClip-MyGo_0.3.3_aarch64.dmg",
+      "size": 16585892,
+      "sha256": "a8d50f9be8d2df57e1a64684becf9821484d53cc64fcc1bbf9e199ff0d4aa768",
+      "source": "bridge_release_files"
+    },
+    {
+      "kind": "host_inventory",
+      "id": "dezirclip",
+      "version": "v0.3.3",
+      "target": "windows-amd64-setup",
+      "name": "DezirClip_0.3.3_x64-setup.exe",
+      "size": 15850442,
+      "sha256": "bff0bdc5faaf1c5d3a8e8fb949f37083519cfbcfb7879f04593b58bcf9338696",
+      "source": "bridge_release_files"
+    },
+    {
+      "kind": "host_inventory",
+      "id": "dezirclip",
+      "version": "v0.3.3",
+      "target": "windows-arm64-setup",
+      "name": "DezirClip_0.3.3_arm64-setup.exe",
+      "size": 15044166,
+      "sha256": "63d09ad7a8db92a5381cbefbe6382dee96de2fd9505f855b919f12830eee4a13",
+      "source": "bridge_release_files"
+    },
+    {
+      "kind": "host_inventory",
+      "id": "dezirclip",
+      "version": "v0.3.3",
+      "target": "linux-amd64-appimage",
+      "name": "DezirClip_0.3.3_amd64.AppImage",
+      "size": 97602040,
+      "sha256": "870093cabfb8a6aa0ce382a34bd6f71e3ebb67af952ca618ed73b8f689c5995f",
+      "source": "bridge_release_files"
+    },
+    {
+      "kind": "host_inventory",
+      "id": "dezirclip",
+      "version": "v0.3.3",
+      "target": "linux-arm64-appimage",
+      "name": "DezirClip_0.3.3_aarch64.AppImage",
+      "size": 94689800,
+      "sha256": "932aabff79dd342363e3a104caedd77bb046cf3a7c155719ce4a29998318885a",
+      "source": "bridge_release_files"
+    },
+    {
+      "kind": "host_inventory",
+      "id": "dezirclip",
+      "version": "v0.3.3",
+      "target": "linux-amd64-deb",
+      "name": "DezirClip-MyGo_0.3.3_amd64.deb",
+      "size": 22796618,
+      "sha256": "17673febf30f1649417164fd74e7c589f1a4f45ff57b0ca073910cdee9093cd6",
+      "source": "bridge_release_files"
+    },
+    {
+      "kind": "host_inventory",
+      "id": "dezirclip",
+      "version": "v0.3.3",
+      "target": "linux-arm64-deb",
+      "name": "DezirClip-MyGo_0.3.3_arm64.deb",
+      "size": 21006588,
+      "sha256": "72564740fabe7a44447faa0d1c717b73fd4aeecd5d0a7498a2ddd378dd6f9f1a",
+      "source": "bridge_release_files"
+    },
+    {
+      "kind": "host_inventory",
+      "id": "dezirclip",
+      "version": "v0.3.3",
+      "target": "linux-amd64-rpm",
+      "name": "DezirClip-MyGo-0.3.3-1.x86_64.rpm",
+      "size": 22800414,
+      "sha256": "e4dc90aa3b1239082ce969e284e04b795da024f3f328bf691ae882e4642121d1",
+      "source": "bridge_release_files"
+    },
+    {
+      "kind": "host_inventory",
+      "id": "dezirclip",
+      "version": "v0.3.3",
+      "target": "linux-arm64-rpm",
+      "name": "DezirClip-MyGo-0.3.3-1.aarch64.rpm",
+      "size": 21010296,
+      "sha256": "3c72445ec71ab86d53ef5a5f3e2379c6a2190f34d156f268e9702a4905250a6a",
+      "source": "bridge_release_files"
+    },
+    {
+      "kind": "host_inventory",
+      "id": "dezirclip",
+      "version": "v0.3.3",
+      "target": "linux-amd64-managed",
+      "name": "dezirclip-mygo-bin-0.3.3-1-x86_64.pkg.tar.zst",
+      "size": 21771792,
+      "sha256": "7107931cec2ccc51d6dcad79b4f8a97a53885629ba1a058d185b43fe71e1131f",
+      "source": "bridge_release_files"
+    },
+    {
+      "kind": "host_inventory",
+      "id": "dezirclip",
+      "version": "v0.3.3",
+      "target": "linux-amd64-deb",
+      "name": "DezirClip_0.3.3_amd64.deb",
+      "size": 20808974,
+      "sha256": "557940d77a61fc7b6adef2482b4b50722bb404293748352331c2b77c62e61463",
+      "source": "bridge_release_files"
+    },
+    {
+      "kind": "host_inventory",
+      "id": "dezirclip",
+      "version": "v0.3.3",
+      "target": "linux-arm64-deb",
+      "name": "DezirClip_0.3.3_arm64.deb",
+      "size": 19855794,
+      "sha256": "04b571398155326d11e8b084889e48d669f135c5f741b546088caffb0acbcd03",
+      "source": "bridge_release_files"
+    },
+    {
+      "kind": "host_inventory",
+      "id": "dezirclip",
+      "version": "v0.3.3",
+      "target": "linux-amd64-rpm",
+      "name": "DezirClip-0.3.3-1.x86_64.rpm",
+      "size": 20818711,
+      "sha256": "27af0a1ab37a50575b9ef674faef9421f6db54560450ac9cee59a0332f083f59",
+      "source": "bridge_release_files"
+    },
+    {
+      "kind": "host_inventory",
+      "id": "dezirclip",
+      "version": "v0.3.3",
+      "target": "linux-arm64-rpm",
+      "name": "DezirClip-0.3.3-1.aarch64.rpm",
+      "size": 19859999,
+      "sha256": "5098887a77133653f2121319e906845cc852773a9bde9d719d67e098bc849036",
+      "source": "bridge_release_files"
+    },
+    {
+      "kind": "host_inventory",
+      "id": "dezirclip",
+      "version": "v0.3.3",
+      "target": "linux-amd64-managed",
+      "name": "dezirclip-bin-0.3.3-1-x86_64.pkg.tar.zst",
+      "size": 19608347,
+      "sha256": "1c30e1c2624c4bdb7d1812d8b1cc3ddf739326a714af85124ac2294768008630",
+      "source": "bridge_release_files"
+    },
+    {
+      "kind": "host_inventory",
+      "id": "dezirclip",
+      "version": "v0.3.3",
+      "target": "windows-amd64-portable",
+      "name": "dzc-0.3.3-windows-x86_64.zip",
+      "size": 3200497,
+      "sha256": "4bb8f1408c939a2dd58fcc806220ff3c3e555916d97aaab84a7372cead34d0d4",
+      "entry": "dzc.exe",
+      "source": "bridge_release_files"
+    },
+    {
+      "kind": "host_inventory",
+      "id": "dezirclip",
+      "version": "v0.3.3",
+      "target": "windows-arm64-portable",
+      "name": "dzc-0.3.3-windows-aarch64.zip",
+      "size": 2993177,
+      "sha256": "314dc2c77d96bffb142d9323a362733bdfc264a8e08f605f334a9a650bab2b77",
+      "entry": "dzc.exe",
+      "source": "bridge_release_files"
+    },
+    {
+      "kind": "host_inventory",
+      "id": "dezirclip",
+      "version": "v0.3.3",
+      "target": "linux-amd64-portable",
+      "name": "dzc-0.3.3-linux-x86_64.tar.gz",
+      "size": 3608478,
+      "sha256": "3a10969b4d1c9bf84933adc804ffa7dd065c8e980440217bcb3d0f201c1ac3e5",
+      "entry": "dzc",
+      "source": "bridge_release_files"
+    },
+    {
+      "kind": "host_inventory",
+      "id": "dezirclip",
+      "version": "v0.3.3",
+      "target": "linux-arm64-portable",
+      "name": "dzc-0.3.3-linux-aarch64.tar.gz",
+      "size": 3448739,
+      "sha256": "4517c32381c8123d822dd93d77441c74c9c363de2f5a0ae9e9cdad20a1a73c11",
+      "entry": "dzc",
+      "source": "bridge_release_files"
+    },
+    {
+      "kind": "clip_transition",
+      "id": "dezirclip",
+      "version": "v0.3.3",
+      "sha256": "091add179b2c82bc558ed15067971978e0a3382d1d86f25bb370c0a906241138",
+      "revision": "522da9db643d618a04cc9f2bb061d81eed27aae6",
+      "source": "bridge_release_files"
     }
   ],
-  "tag": "v0.3.3",
-  "revision": "522da9db643d618a04cc9f2bb061d81eed27aae6",
-  "releaseID": 498288254,
-  "releaseSHA256": "091add179b2c82bc558ed15067971978e0a3382d1d86f25bb370c0a906241138",
+  "historicalChannelSHA256": "e0e2b70acfef5d5606e036cec3cf671b0f3b250474c1216e77708646ca773a76",
+  "minisignVerified": 18,
   "nativeChannelSHA256": "6b56d242573a0e47355cdfc888954f3f9a3a52257a585084a9bac8440b4278d3",
   "nativeEntriesMatched": 6,
+  "planSHA256": "6bf1d12d9e9e2c2e67c8fc699416f714617b92153d36245ee3f20b0b91d7cdb4",
+  "productionReady": false,
   "releaseFiles": 53,
-  "candidateProducts": 52,
-  "channelFilesMatched": 2,
-  "productionReady": false
+  "releaseFilesMatched": 53,
+  "releaseID": 498288254,
+  "releaseSHA256": "091add179b2c82bc558ed15067971978e0a3382d1d86f25bb370c0a906241138",
+  "revision": "522da9db643d618a04cc9f2bb061d81eed27aae6",
+  "schema": 1,
+  "scope": "bridge_release_files",
+  "status": "allow",
+  "tag": "v0.3.3"
 }

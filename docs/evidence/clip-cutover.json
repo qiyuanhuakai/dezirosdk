@@ -1,10 +1,41 @@
 {
-  "schema": 1,
-  "engineBuild": "0.2.0-dev.1",
-  "scope": "native_cutover_desktop_files",
-  "status": "allow",
+  "appImages": [
+    {
+      "asset": {
+        "name": "DezirClip-MyGo_0.3.3_amd64.AppImage",
+        "size": 31349240,
+        "sha256": "bc194d124dcae562d231cbe2b3d669f85427a0f0884ca5dc21a1058e4808a07a"
+      },
+      "control": {
+        "name": "DezirClip-MyGo_0.3.3_amd64.AppImage.zsync",
+        "size": 107464,
+        "sha256": "59dd35070b87955cb0bad9e9e07055f0cc9de4e76fd1dbc93cd54ebc4e2c6795"
+      },
+      "architecture": "amd64",
+      "route": "gh-releases-zsync|qiyuanhuakai|dezirclip|latest|DezirClip-MyGo_*_amd64.AppImage.zsync",
+      "blockSize": 2048
+    },
+    {
+      "asset": {
+        "name": "DezirClip-MyGo_0.3.3_aarch64.AppImage",
+        "size": 29096456,
+        "sha256": "d967d1561e94809b9b29682825d04fbd4a7b84b06e3c89cbc932cc4cf004bc9f"
+      },
+      "control": {
+        "name": "DezirClip-MyGo_0.3.3_aarch64.AppImage.zsync",
+        "size": 99768,
+        "sha256": "5588f287b43dd94f41672d0ad61dd2f520549b704989ee340f2de9e2403003ae"
+      },
+      "architecture": "arm64",
+      "route": "gh-releases-zsync|qiyuanhuakai|dezirclip|latest|DezirClip-MyGo_*_aarch64.AppImage.zsync",
+      "blockSize": 2048
+    }
+  ],
+  "channelEntriesVerified": 6,
+  "channelValidated": true,
+  "cliBinariesInspected": 0,
   "code": "OK",
-  "planSHA256": "6bf1d12d9e9e2c2e67c8fc699416f714617b92153d36245ee3f20b0b91d7cdb4",
+  "engineBuild": "0.2.0-dev.2",
   "evidence": [
     {
       "id": "dezirclip",
@@ -115,51 +146,89 @@
       "channelPlatform": "darwin-aarch64"
     }
   ],
-  "releaseFilesMatched": 14,
-  "minisignVerified": 6,
-  "cliBinariesInspected": 0,
-  "channelEntriesVerified": 6,
-  "historicalChannelSHA256": "e0e2b70acfef5d5606e036cec3cf671b0f3b250474c1216e77708646ca773a76",
-  "appImages": [
+  "evidenceRefs": [
     {
-      "asset": {
-        "name": "DezirClip-MyGo_0.3.3_amd64.AppImage",
-        "size": 31349240,
-        "sha256": "bc194d124dcae562d231cbe2b3d669f85427a0f0884ca5dc21a1058e4808a07a"
-      },
-      "control": {
-        "name": "DezirClip-MyGo_0.3.3_amd64.AppImage.zsync",
-        "size": 107464,
-        "sha256": "59dd35070b87955cb0bad9e9e07055f0cc9de4e76fd1dbc93cd54ebc4e2c6795"
-      },
-      "architecture": "amd64",
-      "route": "gh-releases-zsync|qiyuanhuakai|dezirclip|latest|DezirClip-MyGo_*_amd64.AppImage.zsync",
-      "blockSize": 2048
+      "kind": "host_inventory",
+      "id": "dezirclip",
+      "version": "v0.3.3",
+      "target": "windows-amd64-setup",
+      "name": "DezirClip-v0.3.3-windows-x64-MyGo-setup.exe",
+      "size": 19050825,
+      "sha256": "d05542d401ce26cc8ae3f597c4479d44e1e0b957fcd8c9b221773c121a3d2407",
+      "source": "native_cutover_desktop_files"
     },
     {
-      "asset": {
-        "name": "DezirClip-MyGo_0.3.3_aarch64.AppImage",
-        "size": 29096456,
-        "sha256": "d967d1561e94809b9b29682825d04fbd4a7b84b06e3c89cbc932cc4cf004bc9f"
-      },
-      "control": {
-        "name": "DezirClip-MyGo_0.3.3_aarch64.AppImage.zsync",
-        "size": 99768,
-        "sha256": "5588f287b43dd94f41672d0ad61dd2f520549b704989ee340f2de9e2403003ae"
-      },
-      "architecture": "arm64",
-      "route": "gh-releases-zsync|qiyuanhuakai|dezirclip|latest|DezirClip-MyGo_*_aarch64.AppImage.zsync",
-      "blockSize": 2048
+      "kind": "host_inventory",
+      "id": "dezirclip",
+      "version": "v0.3.3",
+      "target": "windows-arm64-setup",
+      "name": "DezirClip-v0.3.3-windows-arm64-MyGo-setup.exe",
+      "size": 17447396,
+      "sha256": "7846392f2110cf448fe74dc08f5a0c0862b95a1f589cb82bbf53538fedb70fbe",
+      "source": "native_cutover_desktop_files"
+    },
+    {
+      "kind": "host_inventory",
+      "id": "dezirclip",
+      "version": "v0.3.3",
+      "target": "linux-amd64-appimage",
+      "name": "DezirClip-MyGo_0.3.3_amd64.AppImage",
+      "size": 31349240,
+      "sha256": "bc194d124dcae562d231cbe2b3d669f85427a0f0884ca5dc21a1058e4808a07a",
+      "source": "native_cutover_desktop_files"
+    },
+    {
+      "kind": "host_inventory",
+      "id": "dezirclip",
+      "version": "v0.3.3",
+      "target": "linux-arm64-appimage",
+      "name": "DezirClip-MyGo_0.3.3_aarch64.AppImage",
+      "size": 29096456,
+      "sha256": "d967d1561e94809b9b29682825d04fbd4a7b84b06e3c89cbc932cc4cf004bc9f",
+      "source": "native_cutover_desktop_files"
+    },
+    {
+      "kind": "host_inventory",
+      "id": "dezirclip",
+      "version": "v0.3.3",
+      "target": "darwin-amd64-dmg",
+      "name": "DezirClip-MyGo_0.3.3_x86_64.dmg",
+      "size": 18430610,
+      "sha256": "8ee6136c787eb481d292c95bcc7f2751953b614304afb5ed1eeaa86e524f0945",
+      "source": "native_cutover_desktop_files"
+    },
+    {
+      "kind": "host_inventory",
+      "id": "dezirclip",
+      "version": "v0.3.3",
+      "target": "darwin-arm64-dmg",
+      "name": "DezirClip-MyGo_0.3.3_aarch64.dmg",
+      "size": 16585892,
+      "sha256": "a8d50f9be8d2df57e1a64684becf9821484d53cc64fcc1bbf9e199ff0d4aa768",
+      "source": "native_cutover_desktop_files"
+    },
+    {
+      "kind": "clip_transition",
+      "id": "dezirclip",
+      "version": "v0.3.3",
+      "sha256": "091add179b2c82bc558ed15067971978e0a3382d1d86f25bb370c0a906241138",
+      "source": "native_cutover_desktop_files"
     }
   ],
-  "tag": "v0.3.3",
-  "legacyTag": "v0.3.3",
-  "selectedIndex": "native-stable.json",
+  "historicalChannelSHA256": "e0e2b70acfef5d5606e036cec3cf671b0f3b250474c1216e77708646ca773a76",
   "legacyStablePinned": true,
+  "legacyTag": "v0.3.3",
+  "minisignVerified": 6,
   "nativeStableSHA256": "6b56d242573a0e47355cdfc888954f3f9a3a52257a585084a9bac8440b4278d3",
+  "planSHA256": "6bf1d12d9e9e2c2e67c8fc699416f714617b92153d36245ee3f20b0b91d7cdb4",
   "previewAliasesMatched": 0,
+  "productionReady": false,
+  "releaseFilesMatched": 14,
   "releaseID": 498288254,
   "releaseSHA256": "091add179b2c82bc558ed15067971978e0a3382d1d86f25bb370c0a906241138",
-  "channelValidated": true,
-  "productionReady": false
+  "schema": 1,
+  "scope": "native_cutover_desktop_files",
+  "selectedIndex": "native-stable.json",
+  "status": "allow",
+  "tag": "v0.3.3"
 }

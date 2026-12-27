@@ -14,6 +14,7 @@ import (
 
 type Options struct {
 	Root, Out, Previous, Profile string
+	Candidate, Promote           string
 	Now                          time.Time
 	CheckReleases                bool
 	Remote                       ReleaseSource
@@ -41,6 +42,7 @@ type Report struct {
 	Retained    int           `json:"retained"`
 	Active      int           `json:"active"`
 	Missing     []string      `json:"missing,omitempty"`
+	History     *History      `json:"history,omitempty"`
 }
 
 func evaluate(ctx context.Context, o Options, p registration, root string) (verify.Decision, []byte, error) {
@@ -49,19 +51,14 @@ func evaluate(ctx context.Context, o Options, p registration, root string) (veri
 	if err != nil && !os.IsNotExist(err) && !errors.Is(err, fsx.ErrTooLarge) {
 		return verify.Decision{}, nil, err
 	}
-	action := verify.Inspect
-	if o.Profile == "release" {
-		action = verify.Publish
-	}
-	decision, view, e := (verify.Engine{}).Review(ctx, verify.Request{Action: action, Policy: p.rule, Catalog: b, Now: o.Now})
+	decision, view, e := (verify.Engine{}).Review(ctx, verify.Request{Action: verify.Inspect, Policy: p.rule, Catalog: b, Now: o.Now})
 	if e != nil {
 		return decision, nil, e
 	}
 	if os.IsNotExist(err) {
 		decision.Code = verify.SourceUnavailable
 	}
-	if decision.Status == verify.Allow && (o.CheckReleases || o.Profile == "release") ||
-		decision.Status == verify.Pending && o.CheckReleases {
+	if decision.Status == verify.Allow && o.CheckReleases {
 		if o.Remote == nil {
 			return decision, nil, errors.New("public release source not configured")
 		}
@@ -91,6 +88,12 @@ func Build(ctx context.Context, o Options) (Report, error) {
 	products, err := registry(o.Root)
 	if err != nil {
 		return report, err
+	}
+	if o.Profile == "release" {
+		return publish(ctx, o, products, report)
+	}
+	if o.Candidate != "" || o.Promote != "" {
+		return report, errors.New("production evidence requires the release profile")
 	}
 	files := map[string][]byte{}
 	for _, p := range products {
@@ -133,10 +136,6 @@ func Build(ctx context.Context, o Options) (Report, error) {
 			}
 		}
 		report.Products = append(report.Products, item)
-	}
-	if o.Profile == "release" && report.Active == 0 {
-		report.Status, report.Code = verify.Pending, verify.NoTarget
-		report.Missing = []string{"active_product"}
 	}
 	if o.Out == "" || report.Status != verify.Allow || len(files) == 0 {
 		return report, nil

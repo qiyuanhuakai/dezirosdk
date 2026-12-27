@@ -15,13 +15,14 @@ index ee6ee93..95bd676 100644
          with:
            node-version: '24'
        - name: Prepare site and sync releases
-@@ -28,7 +30,26 @@ jobs:
+@@ -28,7 +30,27 @@ jobs:
            mkdir _site
            cp -r index.html style.css products.js app.js assets .nojekyll CNAME _site/
            node scripts/sync-releases.mjs _site/releases.js
 -      - uses: actions/upload-pages-artifact@v4
 +      - name: Stage authenticated update catalogs
 +        env:
++          GH_TOKEN: ${{ github.token }}
 +          DZ_TAG: ${{ vars.DZ_RELEASE_TAG }}
 +          DZ_SHA: ${{ vars.DZ_LINUX_AMD64_SHA256 }}
 +        shell: bash
@@ -43,7 +44,7 @@ index ee6ee93..95bd676 100644
          with:
            path: _site
    deploy:
-@@ -41,5 +62,5 @@ jobs:
+@@ -41,5 +63,5 @@ jobs:
        name: github-pages
        url: ${{ steps.deployment.outputs.page_url }}
      steps:

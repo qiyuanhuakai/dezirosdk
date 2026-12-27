@@ -1,4 +1,4 @@
-// Rehearse the first two published Native previews without changing an
+// Rehearse pinned Native previews without changing an
 // installed app, a user checkout, a release, or a live channel.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -9,7 +9,9 @@ export const releases=[
   {tag:'v0.4.0-rc.1',id:498751719,release:'9f09fa3f3c9970b0351d50ff0c3eb8fa6ab61b1030e1362e58ef1abc7c4c844f',
    indexID:948166138,index:'2e6fa9c7ab114f30546f65931f226caa0735a8d2133ea615c815425394bf0dee'},
   {tag:'v0.4.0-rc.2',id:499364412,release:'25fc680cd2ee798e08c09aa6104a3694deefbe303c336b79d999ae4d6f990915',
-   indexID:951405445,index:'61a2041278950ef335aed8ad2e33810f041a04acb4318a8f2ec72862186e9c3a'}
+   indexID:951405445,index:'61a2041278950ef335aed8ad2e33810f041a04acb4318a8f2ec72862186e9c3a'},
+  {tag:'v0.4.0-rc.3',id:499698286,release:'275036ddabab12fa6a410aced3f57abc0ea7dd962e9de3a0b4cf2407103ecde6',
+   indexID:953070645,index:'ea32fe462ca9105db0619e95af34b7018c7d697326a81d11b4a33f552ffdff4a'}
 ];
 export const stableNames=['stable.json','preview.json','native-stable.json'];
 export const previewNames=['native-preview.json','DezirClip-MyGo-preview-amd64.AppImage.zsync','DezirClip-MyGo-preview-aarch64.AppImage.zsync'];
@@ -108,9 +110,10 @@ export async function checkPreviews(kit,work,dir,invoke){
       assert.equal(staged.previewAliasesMatched,2);
       assert(!staged.productionReady);
       if(prior){
-        assert.equal(staged.previousPreview.tag,releases[0].tag);
-        assert.equal(staged.previousPreview.inventory.sha256,releases[0].release);
-        assert.equal(staged.previousPreview.index.sha256,releases[0].index);
+        const previous = releases[result.length - 1];
+        assert.equal(staged.previousPreview.tag,previous.tag);
+        assert.equal(staged.previousPreview.inventory.sha256,previous.release);
+        assert.equal(staged.previousPreview.index.sha256,previous.index);
         assert.equal(staged.previousPreview.minisignVerified,6);
         assert.equal(staged.previousPreview.releaseFilesMatched,14);
         summary.previousPreview=staged.previousPreview.tag;

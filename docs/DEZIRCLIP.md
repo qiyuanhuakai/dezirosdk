@@ -1,6 +1,6 @@
 # DezirClip 从双桌面过渡到 MyGo Native
 
-[v0.3.3 已发布](https://github.com/qiyuanhuakai/dezirclip/releases/tag/v0.3.3)，这是最后一版 Tauri。后续桌面只保留 MyGo Native。套件已核对 [v0.4.0-rc.1](https://github.com/qiyuanhuakai/dezirclip/releases/tag/v0.4.0-rc.1) 和 [v0.4.0-rc.2](https://github.com/qiyuanhuakai/dezirclip/releases/tag/v0.4.0-rc.2) 的真实预览制品。v0.4.0 正式版仍使用模拟清单。
+[v0.3.3 已发布](https://github.com/qiyuanhuakai/dezirclip/releases/tag/v0.3.3)，这是最后一版 Tauri。后续桌面只保留 MyGo Native。套件已核对 [v0.4.0-rc.1](https://github.com/qiyuanhuakai/dezirclip/releases/tag/v0.4.0-rc.1)、[v0.4.0-rc.2](https://github.com/qiyuanhuakai/dezirclip/releases/tag/v0.4.0-rc.2) 和 [v0.4.0-rc.3](https://github.com/qiyuanhuakai/dezirclip/releases/tag/v0.4.0-rc.3) 的真实预览制品。v0.4.0 正式版仍使用模拟清单。
 
 ## 用户迁移路径
 
@@ -96,7 +96,7 @@ node scripts/fetch-fixtures.mjs --clip-final build/clip/v0.3.3
 ~~~
 
 - `github.json` 是所选版本的精简清单。只有已公开版本可供取样。`channels/` 只保存当前通道，不复制历史备份、个人资料或临时下载链接。
-- 2026 年 12 月 27 日的[公开回读记录](evidence/verification.json)核对了 53 个 v0.3.3 附件和 6 份生效文件。`stable.json`、[preview.json](../sdk/testdata/clip-v0.3.3/preview.json) 和 `native-stable.json` 与原件一致。另三份是 RC2 的 `native-preview.json` 和两个 AppImage 控制文件。
+- 2026 年 12 月 27 日的[公开回读记录](evidence/verification.json)核对了 53 个 v0.3.3 附件和 6 份生效文件。`stable.json`、[preview.json](../sdk/testdata/clip-v0.3.3/preview.json) 和 `native-stable.json` 与原件一致。另三份是 RC3 的 `native-preview.json` 和两个 AppImage 控制文件。
 - 若前后读取到的发布状态发生变化、存在未完成的索引切换或预览文件不全，命令会放弃保存。`SOURCE_UNAVAILABLE` 时检查本机 `gh` 可用性、访问权限和网络状态。`captured` 只代表取样成功。安装包验签仍须提供本地制品。
 
 ## 检查首次 Native 通道切换
@@ -141,9 +141,9 @@ node scripts/fetch-fixtures.mjs --verify-only --clip-previews build/clip
 node verify.mjs --clip-previews build/clip
 ~~~
 
-[RC1](../sdk/testdata/clip-v0.4.0-rc.1/github.json) 和 [RC2](../sdk/testdata/clip-v0.4.0-rc.2/github.json) 各有 33 项发布记录。脚本核验每版 6 个桌面程序、6 份 Minisign 签名和 2 个 AppImage 控制文件。其余条目只核对元数据和命名，RPM 用 `0.4.0-0.rc.2`，Arch 用 `0.4.0rc2`。不会运行安装包。
+[RC1](../sdk/testdata/clip-v0.4.0-rc.1/github.json)、[RC2](../sdk/testdata/clip-v0.4.0-rc.2/github.json) 和 [RC3](../sdk/testdata/clip-v0.4.0-rc.3/github.json) 各有 33 项发布记录。脚本核验每版 6 个桌面程序、6 份 Minisign 签名和 2 个 AppImage 控制文件。其余条目只核对元数据和命名，RPM 用 `0.4.0-0.rc.2`，Arch 用 `0.4.0rc2`。不会运行安装包。
 
-[回放脚本](../scripts/check-previews.mjs) 用冻结的 v0.3.3 通道生成 RC1，再把 RC1 的清单、索引、制品作为上一版证明生成 RC2。两次均逐字节对比新索引和两个控制文件。缺少上一版证明、回放同版或混入 Tauri 入口会停止。结果在 `Published DezirClip Native previews`。省略 `--clip-previews` 时只检查元数据，`verified` 和 `rebuilt` 均为零。
+[回放脚本](../scripts/check-previews.mjs) 用冻结的 v0.3.3 通道生成 RC1，再依次用上一版的清单、索引及制品生成 RC2 和 RC3。三次均逐字节对比新索引和两个控制文件。缺少上一版证明、回放同版或混入 Tauri 入口会停止。结果在 `Published DezirClip Native previews`。省略 `--clip-previews` 时只检查元数据，`verified` 和 `rebuilt` 均为零。
 
 ## 离线生成 Native 索引
 

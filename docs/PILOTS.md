@@ -2,9 +2,11 @@
 
 DeziroCanvas 是首个手动更新试点。DeziroTransito 复用 MyGo 更新器。两者都保留自己的主窗口、设置、版本号和发布工作流。其他工具可以继续独立发布，后续按需要逐一接入。
 
-在已有 Go 项目中，可用 `go get github.com/qiyuanhuakai/dezirosdk/sdk@v0.2.0-dev.1` 固定开发版 SDK。下文示例使用公开模块路径，原型中的 `github.com/qiyuanhuakai/deziro-update` 仅用于历史复验。试点脚本默认查验当前本地源码，方便比较尚未发布的修改。
+在已有 Go 项目中，可用 `go get github.com/qiyuanhuakai/dezirosdk/sdk@v0.2.0-dev.2` 固定开发版 SDK。下文示例使用公开模块路径，原型中的 `github.com/qiyuanhuakai/deziro-update` 仅用于历史复验。试点脚本默认查验当前本地源码，方便比较尚未发布的修改。
 
-## 本次实测范围
+## 早期试点及回放范围
+
+以下补丁说明适用于接入前的两个基线提交。新的 Canvas 生产路径通过 [dz verify](RELEASE.md) 发布，应用随包嵌入公钥与 TUF 根，用户主动检查更新。缺少信任材料时会阻断下载。
 
 | 项目 | Windows x64 | Ubuntu x64 |
 | --- | --- | --- |
@@ -66,7 +68,7 @@ func CheckCanvas(ctx context.Context, current string) (portable.PublicNotice, er
 }
 ~~~
 
-实际试点用 [`portable.NewManual`](../sdk/portable/manual.go) 统一管理检查、取消和临时下载。上例与下列控制器选一个即可，避免一次点击发出两次检查。
+最初的试点用 [`portable.NewManual`](../sdk/portable/manual.go) 统一管理检查、取消和临时下载。上例与下列控制器选一个即可，避免一次点击发出两次检查。
 
 1. 未配置生产密钥时，`portable.PublicLatest` 提供只读版本提示。只读取产品仓库的公开稳定版。REST 配额为零时可读取同仓库 `releases/latest` 的跳转目标。禁止跟随到其他仓库，也不从响应里取安装包地址。
 2. 受保护的构建可同时嵌入 `main.canvasUpdateKey` 和 `main.canvasUpdateRoot`。前者是产品公钥的标准 Base64，后者是初始可信根 JSON 原始字节的标准 Base64。任一项缺失或损坏都会阻止已配置的签名路径。根轮换和历史状态与下载缓存分开保存。

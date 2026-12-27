@@ -46,7 +46,7 @@ go -C ../my-notes run . -tools
 若希望生成后单独提交应用仓库，可指定公开的 SDK 模块版本。此时 `go.mod` 固定 SDK 依赖，生成器不写 `go.work`，并直接启用 CI。完整预设列表见[根目录说明](../README.md#生成自己的工程)。
 
 ~~~sh
-go -C sdk run ./cmd/dz new sketchpad --name "Sketch Pad" --owner example-team --preset workbench --sdk-version v0.2.0-dev.1 --kit .. --dest ../../sketchpad
+go -C sdk run ./cmd/dz new sketchpad --name "Sketch Pad" --owner example-team --preset workbench --sdk-version v0.2.0-dev.2 --kit .. --dest ../../sketchpad
 go -C ../sketchpad test ./...
 ~~~
 

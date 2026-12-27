@@ -15,6 +15,7 @@ sdk/testdata/hosts/**/SHA256SUMS.txt -text
 sdk/testdata/clip-v0.3.3/*.json -text
 sdk/testdata/clip-v0.4.0-rc.*/*.json -text
 *.zsync binary
+site/update-roots/*.json -text
 adapters/sigstore/testdata/**/SHA256SUMS.txt -text
 adapters/sigstore/testdata/**/*.sigstore.json -text
 adapters/sigstore/roots/*.json -text

@@ -11,6 +11,7 @@ import (
 	"path/filepath"
 	"time"
 
+	"github.com/qiyuanhuakai/dezirosdk/sdk/internal/evidence"
 	"github.com/qiyuanhuakai/dezirosdk/sdk/internal/fsx"
 	"github.com/qiyuanhuakai/dezirosdk/sdk/internal/rehearsal"
 	"github.com/qiyuanhuakai/dezirosdk/sdk/internal/release"
@@ -27,32 +28,33 @@ type Request struct {
 }
 
 type Report struct {
-	Schema          int           `json:"schema"`
-	Engine          string        `json:"engineBuild"`
-	Scope           string        `json:"scope"`
-	ID              string        `json:"id"`
-	Tag             string        `json:"tag"`
-	Current         string        `json:"current"`
-	Preview         bool          `json:"preview"`
-	Status          v.Status      `json:"status"`
-	Code            v.Code        `json:"code"`
-	Matched         int           `json:"archivesMatched"`
-	Unclean         []string      `json:"unclean,omitempty"`
-	Failed          string        `json:"failedTarget,omitempty"`
-	Matrix          string        `json:"matrixSHA256,omitempty"`
-	Public          string        `json:"suppliedSnapshotSHA256,omitempty"`
-	Root            string        `json:"testRootSHA256,omitempty"`
-	Policy          string        `json:"testPolicySHA256,omitempty"`
-	Revision        string        `json:"localRevision,omitempty"`
-	Catalog         string        `json:"catalogSHA256,omitempty"`
-	Until           *time.Time    `json:"validUntil,omitempty"`
-	Retry           bool          `json:"idempotentRetry"`
-	Staged          []Measurement `json:"targets,omitempty"`
-	Cleaned         bool          `json:"temporaryFilesRemoved"`
-	PipeCheck       bool          `json:"pipeCheckRequested"`
-	ResumeCheck     bool          `json:"resumeCheckRequested,omitempty"`
-	Installed       bool          `json:"installed"`
-	ProductionReady bool          `json:"productionReady"`
+	EvidenceRefs    []v.EvidenceRef `json:"evidenceRefs"`
+	Schema          int             `json:"schema"`
+	Engine          string          `json:"engineBuild"`
+	Scope           string          `json:"scope"`
+	ID              string          `json:"id"`
+	Tag             string          `json:"tag"`
+	Current         string          `json:"current"`
+	Preview         bool            `json:"preview"`
+	Status          v.Status        `json:"status"`
+	Code            v.Code          `json:"code"`
+	Matched         int             `json:"archivesMatched"`
+	Unclean         []string        `json:"unclean,omitempty"`
+	Failed          string          `json:"failedTarget,omitempty"`
+	Matrix          string          `json:"matrixSHA256,omitempty"`
+	Public          string          `json:"suppliedSnapshotSHA256,omitempty"`
+	Root            string          `json:"testRootSHA256,omitempty"`
+	Policy          string          `json:"testPolicySHA256,omitempty"`
+	Revision        string          `json:"localRevision,omitempty"`
+	Catalog         string          `json:"catalogSHA256,omitempty"`
+	Until           *time.Time      `json:"validUntil,omitempty"`
+	Retry           bool            `json:"idempotentRetry"`
+	Staged          []Measurement   `json:"targets,omitempty"`
+	Cleaned         bool            `json:"temporaryFilesRemoved"`
+	PipeCheck       bool            `json:"pipeCheckRequested"`
+	ResumeCheck     bool            `json:"resumeCheckRequested,omitempty"`
+	Installed       bool            `json:"installed"`
+	ProductionReady bool            `json:"productionReady"`
 }
 
 type Measurement struct {
@@ -69,7 +71,19 @@ var mismatch = v.Failure{Code: v.TargetMismatch}
 var missing = v.Failure{Code: v.ProofMissing}
 var invalid = v.Failure{Code: v.InvalidSchema}
 
-func Run(ctx context.Context, q Request) (Report, error) {
+func (r Report) references() []v.EvidenceRef {
+	refs := []v.EvidenceRef{}
+	for _, e := range r.Staged {
+		refs = append(refs, v.EvidenceRef{Kind: evidence.Trial, Source: r.Scope, ID: r.ID, Version: r.Tag, Target: e.Target, Entry: e.Entry, Revision: e.Revision, Name: e.Asset.Name, Size: e.Asset.Size, SHA256: e.Asset.SHA256})
+	}
+	if v.ValidDigest(r.Catalog) {
+		refs = append(refs, v.EvidenceRef{Kind: evidence.Snapshot, Source: r.Scope, ID: r.ID, Version: r.Tag, SHA256: r.Catalog})
+	}
+	return refs
+}
+
+func Run(ctx context.Context, q Request) (result Report, failure error) {
+	defer func() { result.EvidenceRefs = result.references() }()
 	r := Report{Schema: 1, Engine: v.Build, Scope: "portable_trial_ephemeral_keys_offline_http", Status: v.Deny, Code: v.InvalidSchema}
 	if !v.ValidID(q.ID) || !v.ValidTag(q.Tag) || !v.ValidVersion(q.Current) || q.Out == "" || q.Artifacts == "" {
 		return r, nil
@@ -94,6 +108,7 @@ func Run(ctx context.Context, q Request) (Report, error) {
 			return err
 		}
 		result := r
+		result.EvidenceRefs = result.references()
 		result.Status, result.Code = v.Allow, v.OK
 		return writeJSON(filepath.Join(tmp, "result.json"), result)
 	})

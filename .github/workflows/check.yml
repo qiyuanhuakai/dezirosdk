@@ -56,6 +56,12 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends libgtk-4-1 xvfb xauth dbus-daemon
+      - name: Read protected publication history from a clean runner
+        if: runner.os == 'Linux' && github.event_name != 'pull_request' && github.repository == 'qiyuanhuakai/dezirosdk'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DZ_TEST_PUBLIC_LEDGER: '1'
+        run: go -C sdk test -v -count=1 -run '^TestProtectedRemote$' ./internal/promotion
       - name: Run Linux window and cross-platform checks
         if: runner.os == 'Linux'
         run: xvfb-run -a -s "-screen 0 1280x900x24 -nolisten tcp" dbus-run-session -- node verify.mjs --full --linux-window

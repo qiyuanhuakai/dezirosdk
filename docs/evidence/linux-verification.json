@@ -7,22 +7,22 @@
       "name": "Local documentation links and previews",
       "status": "pass",
       "result": {
-        "documents": 17,
-        "references": 252,
+        "documents": 18,
+        "references": 272,
         "images": 11
       },
-      "ms": 51
+      "ms": 178
     },
     {
       "name": "Build dz and dzfeed",
       "status": "pass",
-      "result": "dz 0.2.0-dev.1",
-      "ms": 1918
+      "result": "dz 0.2.0-dev.2",
+      "ms": 1895
     },
     {
       "name": "Check dependencies and prime offline module tests",
       "status": "pass",
-      "ms": 583
+      "ms": 271
     },
     {
       "name": "sdk tests, vet and module checks",
@@ -30,33 +30,35 @@
       "result": {
         "race": true,
         "packages": [
-          "ok github.com/qiyuanhuakai/dezirosdk/sdk 1.322s coverage: 75.4% of statements",
-          "ok github.com/qiyuanhuakai/dezirosdk/sdk/cmd/dz 1.736s coverage: 59.6% of statements",
-          "ok github.com/qiyuanhuakai/dezirosdk/sdk/cmd/dzfeed 1.050s coverage: 83.8% of statements",
-          "ok github.com/qiyuanhuakai/dezirosdk/sdk/examples/lab 4.107s coverage: 75.9% of statements",
-          "ok github.com/qiyuanhuakai/dezirosdk/sdk/internal/clipplan 1.048s coverage: 81.4% of statements",
-          "ok github.com/qiyuanhuakai/dezirosdk/sdk/internal/clipprofile 1.012s coverage: 100.0% of statements",
-          "ok github.com/qiyuanhuakai/dezirosdk/sdk/internal/demo 1.737s coverage: 74.1% of statements",
-          "ok github.com/qiyuanhuakai/dezirosdk/sdk/internal/fsx 2.390s coverage: 81.0% of statements",
-          "ok github.com/qiyuanhuakai/dezirosdk/sdk/internal/lifecycle 23.458s coverage: 67.6% of statements",
-          "ok github.com/qiyuanhuakai/dezirosdk/sdk/internal/packaging 3.486s coverage: 67.1% of statements",
-          "ok github.com/qiyuanhuakai/dezirosdk/sdk/internal/project 30.555s coverage: 73.1% of statements",
-          "ok github.com/qiyuanhuakai/dezirosdk/sdk/internal/rehearsal 4.107s coverage: 69.5% of statements",
-          "ok github.com/qiyuanhuakai/dezirosdk/sdk/internal/release 2.319s coverage: 73.3% of statements",
-          "ok github.com/qiyuanhuakai/dezirosdk/sdk/internal/safejson 1.011s coverage: 97.3% of statements",
-          "ok github.com/qiyuanhuakai/dezirosdk/sdk/internal/site 1.053s coverage: 83.8% of statements",
-          "ok github.com/qiyuanhuakai/dezirosdk/sdk/internal/testrepo 1.052s coverage: 72.1% of statements",
-          "ok github.com/qiyuanhuakai/dezirosdk/sdk/internal/trial 1.019s coverage: 29.4% of statements",
-          "ok github.com/qiyuanhuakai/dezirosdk/sdk/mygohttp 1.035s coverage: 90.4% of statements",
-          "ok github.com/qiyuanhuakai/dezirosdk/sdk/portable 2.343s coverage: 64.0% of statements",
-          "ok github.com/qiyuanhuakai/dezirosdk/sdk/scaffold 1.015s coverage: 94.7% of statements",
-          "ok github.com/qiyuanhuakai/dezirosdk/sdk/verify 1.200s coverage: 58.3% of statements",
-          "ok github.com/qiyuanhuakai/dezirosdk/sdk/verify/artifact 10.646s coverage: 70.6% of statements",
-          "ok github.com/qiyuanhuakai/dezirosdk/sdk/verify/clip 1.433s coverage: 92.9% of statements",
-          "ok github.com/qiyuanhuakai/dezirosdk/sdk/verify/trust 13.161s coverage: 81.7% of statements"
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk 2.857s coverage: 75.4% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/cmd/dz 3.803s coverage: 60.5% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/cmd/dzfeed 1.155s coverage: 83.8% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/examples/lab 6.829s coverage: 75.9% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/internal/clipplan 1.209s coverage: 81.4% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/internal/clipprofile 1.056s coverage: 100.0% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/internal/demo 2.369s coverage: 74.1% of statements",
+          " github.com/qiyuanhuakai/dezirosdk/sdk/internal/evidence coverage: 0.0% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/internal/fsx 2.419s coverage: 81.0% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/internal/lifecycle 26.959s coverage: 67.6% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/internal/packaging 5.774s coverage: 67.1% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/internal/project 59.956s coverage: 73.1% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/internal/promotion 2.630s coverage: 35.4% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/internal/rehearsal 9.756s coverage: 69.5% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/internal/release 5.776s coverage: 73.3% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/internal/safejson 1.063s coverage: 97.3% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/internal/site 1.433s coverage: 82.1% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/internal/testrepo 1.384s coverage: 72.1% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/internal/trial 1.103s coverage: 30.4% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/mygohttp 1.225s coverage: 90.4% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/portable 5.081s coverage: 64.0% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/scaffold 1.045s coverage: 94.7% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/verify 1.796s coverage: 50.6% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/verify/artifact 33.540s coverage: 70.6% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/verify/clip 2.559s coverage: 92.9% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/verify/trust 30.447s coverage: 72.7% of statements"
         ]
       },
-      "ms": 39494
+      "ms": 62932
     },
     {
       "name": "starter tests, vet and module checks",
@@ -64,11 +66,11 @@
       "result": {
         "race": true,
         "packages": [
-          "ok example.org/deziro-starter 37.078s coverage: 73.6% of statements",
-          "ok example.org/deziro-starter/internal/app 1.748s coverage: 83.6% of statements"
+          "ok example.org/deziro-starter 98.339s coverage: 73.6% of statements",
+          "ok example.org/deziro-starter/internal/app 2.624s coverage: 83.6% of statements"
         ]
       },
-      "ms": 44202
+      "ms": 105492
     },
     {
       "name": "Sigstore tests, vet and module checks",
@@ -76,11 +78,11 @@
       "result": {
         "race": true,
         "packages": [
-          "ok github.com/qiyuanhuakai/dezirosdk/sdk/adapters/sigstore 2.084s coverage: 83.0% of statements",
-          "ok github.com/qiyuanhuakai/dezirosdk/sdk/adapters/sigstore/cmd/dzproof 1.088s coverage: 78.6% of statements"
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/adapters/sigstore 2.200s coverage: 83.0% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/adapters/sigstore/cmd/dzproof 1.297s coverage: 78.6% of statements"
         ]
       },
-      "ms": 10268
+      "ms": 12040
     },
     {
       "name": "Linux native hidden window, resize, settings and shutdown",
@@ -95,7 +97,7 @@
         "closed": true,
         "quit": true
       },
-      "ms": 2546
+      "ms": 3023
     },
     {
       "name": "Offline v2 demo, restart, rollback and same-size corruption",
@@ -106,7 +108,7 @@
         "tamperedArchive": "DIGEST_MISMATCH",
         "cleanup": true
       },
-      "ms": 200
+      "ms": 280
     },
     {
       "name": "Service startup, concurrent ownership, interruption and verified rollback",
@@ -283,7 +285,7 @@
         "installed": false,
         "productionReady": false
       },
-      "ms": 1126
+      "ms": 2423
     },
     {
       "name": "Local repository rehearsal, conditional commits, v1 bridge and replay",
@@ -295,12 +297,13 @@
         "retry": "CURRENT",
         "rollback": "CATALOG_ROLLBACK"
       },
-      "ms": 141
+      "ms": 229
     },
     {
       "name": "Registry and six frozen release samples",
       "status": "pass",
       "result": {
+        "scope": "inactive_regression_fixture",
         "registered": 6,
         "approved": 0,
         "release": "pending",
@@ -308,14 +311,14 @@
           "active_product"
         ]
       },
-      "ms": 46
+      "ms": 157
     },
     {
       "name": "Website patch and manual-download replay",
       "status": "pass",
       "result": {
         "base": "c7daefd73e2f925cf575491e6c745960878638c7",
-        "patchSHA256": "1ea0eb9e578d5c7469dfd0694e53f34940cd5bbef51e71a1a19496f4cb4edabb",
+        "patchSHA256": "df69bd9ad477c765203e8627a99a55f043480a536d91eab7f50807d04f7c88a9",
         "tested": true,
         "products": 8,
         "links": 33,
@@ -346,7 +349,7 @@
           "bridgeLinkPinned": true
         }
       },
-      "ms": 907
+      "ms": 1464
     },
     {
       "name": "MyGo, manifest proof and Linux package evidence",
@@ -356,7 +359,7 @@
         "systemPackagesRead": 6,
         "scope": "metadata_signatures_and_local_archives"
       },
-      "ms": 10566
+      "ms": 19242
     },
     {
       "name": "DezirClip v0.3.2 and simulated Tauri retirement",
@@ -374,7 +377,7 @@
           "preview": "WAIT_FOR_STABLE"
         }
       },
-      "ms": 3526
+      "ms": 4753
     },
     {
       "name": "DezirClip v0.3.3 final Tauri and Native stable indexes",
@@ -395,7 +398,7 @@
           "modified": 6
         }
       },
-      "ms": 7871
+      "ms": 11463
     },
     {
       "name": "DezirClip cutover from the last Tauri release to Native only",
@@ -426,7 +429,7 @@
           }
         ]
       },
-      "ms": 2983
+      "ms": 4733
     },
     {
       "name": "Published DezirClip Native previews",
@@ -460,9 +463,24 @@
           "previousPreview": "v0.4.0-rc.1",
           "releaseFilesMatched": 14,
           "aliases": 2
+        },
+        {
+          "tag": "v0.4.0-rc.3",
+          "releaseID": 499698286,
+          "releaseSHA256": "275036ddabab12fa6a410aced3f57abc0ea7dd962e9de3a0b4cf2407103ecde6",
+          "nativePreviewSHA256": "ea32fe462ca9105db0619e95af34b7018c7d697326a81d11b4a33f552ffdff4a",
+          "countedAssets": 33,
+          "desktopTargets": 6,
+          "verified": 6,
+          "rebuilt": 3,
+          "legacyPinned": true,
+          "productionReady": false,
+          "previousPreview": "v0.4.0-rc.2",
+          "releaseFilesMatched": 14,
+          "aliases": 2
         }
       ],
-      "ms": 3977
+      "ms": 9335
     },
     {
       "name": "DezirClip migration file check in the desktop guide",
@@ -473,7 +491,7 @@
         "picker": "simulated",
         "verified": true
       },
-      "ms": 3954
+      "ms": 2011
     },
     {
       "name": "DezirClip and Broso host evidence",
@@ -486,7 +504,7 @@
         "cliBinaries": 4,
         "channelEntries": 10
       },
-      "ms": 7308
+      "ms": 14263
     },
     {
       "name": "Menu v0.2.0 Sigstore identity and release set",
@@ -496,17 +514,17 @@
         "signedSubjects": 9,
         "matched": 10
       },
-      "ms": 2874
+      "ms": 3556
     },
     {
       "name": "Signing, renewal, fresh directory, site and release gate",
       "status": "pass",
-      "ms": 259
+      "ms": 326
     },
     {
       "name": "Generated desktop app, offline selection and compatibility entry point",
       "status": "pass",
-      "ms": 12320
+      "ms": 10253
     },
     {
       "name": "Standalone GitHub owner and isolation from Deziro",
@@ -519,7 +537,7 @@
         "siteRegistration": false,
         "deziroUpdates": false
       },
-      "ms": 17674
+      "ms": 11971
     },
     {
       "name": "Generate and test minimal",
@@ -532,7 +550,7 @@
         ],
         "hostRequirements": []
       },
-      "ms": 8587
+      "ms": 3428
     },
     {
       "name": "Generate and test desktop",
@@ -548,7 +566,7 @@
         ],
         "hostRequirements": []
       },
-      "ms": 11611
+      "ms": 7996
     },
     {
       "name": "Generate and test resident",
@@ -569,7 +587,7 @@
           "background-scheduler"
         ]
       },
-      "ms": 13675
+      "ms": 8320
     },
     {
       "name": "Generate and test overlay",
@@ -590,7 +608,7 @@
           "hotkeys"
         ]
       },
-      "ms": 13849
+      "ms": 8473
     },
     {
       "name": "Generate and test workbench",
@@ -611,7 +629,7 @@
           "recovery"
         ]
       },
-      "ms": 12569
+      "ms": 8648
     },
     {
       "name": "Generate and test hybrid",
@@ -632,7 +650,7 @@
           "host-shutdown"
         ]
       },
-      "ms": 11978
+      "ms": 8505
     },
     {
       "name": "Generate and test combined",
@@ -661,7 +679,7 @@
           "host-shutdown"
         ]
       },
-      "ms": 43013
+      "ms": 55913
     },
     {
       "name": "Package a tagged project for six targets and replay a simulated release",
@@ -679,7 +697,7 @@
         "generatedClientReadback": true,
         "generatedStartup": true
       },
-      "ms": 17146
+      "ms": 24400
     },
     {
       "name": "Canvas v0.1.0 frozen archive regression",
@@ -695,7 +713,7 @@
         "trialCode": "PROOF_MISSING",
         "trialOutputCreated": false
       },
-      "ms": 3987
+      "ms": 11572
     },
     {
       "name": "Cross-compile windows/amd64",
@@ -708,7 +726,7 @@
           "combined"
         ]
       },
-      "ms": 5104
+      "ms": 5076
     },
     {
       "name": "Cross-compile windows/arm64",
@@ -721,7 +739,7 @@
           "combined"
         ]
       },
-      "ms": 5045
+      "ms": 6065
     },
     {
       "name": "Cross-compile linux/amd64",
@@ -734,7 +752,7 @@
           "combined"
         ]
       },
-      "ms": 4765
+      "ms": 5810
     },
     {
       "name": "Cross-compile linux/arm64",
@@ -747,7 +765,7 @@
           "combined"
         ]
       },
-      "ms": 5156
+      "ms": 5339
     },
     {
       "name": "Cross-compile darwin/amd64",
@@ -760,7 +778,7 @@
           "combined"
         ]
       },
-      "ms": 5279
+      "ms": 7760
     },
     {
       "name": "Cross-compile darwin/arm64",
@@ -773,11 +791,11 @@
           "combined"
         ]
       },
-      "ms": 5410
+      "ms": 6906
     }
   ],
   "productionReady": false,
-  "startedAt": "2026-12-27T14:51:11.354Z",
+  "startedAt": "2026-12-27T16:45:02.337Z",
   "host": "linux/x64",
   "evidence": {
     "baseline": false,
@@ -805,5 +823,5 @@
   ],
   "go": "go version go1.27.5 linux/amd64",
   "node": "v24.14.1",
-  "finishedAt": "2026-12-27T14:56:53.483Z"
+  "finishedAt": "2026-12-27T16:52:38.911Z"
 }

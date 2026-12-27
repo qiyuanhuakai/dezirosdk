@@ -5,7 +5,7 @@
       "id": "dezirocanvas",
       "repo": "qiyuanhuakai/dezirocanvas",
       "name": "DeziroCanvas",
-      "state": "pending",
+      "state": "active",
       "policy": "portable-v1",
       "targets": [
         "windows-amd64-portable",

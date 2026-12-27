@@ -1,18 +1,117 @@
 {
-  "schema": 1,
-  "engineBuild": "0.2.0-dev.1",
-  "scope": "inventory_and_channel_and_signed_files",
-  "tag": "v0.3.2",
-  "lastTauri": "v0.3.3",
-  "phase": "dual",
-  "status": "allow",
-  "code": "OK",
   "channelSHA256": "770f73b32f9ff9a32e139097f4186e3f37bf6d02a944e361fab07e7b1ed82035",
   "channelValidated": true,
-  "releaseSHA256": "c62d243745e8021d8accaf8d103416b80ba9384645f7b07790e612739ba0be3b",
-  "releaseID": 498217194,
-  "releaseFiles": 49,
-  "releaseValidated": true,
+  "code": "OK",
+  "engineBuild": "0.2.0-dev.2",
+  "evidenceRefs": [
+    {
+      "kind": "clip_transition",
+      "id": "dezirclip",
+      "version": "v0.3.2",
+      "sha256": "c62d243745e8021d8accaf8d103416b80ba9384645f7b07790e612739ba0be3b",
+      "source": "inventory_and_channel_and_signed_files"
+    },
+    {
+      "kind": "artifact_evidence",
+      "id": "dezirclip",
+      "version": "v0.3.2",
+      "target": "windows-amd64-setup",
+      "name": "DezirClip-v0.3.2-windows-x64-MyGo-setup.exe",
+      "size": 19050602,
+      "sha256": "8a3f8296795d0d665433da5eec5bb542508a158bcf241c05dc0389baf0b03c29",
+      "source": "inventory_and_channel_and_signed_files"
+    },
+    {
+      "kind": "artifact_evidence",
+      "id": "dezirclip",
+      "version": "v0.3.2",
+      "target": "windows-arm64-setup",
+      "name": "DezirClip-v0.3.2-windows-arm64-MyGo-setup.exe",
+      "size": 17447493,
+      "sha256": "f01185a500173b673c98945b11efafd4160c1034200c4b8f79a6cc0255f17219",
+      "source": "inventory_and_channel_and_signed_files"
+    },
+    {
+      "kind": "artifact_evidence",
+      "id": "dezirclip",
+      "version": "v0.3.2",
+      "target": "linux-amd64-appimage",
+      "name": "DezirClip-MyGo_0.3.2_amd64.AppImage",
+      "size": 31406584,
+      "sha256": "150579900459a16a27dd70cf3022edf7d378b3d7efd5cf2a1e895f7593ab7fd9",
+      "source": "inventory_and_channel_and_signed_files"
+    },
+    {
+      "kind": "artifact_evidence",
+      "id": "dezirclip",
+      "version": "v0.3.2",
+      "target": "linux-arm64-appimage",
+      "name": "DezirClip-MyGo_0.3.2_aarch64.AppImage",
+      "size": 29092360,
+      "sha256": "9082cfad0767ac75e342d436e1b4aa2b1e86ddd140ccac6a3f1d1de58ba297af",
+      "source": "inventory_and_channel_and_signed_files"
+    },
+    {
+      "kind": "artifact_evidence",
+      "id": "dezirclip",
+      "version": "v0.3.2",
+      "target": "darwin-amd64-dmg",
+      "name": "DezirClip-MyGo_0.3.2_x86_64.dmg",
+      "size": 18431092,
+      "sha256": "7ea1c0858182d4b33e72a0e2be118daef8edc0f61604b944a85e748c41e1e8b5",
+      "source": "inventory_and_channel_and_signed_files"
+    },
+    {
+      "kind": "artifact_evidence",
+      "id": "dezirclip",
+      "version": "v0.3.2",
+      "target": "darwin-arm64-dmg",
+      "name": "DezirClip-MyGo_0.3.2_aarch64.dmg",
+      "size": 16586289,
+      "sha256": "85d97391119a20f196c5acb7cd333d633bd263d3c82a634ae2d7fafa5b880055",
+      "source": "inventory_and_channel_and_signed_files"
+    },
+    {
+      "kind": "artifact_evidence",
+      "id": "dezirclip",
+      "version": "v0.3.2",
+      "target": "windows-amd64-setup",
+      "name": "DezirClip_0.3.2_x64-setup.exe",
+      "size": 15849588,
+      "sha256": "fe2fd5349a4a30a8d9a26bf14a2da087badad2d04f41fcf2a25f03abee5e9acb",
+      "source": "inventory_and_channel_and_signed_files"
+    },
+    {
+      "kind": "artifact_evidence",
+      "id": "dezirclip",
+      "version": "v0.3.2",
+      "target": "windows-arm64-setup",
+      "name": "DezirClip_0.3.2_arm64-setup.exe",
+      "size": 15042497,
+      "sha256": "7ebc9af4b7d167313bad4bf95ebf9b292a248681365245f9bcdf51f90da79211",
+      "source": "inventory_and_channel_and_signed_files"
+    },
+    {
+      "kind": "artifact_evidence",
+      "id": "dezirclip",
+      "version": "v0.3.2",
+      "target": "linux-amd64-appimage",
+      "name": "DezirClip_0.3.2_amd64.AppImage",
+      "size": 97712632,
+      "sha256": "36b10d5d01a1bbad168aeba3d2afd4fe6914282110e65127f5554ef66ac0ba2d",
+      "source": "inventory_and_channel_and_signed_files"
+    },
+    {
+      "kind": "artifact_evidence",
+      "id": "dezirclip",
+      "version": "v0.3.2",
+      "target": "linux-arm64-appimage",
+      "name": "DezirClip_0.3.2_aarch64.AppImage",
+      "size": 94693896,
+      "sha256": "e94a49d05b2f935062f6597c815e183e8eef5f58ca0a0dbe5d70533775a6538a",
+      "source": "inventory_and_channel_and_signed_files"
+    }
+  ],
   "expected": [
     {
       "variant": "mygo",
@@ -125,6 +224,16 @@
       }
     }
   ],
+  "lastTauri": "v0.3.3",
   "minisignVerified": 10,
-  "productionReady": false
+  "phase": "dual",
+  "productionReady": false,
+  "releaseFiles": 49,
+  "releaseID": 498217194,
+  "releaseSHA256": "c62d243745e8021d8accaf8d103416b80ba9384645f7b07790e612739ba0be3b",
+  "releaseValidated": true,
+  "schema": 1,
+  "scope": "inventory_and_channel_and_signed_files",
+  "status": "allow",
+  "tag": "v0.3.2"
 }

@@ -1,6 +1,6 @@
 {
   "base": "c7daefd73e2f925cf575491e6c745960878638c7",
-  "patchSHA256": "1ea0eb9e578d5c7469dfd0694e53f34940cd5bbef51e71a1a19496f4cb4edabb",
+  "patchSHA256": "df69bd9ad477c765203e8627a99a55f043480a536d91eab7f50807d04f7c88a9",
   "tested": true,
   "products": 8,
   "links": 33,
@@ -47,7 +47,7 @@
       "fixture": "v0.8.4"
     }
   ],
-  "checkedAt": "2026-12-27T13:55:23.6803647Z",
   "website": "https://deziro.qiyuaner.moe/releases.js",
+  "checkedAt": "2026-12-27T16:36:20.8563190Z",
   "liveSHA256": "9fe3d8265495bd9fab30696181dbaceea551207eeba55b267855e366d6652e21"
 }

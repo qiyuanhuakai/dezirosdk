@@ -11,7 +11,7 @@ import {checkLifecycleFiles} from './check-lifecycle.mjs';
 
 const {values:o}=parseArgs({options:{smoke:{type:'boolean'},'source-only':{type:'boolean'},rebuild:{type:'boolean'}}});
 const root=dirname(dirname(fileURLToPath(import.meta.url))),dist=join(root,'dist'),build=join(root,'build');
-const version='0.2.0-dev.1',name='Deziro-Native-Kit-'+version;
+const version='0.2.0-dev.2',name='Deziro-Native-Kit-'+version;
 const src=name+'.zip',patch='Deziro-Pages-'+version+'.patch';
 const sums='KIT-SHA256SUMS.txt',linux='dz-linux-amd64';
 const programs=['dz','dzfeed','dzproof','DeziroStarter','DeziroWorkbench'];
@@ -116,7 +116,7 @@ try{
       assert(second.changed&&second.assetsMatched===2&&second.revision!==first.revision);
       assert.equal(rehearse('first',second.revision,1).code,'CATALOG_ROLLBACK');
       assert.equal(rehearse('second',second.revision).status,'no_change');
-      assert.equal(invoke(['verify','--workspace','.','--profile','release'],2).code,'NO_TARGET');
+      assert.equal(invoke(['verify','--workspace','site/testdata/pending','--profile','release'],2).code,'NO_TARGET');
       assert.equal(invoke(['native','--plan','sdk/testdata/native/set.json']).evidence.length,15);
       assert.equal(invoke(['hosts','--plan','sdk/testdata/hosts/set.json']).evidence.length,25);
       assert.equal(invoke(['clip','--tag','v0.4.0','--current','v0.3.3','--target','windows-amd64-setup','--variant','tauri'],2).code,'MANUAL_MIGRATION');

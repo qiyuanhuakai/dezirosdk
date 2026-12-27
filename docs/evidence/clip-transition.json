@@ -3,14 +3,9 @@
   "scope": "client_advice_with_simulated_successor",
   "productionReady": false,
   "last": {
-    "schema": 1,
-    "engineBuild": "0.2.0-dev.1",
-    "scope": "release_plan",
-    "tag": "v0.3.3",
-    "lastTauri": "v0.3.3",
-    "phase": "final-tauri",
-    "status": "allow",
     "code": "OK",
+    "engineBuild": "0.2.0-dev.2",
+    "evidenceRefs": [],
     "expected": [
       {
         "variant": "mygo",
@@ -73,18 +68,19 @@
         "name": "DezirClip_0.3.3_aarch64.AppImage"
       }
     ],
+    "lastTauri": "v0.3.3",
     "minisignVerified": 0,
-    "productionReady": false
+    "phase": "final-tauri",
+    "productionReady": false,
+    "schema": 1,
+    "scope": "release_plan",
+    "status": "allow",
+    "tag": "v0.3.3"
   },
   "next": {
-    "schema": 1,
-    "engineBuild": "0.2.0-dev.1",
-    "scope": "release_plan",
-    "tag": "v0.4.0",
-    "lastTauri": "v0.3.3",
-    "phase": "mygo-only",
-    "status": "allow",
     "code": "OK",
+    "engineBuild": "0.2.0-dev.2",
+    "evidenceRefs": [],
     "expected": [
       {
         "variant": "mygo",
@@ -123,25 +119,24 @@
         "name": "DezirClip-MyGo_0.4.0_aarch64.dmg"
       }
     ],
+    "lastTauri": "v0.3.3",
     "minisignVerified": 0,
-    "productionReady": false
+    "phase": "mygo-only",
+    "productionReady": false,
+    "schema": 1,
+    "scope": "release_plan",
+    "status": "allow",
+    "tag": "v0.4.0"
   },
   "migration": {
-    "schema": 1,
-    "engineBuild": "0.2.0-dev.1",
-    "scope": "release_plan",
-    "tag": "v0.4.0",
-    "lastTauri": "v0.3.3",
-    "phase": "mygo-only",
-    "status": "pending",
-    "code": "MANUAL_MIGRATION",
-    "current": "v0.3.3",
-    "installedVariant": "tauri",
-    "target": "windows-amd64-setup",
     "advice": "manual_migration_to_mygo",
     "clientIndexes": [
       "stable.json"
     ],
+    "code": "MANUAL_MIGRATION",
+    "current": "v0.3.3",
+    "engineBuild": "0.2.0-dev.2",
+    "evidenceRefs": [],
     "expected": [
       {
         "variant": "mygo",
@@ -180,25 +175,26 @@
         "name": "DezirClip-MyGo_0.4.0_aarch64.dmg"
       }
     ],
+    "installedVariant": "tauri",
+    "lastTauri": "v0.3.3",
     "minisignVerified": 0,
-    "productionReady": false
+    "phase": "mygo-only",
+    "productionReady": false,
+    "schema": 1,
+    "scope": "release_plan",
+    "status": "pending",
+    "tag": "v0.4.0",
+    "target": "windows-amd64-setup"
   },
   "retained": {
-    "schema": 1,
-    "engineBuild": "0.2.0-dev.1",
-    "scope": "release_plan",
-    "tag": "v0.4.0",
-    "lastTauri": "v0.3.3",
-    "phase": "mygo-only",
-    "status": "allow",
-    "code": "OK",
-    "current": "v0.3.3",
-    "installedVariant": "mygo",
-    "target": "windows-amd64-setup",
     "advice": "same_desktop_only",
     "clientIndexes": [
       "native-stable.json"
     ],
+    "code": "OK",
+    "current": "v0.3.3",
+    "engineBuild": "0.2.0-dev.2",
+    "evidenceRefs": [],
     "expected": [
       {
         "variant": "mygo",
@@ -237,24 +233,25 @@
         "name": "DezirClip-MyGo_0.4.0_aarch64.dmg"
       }
     ],
+    "installedVariant": "mygo",
+    "lastTauri": "v0.3.3",
     "minisignVerified": 0,
-    "productionReady": false
+    "phase": "mygo-only",
+    "productionReady": false,
+    "schema": 1,
+    "scope": "release_plan",
+    "status": "allow",
+    "tag": "v0.4.0",
+    "target": "windows-amd64-setup"
   },
   "beta": {
-    "schema": 1,
-    "engineBuild": "0.2.0-dev.1",
-    "scope": "release_plan",
-    "tag": "v0.4.0-rc.1",
-    "lastTauri": "v0.3.3",
-    "phase": "mygo-only",
-    "status": "no_change",
-    "code": "WAIT_FOR_STABLE",
-    "current": "v0.3.3",
-    "installedVariant": "tauri",
-    "target": "windows-amd64-setup",
     "clientIndexes": [
       "stable.json"
     ],
+    "code": "WAIT_FOR_STABLE",
+    "current": "v0.3.3",
+    "engineBuild": "0.2.0-dev.2",
+    "evidenceRefs": [],
     "expected": [
       {
         "variant": "mygo",
@@ -293,26 +290,26 @@
         "name": "DezirClip-MyGo_0.4.0-rc.1_aarch64.dmg"
       }
     ],
+    "installedVariant": "tauri",
+    "lastTauri": "v0.3.3",
     "minisignVerified": 0,
-    "productionReady": false
+    "phase": "mygo-only",
+    "productionReady": false,
+    "schema": 1,
+    "scope": "release_plan",
+    "status": "no_change",
+    "tag": "v0.4.0-rc.1",
+    "target": "windows-amd64-setup"
   },
   "early": {
-    "schema": 1,
-    "engineBuild": "0.2.0-dev.1",
-    "scope": "release_plan",
-    "tag": "v0.4.0",
-    "lastTauri": "v0.3.3",
-    "phase": "mygo-only",
-    "status": "pending",
-    "code": "BRIDGE_REQUIRED",
-    "current": "v0.3.2",
-    "installedVariant": "mygo",
-    "target": "windows-amd64-setup",
     "advice": "upgrade_mygo_bridge_first",
-    "requiredBridge": "v0.3.3",
     "clientIndexes": [
       "stable.json"
     ],
+    "code": "BRIDGE_REQUIRED",
+    "current": "v0.3.2",
+    "engineBuild": "0.2.0-dev.2",
+    "evidenceRefs": [],
     "expected": [
       {
         "variant": "mygo",
@@ -351,25 +348,27 @@
         "name": "DezirClip-MyGo_0.4.0_aarch64.dmg"
       }
     ],
+    "installedVariant": "mygo",
+    "lastTauri": "v0.3.3",
     "minisignVerified": 0,
-    "productionReady": false
+    "phase": "mygo-only",
+    "productionReady": false,
+    "requiredBridge": "v0.3.3",
+    "schema": 1,
+    "scope": "release_plan",
+    "status": "pending",
+    "tag": "v0.4.0",
+    "target": "windows-amd64-setup"
   },
   "bridge": {
-    "schema": 1,
-    "engineBuild": "0.2.0-dev.1",
-    "scope": "release_plan",
-    "tag": "v0.3.3",
-    "lastTauri": "v0.3.3",
-    "phase": "final-tauri",
-    "status": "allow",
-    "code": "OK",
-    "current": "v0.3.2",
-    "installedVariant": "mygo",
-    "target": "windows-amd64-setup",
     "advice": "switch_to_native_channels",
     "clientIndexes": [
       "stable.json"
     ],
+    "code": "OK",
+    "current": "v0.3.2",
+    "engineBuild": "0.2.0-dev.2",
+    "evidenceRefs": [],
     "expected": [
       {
         "variant": "mygo",
@@ -432,7 +431,15 @@
         "name": "DezirClip_0.3.3_aarch64.AppImage"
       }
     ],
+    "installedVariant": "mygo",
+    "lastTauri": "v0.3.3",
     "minisignVerified": 0,
-    "productionReady": false
+    "phase": "final-tauri",
+    "productionReady": false,
+    "schema": 1,
+    "scope": "release_plan",
+    "status": "allow",
+    "tag": "v0.3.3",
+    "target": "windows-amd64-setup"
   }
 }

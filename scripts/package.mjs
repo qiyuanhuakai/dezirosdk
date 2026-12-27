@@ -11,7 +11,7 @@ import {notices} from './notices.mjs';
 
 const root=dirname(dirname(fileURLToPath(import.meta.url))),dist=join(root,'dist'),build=join(root,'build');
 const {values:o}=parseArgs({options:{'source-only':{type:'boolean'}}});
-const version='0.2.0-dev.1',kit='Deziro-Native-Kit-'+version,patch='Deziro-Pages-'+version+'.patch';
+const version='0.2.0-dev.2',kit='Deziro-Native-Kit-'+version,patch='Deziro-Pages-'+version+'.patch';
 const env={...process.env,CGO_ENABLED:'0',GOWORK:'off'};
 for(const key of Object.keys(env))if(/^DZ_/i.test(key))delete env[key];
 for(const key of ['GITHUB_TOKEN','GH_TOKEN','DZ_BIN','NODE_OPTIONS','GOOS','GOARCH'])delete env[key];
@@ -59,7 +59,7 @@ try {
     const path=join(root,rel);
     assert(/^[a-zA-Z0-9._+/-]+$/.test(rel)&&relative(root,path).split(sep).join('/')===rel&&
       !/(^|\/)(?:\.git|build|dist|bin|\.env[^/]*|go\.work(?:\.sum)?)(?:$|\/)|\.(?:seed|pem|key|private|trusted\.json|exe|zip|tar\.gz)$/i.test(rel)&&
-      !rel.split('/').includes('..')&&!seen.has(rel.toLowerCase()),'Disallowed path '+rel);
+      !/\.dpapi$/i.test(rel)&&!rel.split('/').includes('..')&&!seen.has(rel.toLowerCase()),'Disallowed path '+rel);
     seen.add(rel.toLowerCase());
     const info=await lstat(path);
     assert(info.isFile()&&info.size<(8<<20),'Invalid input '+rel);

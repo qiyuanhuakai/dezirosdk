@@ -10,6 +10,7 @@
 .env
 .env.*
 *.private
+*.dpapi
 **/.dz-state/
 *.test
 *.exe

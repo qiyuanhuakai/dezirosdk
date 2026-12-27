@@ -11,10 +11,11 @@ import (
 	"time"
 
 	"github.com/qiyuanhuakai/dezirosdk/sdk/internal/clipprofile"
+	"github.com/qiyuanhuakai/dezirosdk/sdk/internal/evidence"
 	"golang.org/x/mod/semver"
 )
 
-const Build = "0.2.0-dev.1"
+const Build = "0.2.0-dev.2"
 const PolicyVersion = "deziro.v1.2"
 
 type Action string
@@ -60,6 +61,7 @@ const (
 	ManualMigration   Code = "MANUAL_MIGRATION"
 	BridgeRequired    Code = "BRIDGE_REQUIRED"
 	SessionStale      Code = "SESSION_STALE"
+	PolicyChanged     Code = "POLICY_CHANGED"
 	Cancelled         Code = "CANCELLED"
 	ConfigError       Code = "CONFIG_ERROR"
 )
@@ -172,6 +174,8 @@ func (p Policy) Digest() string {
 }
 
 type Request struct {
+	// Publication is supplied only by the release pipeline, never a JSON report.
+	Publication     *evidence.Session `json:"-"`
 	Action          Action
 	Policy          Policy
 	Catalog         []byte
@@ -189,15 +193,16 @@ type Subject struct {
 
 // Decision is diagnostic data. It is not a download or installer capability.
 type Decision struct {
-	EngineBuild   string     `json:"engineBuild"`
-	PolicyDigest  string     `json:"policyDigest"`
-	CatalogDigest string     `json:"catalogDigest"`
-	Action        Action     `json:"action"`
-	Status        Status     `json:"status"`
-	Code          Code       `json:"code"`
-	Subject       Subject    `json:"subject"`
-	ValidUntil    *time.Time `json:"validUntil,omitempty"`
-	Missing       []string   `json:"missing,omitempty"`
+	EngineBuild   string        `json:"engineBuild"`
+	PolicyDigest  string        `json:"policyDigest"`
+	CatalogDigest string        `json:"catalogDigest"`
+	Action        Action        `json:"action"`
+	Status        Status        `json:"status"`
+	Code          Code          `json:"code"`
+	Subject       Subject       `json:"subject"`
+	ValidUntil    *time.Time    `json:"validUntil,omitempty"`
+	Missing       []string      `json:"missing,omitempty"`
+	Evidence      []EvidenceRef `json:"evidence,omitempty"`
 }
 type Engine struct{}
 
@@ -362,9 +367,7 @@ func evaluate(ctx context.Context, q Request, view *CatalogView) (Decision, erro
 		return d, nil
 	}
 	if q.Action == Publish {
-		d.Status, d.Code = Pending, ProofMissing
-		d.Missing = []string{"trusted_snapshot", "release_ledger", "artifact_evidence"}
-		return d, nil
+		return publish(q, d, records), nil
 	}
 	d.Status, d.Code = Allow, OK
 	return d, nil

@@ -1,9 +1,6 @@
 {
-  "schema": 1,
-  "engineBuild": "0.2.0-dev.1",
-  "scope": "metadata_signatures_and_local_archives",
-  "status": "allow",
   "code": "OK",
+  "engineBuild": "0.2.0-dev.2",
   "evidence": [
     {
       "id": "deziroslides",
@@ -694,6 +691,368 @@
       }
     }
   ],
+  "evidenceRefs": [
+    {
+      "kind": "native_manifest",
+      "id": "deziroslides",
+      "version": "v0.2.8",
+      "target": "linux-amd64",
+      "sha256": "a23bb89ae13d6f7ba354c08c940351065fed1f31042bfedf94d36a6a6f28f08d",
+      "source": "metadata_signatures_and_local_archives"
+    },
+    {
+      "kind": "artifact_evidence",
+      "id": "deziroslides",
+      "version": "v0.2.8",
+      "target": "linux-amd64",
+      "name": "DeziroSlides-0.2.8-linux-amd64.update",
+      "size": 37205127,
+      "sha256": "c5beab3cb6963723f4277e8a00ee4ed6ff572138861f1b9abbc14f7e8521e347",
+      "revision": "9d670841efe98a8fd924e30a563a7df131ab9c3e",
+      "entry": "DeziroSlides",
+      "source": "metadata_signatures_and_local_archives"
+    },
+    {
+      "kind": "native_manifest",
+      "id": "deziroslides",
+      "version": "v0.2.8",
+      "target": "linux-arm64",
+      "sha256": "2dda57f18e0d4fb99f23b2e598f1988f33799924e8a471ef999438b9bd4edf37",
+      "source": "metadata_signatures_and_local_archives"
+    },
+    {
+      "kind": "artifact_evidence",
+      "id": "deziroslides",
+      "version": "v0.2.8",
+      "target": "linux-arm64",
+      "name": "DeziroSlides-0.2.8-linux-arm64.update",
+      "size": 34002930,
+      "sha256": "98519510d5409fd6fd02acb27cc7fe13c231076f8bc189dd16924fb677ffd146",
+      "revision": "9d670841efe98a8fd924e30a563a7df131ab9c3e",
+      "entry": "DeziroSlides",
+      "source": "metadata_signatures_and_local_archives"
+    },
+    {
+      "kind": "native_manifest",
+      "id": "deziroslides",
+      "version": "v0.2.8",
+      "target": "windows-amd64",
+      "sha256": "53b12f320164dca5badc5873aaab40f5ca98cb766ee0eb200c6051748dc68ca9",
+      "source": "metadata_signatures_and_local_archives"
+    },
+    {
+      "kind": "artifact_evidence",
+      "id": "deziroslides",
+      "version": "v0.2.8",
+      "target": "windows-amd64",
+      "name": "DeziroSlides-0.2.8-windows-amd64.update",
+      "size": 38114627,
+      "sha256": "6ddee449803f14f38e8d2308de6294e2448bcc32505341fcd720c1e1db826b00",
+      "revision": "9d670841efe98a8fd924e30a563a7df131ab9c3e",
+      "entry": "DeziroSlides.exe",
+      "source": "metadata_signatures_and_local_archives"
+    },
+    {
+      "kind": "native_manifest",
+      "id": "deziroslides",
+      "version": "v0.2.8",
+      "target": "windows-arm64",
+      "sha256": "40c77896dc9b008d916dab4cba5f1eb047c57a42460268e452020738a67e163c",
+      "source": "metadata_signatures_and_local_archives"
+    },
+    {
+      "kind": "artifact_evidence",
+      "id": "deziroslides",
+      "version": "v0.2.8",
+      "target": "windows-arm64",
+      "name": "DeziroSlides-0.2.8-windows-arm64.update",
+      "size": 34469536,
+      "sha256": "f093dd6eb3def1007e91bf9aa6ea76991a71d6b2270632fd19662793cca9021e",
+      "revision": "9d670841efe98a8fd924e30a563a7df131ab9c3e",
+      "entry": "DeziroSlides.exe",
+      "source": "metadata_signatures_and_local_archives"
+    },
+    {
+      "kind": "native_manifest",
+      "id": "dezirotransito",
+      "version": "v0.4.10",
+      "target": "darwin-amd64",
+      "sha256": "6dbab241f6470000e515209e7e22704bb31d879ca99dbc6fc614f63a9419d1aa",
+      "source": "metadata_signatures_and_local_archives"
+    },
+    {
+      "kind": "artifact_evidence",
+      "id": "dezirotransito",
+      "version": "v0.4.10",
+      "target": "darwin-amd64",
+      "name": "dezirotransito-0.4.10-darwin-amd64.mygo-update",
+      "size": 14923842,
+      "sha256": "b571ec2ea327963973cbbb0fd559b97cc7b1592b7377cc06b857659d9f7d9540",
+      "revision": "075cf01345cc3b8f84e67c452ebe1948d56a6b8d",
+      "entry": "dezirotransito.app/Contents/MacOS/dezirotransito",
+      "source": "metadata_signatures_and_local_archives"
+    },
+    {
+      "kind": "native_manifest",
+      "id": "dezirotransito",
+      "version": "v0.4.10",
+      "target": "darwin-arm64",
+      "sha256": "94b5dd9c1de6fedc3f6c6c3982bfa913d281b314e47950b379552a3326ad06f4",
+      "source": "metadata_signatures_and_local_archives"
+    },
+    {
+      "kind": "artifact_evidence",
+      "id": "dezirotransito",
+      "version": "v0.4.10",
+      "target": "darwin-arm64",
+      "name": "dezirotransito-0.4.10-darwin-arm64.mygo-update",
+      "size": 13650646,
+      "sha256": "a899307cb386db364c593ce58ce90bf1d2d5415b04d8b15b94294f3e512ef9b6",
+      "revision": "075cf01345cc3b8f84e67c452ebe1948d56a6b8d",
+      "entry": "dezirotransito.app/Contents/MacOS/dezirotransito",
+      "source": "metadata_signatures_and_local_archives"
+    },
+    {
+      "kind": "native_manifest",
+      "id": "dezirotransito",
+      "version": "v0.4.10",
+      "target": "darwin-universal",
+      "sha256": "91082491150db024b81696dfb10899546f4428c352265ea29221071dee2cea93",
+      "source": "metadata_signatures_and_local_archives"
+    },
+    {
+      "kind": "artifact_evidence",
+      "id": "dezirotransito",
+      "version": "v0.4.10",
+      "target": "darwin-universal",
+      "name": "dezirotransito-0.4.10-darwin-universal.mygo-update",
+      "size": 28383070,
+      "sha256": "14ca80c71ad82306bb5e7a2918c9d25e36814cc3626e9b05610aab36883a2b5d",
+      "revision": "075cf01345cc3b8f84e67c452ebe1948d56a6b8d",
+      "entry": "dezirotransito.app/Contents/MacOS/dezirotransito",
+      "source": "metadata_signatures_and_local_archives"
+    },
+    {
+      "kind": "native_manifest",
+      "id": "dezirotransito",
+      "version": "v0.4.10",
+      "target": "linux-amd64",
+      "sha256": "20787169f677c5f4230ef2594b56ed32eb69043d536cb12df2c8a5a855b6dfae",
+      "source": "metadata_signatures_and_local_archives"
+    },
+    {
+      "kind": "artifact_evidence",
+      "id": "dezirotransito",
+      "version": "v0.4.10",
+      "target": "linux-amd64",
+      "name": "dezirotransito-0.4.10-linux-amd64.mygo-update",
+      "size": 14245214,
+      "sha256": "464d42667737a532ca97f6d96737dbfe3d04e17ff2939f02253f2896e9c65c25",
+      "revision": "075cf01345cc3b8f84e67c452ebe1948d56a6b8d",
+      "entry": "dezirotransito",
+      "source": "metadata_signatures_and_local_archives"
+    },
+    {
+      "kind": "artifact_evidence",
+      "id": "dezirotransito",
+      "version": "v0.4.10",
+      "target": "linux-amd64",
+      "name": "dezirotransito-bin-0.4.10-1-x86_64.pkg.tar.zst",
+      "size": 14125801,
+      "sha256": "c0c92c68dba6364187ff454a9290f5ec2bb176f7138832a6ac39c0ebc1e42ae2",
+      "source": "metadata_signatures_and_local_archives"
+    },
+    {
+      "kind": "artifact_evidence",
+      "id": "dezirotransito",
+      "version": "v0.4.10",
+      "target": "linux-amd64",
+      "name": "dezirotransito_0.4.10_amd64.deb",
+      "size": 14314450,
+      "sha256": "81e558f60ab90dd88d2749347e9f7e415ef23f5464b03bfba363f8caad224564",
+      "source": "metadata_signatures_and_local_archives"
+    },
+    {
+      "kind": "artifact_evidence",
+      "id": "dezirotransito",
+      "version": "v0.4.10",
+      "target": "linux-amd64",
+      "name": "dezirotransito-0.4.10-1.x86_64.rpm",
+      "size": 14316389,
+      "sha256": "23ffbad3a0f5d364ac56adbe5739c9232f46465253b74d6642d5973bcd34bcd6",
+      "source": "metadata_signatures_and_local_archives"
+    },
+    {
+      "kind": "native_manifest",
+      "id": "dezirotransito",
+      "version": "v0.4.10",
+      "target": "linux-arm64",
+      "sha256": "aa7b77e4e77f48352543948e4b0bb82778a293979bc1ea505a4e46f086bad1ca",
+      "source": "metadata_signatures_and_local_archives"
+    },
+    {
+      "kind": "artifact_evidence",
+      "id": "dezirotransito",
+      "version": "v0.4.10",
+      "target": "linux-arm64",
+      "name": "dezirotransito-0.4.10-linux-arm64.mygo-update",
+      "size": 13155865,
+      "sha256": "6a21ef01c25577c30b2feb886319fad7925ddacad4cb27173907eed4c1052a0a",
+      "revision": "075cf01345cc3b8f84e67c452ebe1948d56a6b8d",
+      "entry": "dezirotransito",
+      "source": "metadata_signatures_and_local_archives"
+    },
+    {
+      "kind": "artifact_evidence",
+      "id": "dezirotransito",
+      "version": "v0.4.10",
+      "target": "linux-arm64",
+      "name": "dezirotransito-bin-0.4.10-1-aarch64.pkg.tar.zst",
+      "size": 12995460,
+      "sha256": "61778ba0571ea12f962be949b9db88a2b6c1d36fd938e0e185e77d7b08b36e7e",
+      "source": "metadata_signatures_and_local_archives"
+    },
+    {
+      "kind": "artifact_evidence",
+      "id": "dezirotransito",
+      "version": "v0.4.10",
+      "target": "linux-arm64",
+      "name": "dezirotransito_0.4.10_arm64.deb",
+      "size": 13225734,
+      "sha256": "383a12aabc8046cce704ae8d424bcd0bbb63c1219fbe5b0bc76a2b3c8c4dede5",
+      "source": "metadata_signatures_and_local_archives"
+    },
+    {
+      "kind": "artifact_evidence",
+      "id": "dezirotransito",
+      "version": "v0.4.10",
+      "target": "linux-arm64",
+      "name": "dezirotransito-0.4.10-1.aarch64.rpm",
+      "size": 13226859,
+      "sha256": "90543daba31679ec456e275b9088824ce53c44a8d98ac0c8a729ec8e6b2824b3",
+      "source": "metadata_signatures_and_local_archives"
+    },
+    {
+      "kind": "native_manifest",
+      "id": "dezirotransito",
+      "version": "v0.4.10",
+      "target": "windows-amd64",
+      "sha256": "199de64bdbabcf49fa6d14d8eabec4777f47b45c21a1631ae31b4ede8bd7fb62",
+      "source": "metadata_signatures_and_local_archives"
+    },
+    {
+      "kind": "artifact_evidence",
+      "id": "dezirotransito",
+      "version": "v0.4.10",
+      "target": "windows-amd64",
+      "name": "dezirotransito-0.4.10-windows-amd64.mygo-update",
+      "size": 14582406,
+      "sha256": "9585eb572c1fdee759d3522049492d4306bddc112f1d519febb57b275712f337",
+      "revision": "075cf01345cc3b8f84e67c452ebe1948d56a6b8d",
+      "entry": "dezirotransito.exe",
+      "source": "metadata_signatures_and_local_archives"
+    },
+    {
+      "kind": "native_manifest",
+      "id": "dezirotransito",
+      "version": "v0.4.10",
+      "target": "windows-arm64",
+      "sha256": "05680ad60b1ec842f652a79453ae1ce5a07e991bb020f679131802845c6a7604",
+      "source": "metadata_signatures_and_local_archives"
+    },
+    {
+      "kind": "artifact_evidence",
+      "id": "dezirotransito",
+      "version": "v0.4.10",
+      "target": "windows-arm64",
+      "name": "dezirotransito-0.4.10-windows-arm64.mygo-update",
+      "size": 13342820,
+      "sha256": "118c7f55bb0b5ea397f4c73d23e32e5dc35236b2afdcde1b547714611a1737c6",
+      "revision": "075cf01345cc3b8f84e67c452ebe1948d56a6b8d",
+      "entry": "dezirotransito.exe",
+      "source": "metadata_signatures_and_local_archives"
+    },
+    {
+      "kind": "native_manifest",
+      "id": "deziroslides",
+      "version": "v0.3.0",
+      "target": "linux-amd64",
+      "sha256": "5a6ae9751f1d5f34ecbc6c088b647cfff6e77f2d2f447df35a67abd2e8ffc795",
+      "source": "metadata_signatures_and_local_archives"
+    },
+    {
+      "kind": "artifact_evidence",
+      "id": "deziroslides",
+      "version": "v0.3.0",
+      "target": "linux-amd64",
+      "name": "DeziroSlides-0.3.0-linux-amd64.update",
+      "size": 39881248,
+      "sha256": "cabbb9b01d5664a7b244eee3ec8e7b7f0fee7cdc17e0dd84e20936f442c7bf68",
+      "revision": "fb368c3aab1efd494555690250a5493523c0c9dd",
+      "entry": "DeziroSlides",
+      "source": "metadata_signatures_and_local_archives"
+    },
+    {
+      "kind": "native_manifest",
+      "id": "deziroslides",
+      "version": "v0.3.0",
+      "target": "linux-arm64",
+      "sha256": "6eae337dd6e9683fe383afc8cb81adfb40e693d153a7843d6b41928dad68557a",
+      "source": "metadata_signatures_and_local_archives"
+    },
+    {
+      "kind": "artifact_evidence",
+      "id": "deziroslides",
+      "version": "v0.3.0",
+      "target": "linux-arm64",
+      "name": "DeziroSlides-0.3.0-linux-arm64.update",
+      "size": 36528341,
+      "sha256": "c17d2e66b6c0e6533e26f603169e055d9a51504e3d3022bbb01e631252ccc04d",
+      "revision": "fb368c3aab1efd494555690250a5493523c0c9dd",
+      "entry": "DeziroSlides",
+      "source": "metadata_signatures_and_local_archives"
+    },
+    {
+      "kind": "native_manifest",
+      "id": "deziroslides",
+      "version": "v0.3.0",
+      "target": "windows-amd64",
+      "sha256": "1b08117c16dd2bf3db03a893b3bb508784fd0d2b1ff1a25de786ac251fa2c5ee",
+      "source": "metadata_signatures_and_local_archives"
+    },
+    {
+      "kind": "artifact_evidence",
+      "id": "deziroslides",
+      "version": "v0.3.0",
+      "target": "windows-amd64",
+      "name": "DeziroSlides-0.3.0-windows-amd64.update",
+      "size": 40940338,
+      "sha256": "7a1c1340050131ce6182084794c9acfdc1fc22fab009064866dd9fc55d95c8fb",
+      "revision": "fb368c3aab1efd494555690250a5493523c0c9dd",
+      "entry": "DeziroSlides.exe",
+      "source": "metadata_signatures_and_local_archives"
+    },
+    {
+      "kind": "native_manifest",
+      "id": "deziroslides",
+      "version": "v0.3.0",
+      "target": "windows-arm64",
+      "sha256": "ce223d0814ac101345a010b024fc19df3d0f2f4a5798f12781a3d340fd9d44c6",
+      "source": "metadata_signatures_and_local_archives"
+    },
+    {
+      "kind": "artifact_evidence",
+      "id": "deziroslides",
+      "version": "v0.3.0",
+      "target": "windows-arm64",
+      "name": "DeziroSlides-0.3.0-windows-arm64.update",
+      "size": 37072195,
+      "sha256": "829ac2150677e86da5bf528c1cb36905a656452f158df3c020dc0330eabfa8ad",
+      "revision": "fb368c3aab1efd494555690250a5493523c0c9dd",
+      "entry": "DeziroSlides.exe",
+      "source": "metadata_signatures_and_local_archives"
+    }
+  ],
   "routes": [
     {
       "id": "deziroslides",
@@ -809,5 +1168,8 @@
         "windows-arm64"
       ]
     }
-  ]
+  ],
+  "schema": 1,
+  "scope": "metadata_signatures_and_local_archives",
+  "status": "allow"
 }

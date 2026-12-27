@@ -1,4 +1,4 @@
-# Deziro Native Kit · 0.2.0-dev.1
+# Deziro Native Kit · 0.2.0-dev.2
 
 用六种预设创建 MyGo 原生桌面应用，或在现有 Go 项目中单独使用更新 SDK。[Deziro](https://deziro.qiyuaner.moe/) 的命令行工具、更新检查和官网构建共用一套 Go 校验规则。
 
@@ -6,7 +6,7 @@ Six MyGo native desktop templates, the `dz` CLI and a Go SDK for checking update
 
 [下载开发版](https://github.com/qiyuanhuakai/dezirosdk/releases) · [核验 GitHub 签名](docs/VERIFY.md) · [跨平台测试](https://github.com/qiyuanhuakai/dezirosdk/actions/workflows/check.yml) · [开发规范](Deziro-Native-Spec.md)
 
-**当前适合本地试用、生成项目、只读检查和下载演练。** 六个产品仍登记为 `pending`。此版本没有生产信任根、受保护的晋级服务或自动安装入口。现有产品和线上站点的发布方式保持不变。
+**本版打通了 Canvas 的便携更新发布流程。** [统一校验](docs/RELEASE.md)核对 TUF、GitHub 构建证明、六个公开归档和[受保护的发布历史](https://github.com/qiyuanhuakai/deziro-release)。只有 Canvas 配置为 `active`。其余五个产品仍为 `pending`。客户端提供手动检查、下载、验证和定位文件。
 
 [开发进度与审计编号](docs/PROGRESS.md) · [实测记录](docs/evidence/README.md) · [校验协议](docs/PROTOCOL.md) · [官网补丁](site/README.md)
 
@@ -28,15 +28,15 @@ go -C ../my-notes run . -tools
 
 ## 在已有应用中使用 SDK
 
-在现有 Go 模块中选择需要的包。下面的命令固定开发版，使用前可先在 [Go 模块标签](https://github.com/qiyuanhuakai/dezirosdk/tags) 核对 `sdk/v0.2.0-dev.1`。
+在现有 Go 模块中选择需要的包。下面的命令固定开发版，使用前可先在 [Go 模块标签](https://github.com/qiyuanhuakai/dezirosdk/tags) 核对 `sdk/v0.2.0-dev.2`。
 
 ~~~sh
-go get github.com/qiyuanhuakai/dezirosdk/sdk/portable@v0.2.0-dev.1
+go get github.com/qiyuanhuakai/dezirosdk/sdk/portable@v0.2.0-dev.2
 ~~~
 
 [Canvas 和 Transito 试点](docs/PILOTS.md)分别演示手动检查版本和接入 MyGo 更新器。两个试点均需显式构建，普通产品构建保持原行为。
 
-**Canvas 复验**　v0.1.0 的 6 个主程序和 86 个随附文件条目已与固定源码对照。可以复现旧构建留下的 3 个 `+dirty` 标记，生产状态仍为 `pending`。[阅读对照实验](docs/CANVAS.md)
+**Canvas 复验**　v0.1.0 的 6 个主程序和 86 个随附文件条目已与固定源码对照。可以复现旧构建留下的 3 个 `+dirty` 标记，旧版仍不能晋级。[阅读对照实验](docs/CANVAS.md)
 
 **DezirClip 迁移**　[v0.3.3](https://github.com/qiyuanhuakai/dezirclip/releases/tag/v0.3.3) 是 Tauri 末版。旧 MyGo 先升到 v0.3.3，Tauri 用户按提示手动迁移。v0.4.0-rc.1 和 rc.2 已用真实发布包[验证 MyGo Native 预览通道](docs/DEZIRCLIP.md#复验已发布的-native-预览版)。v0.4.0 正式切换仍为演练。
 
@@ -79,7 +79,7 @@ Get-Content -Encoding utf8 .\build\demo\result.json
 
 ## 从源码开始
 
-建议使用 Go 1.27.5、Node.js 24 和 Git。此次 Windows 验收使用 Go 1.27.5 与 Node.js 22.24.0。不需要 npm 安装。首次构建需要 Go 模块代理或已填充的模块缓存。竞态检测另需本机的 cgo 编译环境。完整桌面示例依赖 MyGo v1.0.0-beta.11 和 ui-native v0.8.4。
+建议使用 Go 1.27.5、Node.js 24 和 Git。此次 Windows 验收使用 Go 1.27.5 与 Node.js 22.24.0。不需要 npm 安装。首次构建需要 Go 模块代理或已填充的模块缓存。竞态检测另需本机的 cgo 编译环境。完整桌面示例依赖 MyGo v1.0.0-beta.17 和 ui-native v0.10.2。
 
 ~~~sh
 node verify.mjs
@@ -127,7 +127,7 @@ go -C ..\dezironotes run . -tools
 `--with cli` 添加 `-info`。除 minimal 外，可额外组合 `resident`、`hybrid`。项目元数据在 `deziro.project.json`，包含名称、版本、模块、能力、安装标识和目标平台。新产品版本从 0.1.0 开始，与模板版本分开。替换 `workspace.go` 可从自己的业务界面起步。
 
 - 默认生成本地 `go.work`，引用套件的 `sdk/`。通常保留项目与套件的相对位置即可。跨盘或符号链接导致相对引用不可靠时，生成器会记录本机的绝对路径。`go.work` 已加入忽略清单。CI 示例保存在 `packaging/check.yml.example`。
-- 除 `minimal` 外，可加 `--sdk-version v0.2.0-dev.1` 将 [SDK 模块](sdk/go.mod) 固定在 `go.mod`，生成后项目不再依赖本地 Kit，跨平台 CI 随之启用。`minimal` 本身不依赖 SDK。
+- 除 `minimal` 外，可加 `--sdk-version v0.2.0-dev.2` 将 [SDK 模块](sdk/go.mod) 固定在 `go.mod`，生成后项目不再依赖本地 Kit，跨平台 CI 随之启用。`minimal` 本身不依赖 SDK。
 - 只给 `--public-key` 使用 v1 兼容检查。同时给 `--trust-root` 和产品公钥可嵌入受信 v2 初始根。请从独立渠道核对它们。演练生成的根只能用于演练。
 - `-snapshot FILE` 在不打开窗口、不读取个人设置的情况下渲染 PNG。可加 `-updates`、`-about`、`-dark` 或 `-lang en`。带附加页面的模板还支持 `-tools`。`-diagnostics` 只打印本地诊断，`-config-dir DIR` 指定一次独立的配置目录。
 
@@ -149,7 +149,7 @@ node scripts/verify-dist.mjs
 
 `node scripts/verify-dist.mjs` 复核交付清单，解压三个归档并与当前源码逐文件比对。若只打包源码，请同时使用 `--source-only`。Windows 或 Linux x64 上可对刚构建的本地套件运行 `node scripts/verify-dist.mjs --smoke --rebuild`，验证本机对应的五个程序、生成工程和源码验收。结果写入 `build/dist-verification.json`。
 
-`dz verify --workspace . --profile release` 是发布检查。当前应返回退出码 **2** 和 `NO_TARGET`。这说明尚无启用的生产产品。仅开发验收通过时，不能据此上传更新或启动安装。
+在已登录 GitHub CLI 的环境中运行 `dz verify --workspace . --profile release`。它从[受保护的发布账本](https://github.com/qiyuanhuakai/deziro-release)读回当前目录，逐个下载并验证公开制品。尚无签名快照时返回 `PROOF_MISSING`。`--workspace site/testdata/pending` 可重放六个产品都未启用时的 `NO_TARGET`。详见[签发、晋级与失败恢复](docs/RELEASE.md)。
 
 ## 源码导航
 

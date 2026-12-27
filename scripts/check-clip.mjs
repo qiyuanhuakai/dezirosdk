@@ -365,11 +365,15 @@ export async function checkPublicClip(root,work,dir,invoke,previews){
   assert.deepEqual(files.sort(),active);
   assert.deepEqual(snapshot.activeChannels.map(a=>a.name).sort(),active);
   const actual=join(input,'github.json');
-  assert.deepEqual(await readFile(actual),await readFile(join(frozen,'github.json')));
+  assert.equal(hash(await readFile(actual)),hash(await readFile(join(frozen,'github.json'))),
+    'The public v0.3.3 release inventory differs from the pinned inventory');
   for(const file of snapshot.activeChannels){
     assert(files.includes(file.name));
     const b=await readFile(join(sources,file.name));
-    assert.deepEqual(b,await readFile(join(stableNames.includes(file.name)?frozen:preview.base,file.name)));
+    const stable=stableNames.includes(file.name);
+    const expected=await readFile(join(stable?frozen:preview.base,file.name));
+    assert.equal(hash(b),hash(expected),
+      file.name+' changed since '+(stable?tag:latest.tag)+'. Review the new public release and its signed artifacts before updating the fixture.');
     if(file.name==='native-preview.json')assert.equal(file.id,latest.indexID);
     assert.equal('sha256:'+hash(b),file.digest);
     assert.equal(b.length,file.size);
