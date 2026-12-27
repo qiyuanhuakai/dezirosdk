@@ -209,6 +209,9 @@ func verifyCmd(ctx context.Context, args []string, out, stderr io.Writer) (int, 
 			return 3, err
 		}
 		fmt.Fprintf(stderr, "%s: %d approved, %d retained, %d registered (%s)\n", r.Status, r.Approved, r.Retained, len(r.Products), r.Profile)
+		if r.FailedCheck != "" {
+			fmt.Fprintf(stderr, "failed check: %s (%s)\n", r.FailedCheck, r.Code)
+		}
 		return exitStatus(r.Status), report(out, *path, r)
 	}
 	if *check || *previous != "" || *dest != "" || *candidate != "" || *promote != "" || (*target == "") != (*current == "") || *preview && *current == "" {

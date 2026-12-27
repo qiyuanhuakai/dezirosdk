@@ -17,7 +17,7 @@ export const transito={id:'dezirotransito',sub:'.',cli:'.',bin:'dezirotransito',
 export function run(cwd,command,args,extra={},verbose=false){
   const env={...process.env};
   for(const k of Object.keys(env)){
-    if(/^(GIT_|GO(FLAGS|WORK|ARCH|OS|AMD64|ARM64|EXPERIMENT|ENV|TOOLCHAIN|FIPS140)$|CGO_|GH_TOKEN|GITHUB_TOKEN|DEZIRO_.*(TEST|PILOT)|MYGO_ENV)/i.test(k))delete env[k];
+    if(/^(GIT_|GO(FLAGS|WORK|ARCH|OS|AMD64|ARM64|EXPERIMENT|ENV|TOOLCHAIN|FIPS140)$|CGO_|GH_TOKEN|GITHUB_TOKEN|DEZIRO_.*(TEST|PILOT)|CANVAS_(LIVE_SIGNED_VERSION|TEST_CAPTURES)$|MYGO_ENV)/i.test(k))delete env[k];
   }
   Object.assign(env,{GIT_TERMINAL_PROMPT:'0',GIT_OPTIONAL_LOCKS:'0',GOTOOLCHAIN:'local',GOWORK:'off',GOMAXPROCS:'4'},extra);
   const r=spawnSync(command,args,{cwd,env,windowsHide:true,encoding:'utf8',timeout:900000,maxBuffer:12<<20});
@@ -47,13 +47,28 @@ export async function workspace(work,source,app){
   const folder=join(root,app.sub);
   const providers=join(folder,'_sdk');
   const replace={};
-  for(const file of (await readdir(providers)).sort()){
-    if(!/^[a-z0-9_]+\.go$/.test(file))continue;
-    const path=join(providers,file);
-    assert((await lstat(path)).isFile());
-    replace[join(folder,file)]=path;
+  const manifest=JSON.parse(run(root,'go',['mod','edit','-json']));
+  const module='github.com/qiyuanhuakai/dezirosdk/sdk';
+  const pinned=manifest.Require?.find(d=>d.Path===module);
+  let integration;
+  if(pinned) {
+    // Test the product as shipped first. In the second pass use only the
+    // workspace SDK, never replace a shipped provider with an old overlay.
+    assert(!pinned.Indirect&&!manifest.Replace?.some(x=>x.Old.Path===module),'Require a direct, versioned SDK dependency');
+    const dependency=JSON.parse(run(root,'go',['list','-mod=readonly','-m','-json',module]));
+    assert(!dependency.Replace&&dependency.Version===pinned.Version);
+    assert.match(dependency.Sum,/^h1:[A-Za-z0-9+/]{43}=$/);
+    integration={mode:'module',version:pinned.Version,sum:dependency.Sum};
+  } else {
+    for(const file of (await readdir(providers)).sort()){
+      if(!/^[a-z0-9_]+\.go$/.test(file))continue;
+      const path=join(providers,file);
+      assert((await lstat(path)).isFile());
+      replace[join(folder,file)]=path;
+    }
+    assert(Object.keys(replace).some(f=>f.endsWith('_test.go')),'Missing pilot tests');
+    integration={mode:'overlay'};
   }
-  assert(Object.keys(replace).some(f=>f.endsWith('_test.go')),'Missing pilot tests');
   const goWork=join(work,'go.work'),overlay=join(work,'overlay.json');
   const rel=p=>{
     const r=relative(work,p);
@@ -61,9 +76,10 @@ export async function workspace(work,source,app){
   };
   await mkdir(work,{recursive:true});
   await writeFile(goWork,'go 1.27.5\n\nuse (\n  '+rel(root)+'\n  '+rel(sdk)+'\n)\n',{flag:'wx'});
-  await writeFile(overlay,JSON.stringify({Replace:replace}),{flag:'wx'});
-  const go=(cmd,args,env={},verbose=false)=>run(root,'go',[cmd,'-overlay='+overlay,...app.tags,...args],{GOWORK:goWork,...env},verbose);
-  return {root,go,app};
+  if(!pinned)await writeFile(overlay,JSON.stringify({Replace:replace}),{flag:'wx'});
+  const flags=pinned?[]:['-overlay='+overlay];
+  const go=(cmd,args,env={},verbose=false)=>run(root,'go',[cmd,...flags,...app.tags,...args],{GOWORK:goWork,...env},verbose);
+  return {root,go,app,integration};
 }
 
 export async function binary(w,platform,dir,extra=[]){
@@ -88,7 +104,7 @@ export async function signedCanvas(dir,original){
   const root=join(dir,'source');
   const files=run(original.root,'git',['ls-files','--cached','--others','--exclude-standard','-z','--','go.mod','go.sum','cmd/deziro-canvas','assets','internal']).split('\0');
   for(const f of files){
-    if(!/^(go\.(mod|sum)|(?:cmd|internal|assets)\/[a-zA-Z0-9_.\/-]+\.go|internal\/handwrite\/fonts\/[\w.-]+\.(?:otf|ttf|txt)|assets\/canvas\.png)$/.test(f))continue;
+    if(!/^(go\.(mod|sum)|(?:cmd|internal|assets)\/[a-zA-Z0-9_.\/-]+\.go|cmd\/deziro-canvas\/trust\/root\.json|internal\/handwrite\/fonts\/[\w.-]+\.(?:otf|ttf|txt)|assets\/canvas\.png)$/.test(f))continue;
     assert(!f.split('/').includes('..'));
     const src=join(original.root,f),dst=join(root,f);
     assert((await lstat(src)).isFile());

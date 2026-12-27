@@ -199,6 +199,7 @@ type Decision struct {
 	Action        Action        `json:"action"`
 	Status        Status        `json:"status"`
 	Code          Code          `json:"code"`
+	FailedCheck   string        `json:"failedCheck,omitempty"` // Publication diagnostic only. Never an input to authorization.
 	Subject       Subject       `json:"subject"`
 	ValidUntil    *time.Time    `json:"validUntil,omitempty"`
 	Missing       []string      `json:"missing,omitempty"`
@@ -293,6 +294,9 @@ func (c *CatalogView) Select(ctx context.Context, current, target string, previe
 func evaluate(ctx context.Context, q Request, view *CatalogView) (Decision, error) {
 	d := Decision{EngineBuild: Build, Action: q.Action, Status: Deny, Code: InvalidSchema,
 		PolicyDigest: q.Policy.Digest(), Subject: Subject{ID: q.Policy.ID, Repo: q.Policy.Repo, Target: q.Target}}
+	if q.Action == Publish {
+		d.FailedCheck = "catalog"
+	}
 	if ctx.Err() != nil {
 		d.Code = Cancelled
 		return d, ctx.Err()

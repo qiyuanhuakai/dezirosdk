@@ -85,7 +85,7 @@ func TestProductContract(t *testing.T) {
 			}
 			var pub v.Decision
 			cli(t, 2, &pub, append(args, "--profile", "release")...)
-			if pub.Status != v.Pending || pub.Code != v.ProofMissing {
+			if pub.Status != v.Pending || pub.Code != v.ProofMissing || pub.FailedCheck != "publication_evidence" {
 				t.Fatal("v1 granted publish", pub)
 			}
 		})

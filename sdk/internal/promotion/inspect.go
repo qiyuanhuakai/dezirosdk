@@ -201,34 +201,34 @@ func (r observedRelease) archive(ctx context.Context, a trust.BoundAsset) (evide
 }
 func (r observedRelease) inspect(ctx context.Context) ([]evidence.Reference, error) {
 	if err := r.checkTag(ctx); err != nil {
-		return nil, err
+		return nil, checkError{"signed_tag", err}
 	}
 	raw, inventory, err := r.inventory(ctx)
 	if err != nil {
-		return nil, err
+		return nil, checkError{evidence.Public, err}
 	}
 	sums, err := r.small(ctx, inventory[sumsName])
 	if err != nil {
-		return nil, err
+		return nil, checkError{"checksums", err}
 	}
 	checks, err := v.ParseChecksums(sums)
 	if err != nil {
-		return nil, err
+		return nil, checkError{"checksums", err}
 	}
 	if len(checks) != len(r.assets) {
-		return nil, mismatch
+		return nil, checkError{"checksums", mismatch}
 	}
 	for _, a := range r.assets {
 		if checks[a.Asset.Name] != a.Asset.SHA256 {
-			return nil, v.Failure{Code: v.DigestMismatch}
+			return nil, checkError{"checksums", v.Failure{Code: v.DigestMismatch}}
 		}
 	}
 	proof, err := r.small(ctx, inventory[bundleName])
 	if err != nil {
-		return nil, err
+		return nil, checkError{"provenance_bundle", err}
 	}
 	if !safejson.UniqueNullable(proof) {
-		return nil, badSignature
+		return nil, checkError{"provenance_bundle", badSignature}
 	}
 	workflow, err := r.provenance(ctx, sums, proof)
 	if err != nil {
@@ -238,19 +238,19 @@ func (r observedRelease) inspect(ctx context.Context) ([]evidence.Reference, err
 	for _, a := range r.assets {
 		measured, err := r.archive(ctx, a)
 		if err != nil {
-			return nil, err
+			return nil, checkError{evidence.Artifact, err}
 		}
 		refs = append(refs, measured, reference(a, evidence.Public, "github:"+v.Digest(raw)), reference(a, evidence.Provenance, workflow+"#sha256="+v.Digest(proof)))
 	}
 	after, _, err := r.inventory(ctx)
 	if err != nil {
-		return nil, err
+		return nil, checkError{"public_release_recheck", err}
 	}
 	if v.Digest(raw) != v.Digest(after) {
-		return nil, conflict
+		return nil, checkError{"public_release_recheck", conflict}
 	}
 	if err = r.checkTag(ctx); err != nil {
-		return nil, err
+		return nil, checkError{"signed_tag_recheck", err}
 	}
 	return refs, nil
 }
@@ -322,7 +322,11 @@ func (r observedRelease) provenance(ctx context.Context, sums, proof []byte) (st
 		"--signer-workflow", r.repo+"/.github/workflows/release.yml", "--source-ref", "refs/tags/"+r.tag, "--source-digest", r.revision,
 		"--deny-self-hosted-runners", "--format", "json")
 	if err != nil {
-		return "", err
+		return "", checkError{"attestation_verification", err}
 	}
-	return r.statement(data, sums)
+	workflow, err := r.statement(data, sums)
+	if err != nil {
+		return "", checkError{evidence.Provenance, err}
+	}
+	return workflow, nil
 }

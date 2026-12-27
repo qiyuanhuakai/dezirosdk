@@ -2,13 +2,55 @@ package promotion
 
 import (
 	"encoding/json"
+	"fmt"
 	"strings"
 	"testing"
 	"time"
 
+	"github.com/qiyuanhuakai/dezirosdk/sdk/internal/evidence"
 	v "github.com/qiyuanhuakai/dezirosdk/sdk/verify"
 	"github.com/qiyuanhuakai/dezirosdk/sdk/verify/trust"
 )
+
+func TestReleaseCheckDiagnostics(t *testing.T) {
+	f := setup(t)
+	for _, test := range []struct {
+		stage  string
+		err    error
+		code   v.Code
+		status v.Status
+	}{
+		{evidence.Snapshot, badSignature, v.BadSignature, v.Deny},
+		{"signed_tag", badSignature, v.BadSignature, v.Deny},
+		{"attestation_verification", badSignature, v.BadSignature, v.Deny},
+		{evidence.Provenance, badSignature, v.BadSignature, v.Deny},
+		{evidence.Artifact, offline, v.SourceUnavailable, v.Pending},
+	} {
+		t.Run(test.stage, func(t *testing.T) {
+			requirement := "public_build_evidence"
+			err := fmt.Errorf("private-diagnostic: %w", test.err)
+			if test.stage == evidence.Snapshot {
+				requirement = evidence.Snapshot
+			} else {
+				err = checkError{test.stage, err}
+			}
+			d := Rejection(f.p, err, requirement)
+			if d.FailedCheck != test.stage || d.Status != test.status || d.Code != test.code {
+				t.Fatal(d)
+			}
+			if d.Status == v.Pending {
+				if len(d.Missing) != 1 || d.Missing[0] != requirement {
+					t.Fatal("missing proof changed", d)
+				}
+			} else if len(d.Missing) != 0 {
+				t.Fatal("deny with missing proof", d)
+			}
+			if raw, err := json.Marshal(d); err != nil || strings.Contains(string(raw), "private-diagnostic") {
+				t.Fatal("private provider output in decision", err)
+			}
+		})
+	}
+}
 
 func TestInventoryOrderIsNotIdentity(t *testing.T) {
 	r := v.PublicRelease{Assets: []v.PublicAsset{{ID: 17, Name: "b.zip"}, {ID: 81, Name: "a.zip"}}}
@@ -82,12 +124,15 @@ func TestDecisionReportCannotAuthorize(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	if strings.Contains(string(raw), "failedCheck") {
+		t.Fatal("unexpected failure on approval")
+	}
 	q := v.Request{Policy: f.p, Action: v.Publish, Catalog: b.Catalog, Now: f.now}
 	if err = json.Unmarshal(raw, &q); err != nil {
 		t.Fatal(err)
 	}
 	out, err := (v.Engine{}).Evaluate(t.Context(), q)
-	if err != nil || out.Status != v.Pending || q.Publication != nil {
+	if err != nil || out.Status != v.Pending || out.FailedCheck != "publication_evidence" || q.Publication != nil {
 		t.Fatal(out, err)
 	}
 	// Public output and caller-owned data cannot mutate the pending write.

@@ -39,7 +39,7 @@ func publish(ctx context.Context, o Options, products []registration, r Report) 
 
 func (r *Report) fail(err error, stage string) {
 	d := promotion.Rejection(v.Policy{}, err, stage)
-	r.Status, r.Code, r.Missing = d.Status, d.Code, d.Missing
+	r.Status, r.Code, r.Missing, r.FailedCheck = d.Status, d.Code, d.Missing, d.FailedCheck
 }
 func releaseBuild(ctx context.Context, o Options, products []registration, r Report, open func(context.Context, time.Time) (transaction, error)) (Report, error) {
 	if o.Previous != "" {
@@ -61,6 +61,7 @@ func releaseBuild(ctx context.Context, o Options, products []registration, r Rep
 	}
 	if r.Active == 0 {
 		r.Status, r.Code, r.Missing = v.Pending, v.NoTarget, []string{"active_product"}
+		r.FailedCheck = "active_product"
 		return r, nil
 	}
 	proposed := map[string]bool{}
@@ -244,6 +245,6 @@ func releaseBuild(ctx context.Context, o Options, products []registration, r Rep
 
 func (r *Report) block(d v.Decision) {
 	if r.Status == v.Allow || r.Status == v.Pending && d.Status == v.Deny {
-		r.Status, r.Code, r.Missing = d.Status, d.Code, d.Missing
+		r.Status, r.Code, r.Missing, r.FailedCheck = d.Status, d.Code, d.Missing, d.FailedCheck
 	}
 }

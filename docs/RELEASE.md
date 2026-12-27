@@ -2,6 +2,21 @@
 
 Canvas 是第一个便携应用。生产校验只有一个入口，即 `dz verify --workspace . --profile release`。目录验签、附件检查、来源证明和受保护历史由一次调用收集。普通调用只读。增加 `--out` 可以在全新位置生成已批准的官网更新目录。只有带 `--candidate` 和 `--promote` 的调用才可能写入历史。
 
+## 首次上线记录
+
+2026 年 12 月 27 日（UTC），[Canvas v0.1.1](https://github.com/qiyuanhuakai/dezirocanvas/releases/tag/v0.1.1) 使用 [SDK v0.2.0-dev.2](https://github.com/qiyuanhuakai/dezirosdk/releases/tag/v0.2.0-dev.2) 完成第一次生产晋级。下列值用于复核当时的状态。日常检查请读取最新受保护历史。
+
+| 项目 | 验收记录 |
+| --- | --- |
+| 构建 | [六目标验证](https://github.com/qiyuanhuakai/dezirocanvas/actions/runs/52146458311) 与[标签构建](https://github.com/qiyuanhuakai/dezirocanvas/actions/runs/52147804370)来自同一份签名提交。另见[独立重建](CANVAS.md) |
+| 公开根 | [初始根](../site/update-roots/dezirocanvas.json) SHA-256 为 `249ff00a582f027657c4fd7d8bdf9e1000eff16363cb627372819db80914c5fc` |
+| 快照 | 序号 1，[快照文件](https://deziro.qiyuaner.moe/updates/v2/dezirocanvas/1.snapshot.json) SHA-256 为 `fa8f7df5d2625b0448875d11cffe83e7c51bcb0c9f5afdaa51f04b1395de2774`。本次批准截至 `2027-01-26T18:04:10Z`，应至少提前七天核对续签 |
+| 决定 | 一个产品获批，其余五个待启用。26 条证据由 7 条快照与目标记录、1 条账本记录及各 6 条实物、公开附件和构建证明组成 |
+| 晋级 | [批准提交](https://github.com/qiyuanhuakai/deziro-release/commit/b06f4f4c92fc4f32674c042a45e638db9abcae1f)直接接续固定起点。重复提交相同候选返回 `no_change / CURRENT`，历史未新增 |
+| 官网 | [部署记录](https://github.com/qiyuanhuakai/deziro/actions/runs/52150575496)已回读。v1 目录、v2 时间戳、快照、目标和按摘要命名的目录共五份文件与独立生成的输出逐字节一致 |
+
+首次写入尝试返回 `deny / BAD_SIGNATURE`，受保护历史未变动。当时的报告缺少具体环节，未能复现原因。重新核对相同候选、八个公开附件及来源证明后，完整校验通过并提交。期间没有更换密钥、重签候选、替换附件或跳过检查。
+
 ## 现在可以验证什么
 
 用 Go 1.27.5 和已登录的 [GitHub CLI](https://cli.github.com/manual/gh_attestation_verify) 在仓库根目录运行。读取公开历史和来源证明需要网络。GitHub Actions 中使用只读 `GH_TOKEN`。校验会下载签名目录内的完整归档，并在私有临时文件里检查程序。请预留下载时间和磁盘空间。
@@ -23,6 +38,12 @@ if ($LASTEXITCODE -ne 0) { throw 'Release gate stopped' }
 | `RECOVERY_REQUIRED` | 无法确定写入结果。先读回受保护历史，再决定是否需要重试 |
 
 上述成功状态退出码为 0。拒绝为 1，缺少证据为 2，命令或本机配置错误为 3。读取时若启用产品不可用，构建停止且不写部分目录。生产模式拒绝 `--previous`，不接受任意上一次网站作为受信账本。
+
+### 定位未通过的检查
+
+主分支在 `v0.2.0-dev.2` 之后增加可选的 `failedCheck`。例如 `BAD_SIGNATURE` 搭配 `trusted_snapshot` 时应复核目录及 TUF 角色，搭配 `signed_tag` 时应检查标签提交的签名。`provenance_bundle` 表示证明文件读取或解析阶段，`attestation_verification` 表示 GitHub CLI 的证明校验阶段，`build_provenance` 表示已验证声明和实际构建条件或目标的比对阶段。旧的已发布 CLI 只有错误码和部分 `missing` 信息。
+
+`failedCheck` 跟随对应的 `status` 和 `code`。候选被拒而旧版本成功保留时，检查 `products[].rejected`。旧版本也失败时再看 `previousRejected`。报告不输出外部进程原文、临时地址或密钥，检查名称本身不授予发布权限。
 
 ## 一次发布经过哪些检查
 

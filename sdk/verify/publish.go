@@ -15,8 +15,12 @@ type EvidenceRef = evidence.Reference
 // The signed target, clean executable, GitHub object and verified builder must
 // agree on the exact same product, tag, target, bytes, revision and entry point.
 func publish(q Request, d Decision, records []Release) Decision {
+	d.FailedCheck = "publication_evidence"
 	pending := func(missing ...string) Decision {
 		d.Status, d.Code, d.Missing = Pending, ProofMissing, missing
+		if len(missing) == 1 {
+			d.FailedCheck = missing[0]
+		}
 		return d
 	}
 	reject := func(code Code) Decision { d.Status, d.Code = Deny, code; return d }
@@ -61,6 +65,7 @@ func publish(q Request, d Decision, records []Release) Decision {
 		return ref, ok
 	}
 	for _, kind := range []string{evidence.Snapshot, evidence.Ledger} {
+		d.FailedCheck = kind
 		ref, ok := consume(key{kind, "", ""})
 		if !ok {
 			return pending(kind)
@@ -70,6 +75,7 @@ func publish(q Request, d Decision, records []Release) Decision {
 		}
 	}
 	for _, r := range records {
+		d.FailedCheck = "catalog"
 		if len(r.Targets) != len(q.Policy.Targets) {
 			return pending("complete_target_matrix")
 		}
@@ -85,6 +91,7 @@ func publish(q Request, d Decision, records []Release) Decision {
 			a := r.Targets[target]
 			entry := ""
 			for _, kind := range []string{evidence.Snapshot, evidence.Artifact, evidence.Public, evidence.Provenance} {
+				d.FailedCheck = kind
 				ref, ok := consume(key{kind, r.Version, target})
 				if !ok {
 					return pending(kind)
@@ -106,8 +113,9 @@ func publish(q Request, d Decision, records []Release) Decision {
 		}
 	}
 	if len(observed) != 0 {
+		d.FailedCheck = "publication_evidence"
 		return reject(TargetMismatch)
 	}
-	d.Status, d.Code = Allow, OK
+	d.Status, d.Code, d.FailedCheck = Allow, OK, ""
 	return d
 }

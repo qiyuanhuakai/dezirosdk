@@ -2,6 +2,7 @@ package site
 
 import (
 	"context"
+	"encoding/json"
 	"os"
 	"path/filepath"
 	"strings"
@@ -23,10 +24,10 @@ func (s *staging) Has(id string) bool { return id == canvas }
 func (s *staging) Changed() bool      { return s.didChange }
 func (s *staging) Review(_ context.Context, p v.Policy, _ []byte, b *trust.Bundle) (v.Decision, map[string][]byte) {
 	if p.ID == canvas && b != nil {
-		return promotion.Rejection(p, v.Failure{Code: v.BadSignature}, "test"), nil
+		return promotion.Rejection(p, v.Failure{Code: v.BadSignature}, "trusted_snapshot"), nil
 	}
 	if s.failRead {
-		return promotion.Rejection(p, v.Failure{Code: v.Expired}, "test"), nil
+		return promotion.Rejection(p, v.Failure{Code: v.Expired}, "catalog"), nil
 	}
 	if b != nil {
 		s.didChange = true
@@ -67,6 +68,9 @@ func TestAtomicV2StageAndRetention(t *testing.T) {
 	if r.Status != v.Allow || x.calls != 1 || r.Approved != 2 || r.History.Mode != "read" || r.History.Changed {
 		t.Fatal(r)
 	}
+	if raw, err := json.Marshal(r); err != nil || strings.Contains(string(raw), "failedCheck") {
+		t.Fatal("failed check on successful read", err)
+	}
 	for _, id := range []string{canvas, "second"} {
 		if got, err := os.ReadFile(filepath.Join(o.Out, "updates", "v2", id, "timestamp.json")); err != nil || string(got) != "checked" {
 			t.Fatal(err)
@@ -85,16 +89,30 @@ func TestAtomicV2StageAndRetention(t *testing.T) {
 	}
 	y := &staging{}
 	r = runSite(t, o, y)
-	if r.Status != v.Allow || r.Retained != 1 || r.Approved != 2 || !r.History.Changed || y.calls != 1 || r.Products[0].Rejected.Code != v.BadSignature {
+	if r.Status != v.Allow || r.Retained != 1 || r.Approved != 2 || !r.History.Changed || y.calls != 1 || r.Products[0].Rejected.Code != v.BadSignature ||
+		r.FailedCheck != "" || r.Products[0].Rejected.FailedCheck != "trusted_snapshot" {
 		t.Fatal(r)
 	}
 	z := &staging{failRead: true}
 	r = runSite(t, o, z)
-	if r.Status != v.Deny || r.Retained != 0 || z.calls != 0 {
+	if r.Status != v.Deny || r.Retained != 0 || z.calls != 0 || r.FailedCheck != "trusted_snapshot" || r.Products[0].PreviousRejected.FailedCheck != "catalog" {
 		t.Fatal(r)
 	}
 	o.Promote = strings.Repeat("a", 40)
-	if r := runSite(t, o, z); r.Code != v.CatalogConflict || z.calls != 0 {
+	if r := runSite(t, o, z); r.Code != v.CatalogConflict || z.calls != 0 || r.FailedCheck != "release_ledger" {
+		t.Fatal(r)
+	}
+}
+func TestBlockKeepsFailureAndCodeTogether(t *testing.T) {
+	r := Report{Status: v.Allow}
+	pending := promotion.Rejection(v.Policy{}, v.Failure{Code: v.RateLimited}, "public_release")
+	r.block(pending)
+	if r.Status != v.Pending || r.FailedCheck != "public_release" || len(r.Missing) != 1 {
+		t.Fatal(r)
+	}
+	r.block(promotion.Rejection(v.Policy{}, v.Failure{Code: v.BadSignature}, "signed_tag"))
+	r.block(pending)
+	if r.Status != v.Deny || r.Code != v.BadSignature || r.FailedCheck != "signed_tag" || len(r.Missing) != 0 {
 		t.Fatal(r)
 	}
 }

@@ -37,6 +37,7 @@ type Report struct {
 	Profile     string        `json:"profile"`
 	Status      verify.Status `json:"status"`
 	Code        verify.Code   `json:"code"`
+	FailedCheck string        `json:"failedCheck,omitempty"`
 	Products    []Result      `json:"products"`
 	Approved    int           `json:"approved"`
 	Retained    int           `json:"retained"`

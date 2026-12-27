@@ -2,6 +2,12 @@
 
 本目录是 [Deziro 官网](https://deziro.qiyuaner.moe/) 的**接入补丁和发布工作区**。启用 Canvas 后由 [dz verify](../docs/RELEASE.md) 从受保护历史生成 v1 和 v2 目录。已对照 [官网基线提交](https://github.com/qiyuanhuakai/deziro/tree/c7daefd73e2f925cf575491e6c745960878638c7) 验证源文件、下载规则、页面和发布流程。[指纹清单](website-base.json) 固定了 8 个文本文件与 15 份页面资源。更换基线前先重新审阅差异。
 
+## 官网当前状态
+
+[官网首次接入提交](https://github.com/qiyuanhuakai/deziro/commit/57cdfc514910c140fdffb0e9977f8a8c1501c3e6)已通过 [Pages 部署](https://github.com/qiyuanhuakai/deziro/actions/runs/52150575496)。网站另外核对可下载版本和通过更新校验的六个归档，并提供旧版用户的[手动升级说明](https://deziro.qiyuaner.moe/#faq)。检查最新部署时，请以官网仓库及[受保护历史](https://github.com/qiyuanhuakai/deziro-release)为准。
+
+这里的补丁保留 `c7daefd` 基线，供复现首次接入前的改动。在已接入的官网上不要重复应用。签发、晋级、生成与线上读回见[发布流程](../docs/RELEASE.md)。
+
 ## 生成和检查
 
 从套件根目录执行。脚本对文本统一换行后检查指纹，在临时目录试应用补丁，保留传入的源码。

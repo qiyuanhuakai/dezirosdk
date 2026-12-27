@@ -1,8 +1,17 @@
 # 把更新 SDK 接到已有应用
 
-DeziroCanvas 是首个手动更新试点。DeziroTransito 复用 MyGo 更新器。两者都保留自己的主窗口、设置、版本号和发布工作流。其他工具可以继续独立发布，后续按需要逐一接入。
+DeziroCanvas 已在 [v0.1.1 源码](https://github.com/qiyuanhuakai/dezirocanvas/tree/04caac148a759320a8177c1cb396707451d81279) 中直接依赖 [SDK v0.2.0-dev.2](https://github.com/qiyuanhuakai/dezirosdk/releases/tag/v0.2.0-dev.2)。DeziroTransito 在 v0.4.10 的独立副本中接入同一模块，保留 MyGo 更新器。两个产品各自管理主窗口、设置、版本号和发布流程。其他工具可以继续独立发布，按需接入。
 
 在已有 Go 项目中，可用 `go get github.com/qiyuanhuakai/dezirosdk/sdk@v0.2.0-dev.2` 固定开发版 SDK。下文示例使用公开模块路径，原型中的 `github.com/qiyuanhuakai/deziro-update` 仅用于历史复验。试点脚本默认查验当前本地源码，方便比较尚未发布的修改。
+
+## 当前接入结果
+
+| 产品 | 已经验证 | 未覆盖 |
+| --- | --- | --- |
+| Canvas | [应用内控制器](https://github.com/qiyuanhuakai/dezirocanvas/blob/04caac148a759320a8177c1cb396707451d81279/cmd/deziro-canvas/update_provider.go)在普通构建中使用内置公钥和 TUF 根。在 Windows、Ubuntu 的 1024×600 和 1280×720 界面下检查了三种语言、更新提示与已校验按钮 | 旧版 v0.1.0 没有此入口，需要手动更新一次。自动替换、安装和回滚未启用 |
+| Transito | Windows 与 Ubuntu 的 MyGo 稳定和预览通道都读到 v0.4.10。测试覆盖错误平台、版本变化、无效签名、旧版本和三种 Linux 包清单 | 现有 v0.4.10 发行包未修改。未执行真实安装、重启或包管理器回滚 |
+
+两个产品各完成六目标编译。以各自的 `go.mod` 构建一次，再用当前工作区的 SDK 复测。两次都运行了静态检查与竞态测试。公共模块校验和为 `h1:6Mg0cb4suymOZYPmd6JUh1KbVy4UCT6+g0MrMH99uow=`。
 
 ## 早期试点及回放范围
 
@@ -18,7 +27,9 @@ Windows 使用 Canvas `8050d53` 和 Transito `075cf01` 加本地试点改动。L
 
 ## 复跑
 
-需要 Go 1.27.5、Git、Node.js 22 或更高版本，以及带有试点代码的产品源码。检查 Canvas 的 `cmd/deziro-canvas/_sdk` 和 Transito 的 `_sdk`。只有基础提交时，先在干净的副本中应用对应的试点补丁。已经包含改动的工作区无需重复应用。产品源码、补丁和试用程序单独提供，均未装入 Kit。
+需要 Go 1.27.5、Git、Node.js 22 或更高版本，以及带有接入代码的产品源码。当前主分支的脚本识别直接模块依赖和早期 `_sdk` 覆盖文件。`v0.2.0-dev.2` 压缩包里的脚本仅支持早期覆盖文件。复测正式依赖时请用当前主分支的脚本。
+
+Canvas 可以直接检出 `v0.1.1`。Transito 的 `v0.4.10` 原版不包含接入代码，需在独立副本中应用试点补丁。产品源码、补丁和程序均未装入 Kit。只验证 Canvas 时不需要 Transito。
 
 从 Kit 根目录运行，路径可改为本机位置。只传一个产品即可单独测试。输出目录必须尚不存在。
 
@@ -37,13 +48,15 @@ node scripts/pilots.mjs --canvas ../dezirocanvas --transito ../dezirotransito --
 | --- | --- |
 | 默认 | 对比原有构建与 SDK 试点的测试、静态检查，在本机平台编译并检查依赖 |
 | `--out` | 保存开发版、资源、第三方依赖记录、Canvas 的设置截图和 `report.json`。不传时只做验证 |
-| `--live` | 读 GitHub 公开版本和 MyGo 清单。Transito 用隔离测试程序模拟旧客户端，不安装程序 |
+| `--live` | 读 GitHub 公开版本和 MyGo 清单。直接依赖 SDK 的 Canvas 还用正式依赖访问官网，在隔离状态中检查当前版和模拟旧版，下载本机归档并验证退出清理。Transito 用独立测试程序模拟旧客户端。两者均不安装程序 |
 | `--race` | 为两套产品测试启用 Go 并发检查，需要本机 C 工具链 |
 | `--matrix` | 交叉编译 Windows、Linux 和 macOS 的 amd64、arm64 版本。交叉编译无法证明其他系统上的桌面交互正常 |
 | `--signed-canvas` | 在一次性仓库给本地源码副本打测试标签，构建六种主程序并生成只含主程序的测试包。临时密钥签署离线仓库，客户端回读后清除。不会使用产品密钥或登记线上版本 |
 | `--manifests DIR` | 从另一个目录读取 [Transito v0.4.10](https://github.com/qiyuanhuakai/dezirotransito/releases/tag/v0.4.10) 的本机原始清单。必须与随附版本一致。Linux 上还会检查 deb、rpm、Arch 包签名和错误输入 |
 
 `report.json` 中的 `source` 是产品的 HEAD，`modified` 是 Go 构建记录里的工作区修改标记。`sdkInputs` 对套件清单中的 SDK 文件和四个试点脚本按相对路径排序并做摘要，脚本在构建前后各核对一次。`manifest` 标识用于 Transito 本机测试的清单。程序和资源另有逐文件 SHA-256。相同产品提交下使用不同 SDK 可能生成不同程序。请同时核对代码改动、工具链和这些摘要。
+
+运行 Canvas 的 `--live` 检查时，请使用与官网已批准版本相同的源码版本号。`signedDownload` 记录通过验签的包名、大小与清理结果。配合 `--out` 保存四张 `update-*.png` 设置页截图。「显示文件」检查的是传递给文件定位回调的路径。测试不会打开文件管理器或运行下载的程序。旧的覆盖文件试点只检查公开版本。
 
 开发程序沿用原应用的设置和单实例逻辑。请在测试账户中试用。脚本只运行测试程序，不启动交付的产品窗口，不执行安装。macOS 的 MyGo 更新检查需要真实应用包，当前主机级联调在 Windows 和 Linux 上进行。
 
@@ -111,6 +124,9 @@ Transito 0.4.10 没有在清单中提供完整归档的 SHA-256。清单结构�
 
 ## 从试点转成正式依赖
 
-当前两个产品的 `update_provider.go` 保留独立构建行为。脚本为每个产品建立单独的临时 `go.work`，用 Go `-overlay` 载入对应的 `_sdk` 文件，避免两个 MyGo 版本相互影响。不会更改用户的全局 Go 配置或写入固定机器路径。
+脚本为每个产品建立单独的临时 `go.work`，避免两个 MyGo 版本相互影响。报告中的 `integration.mode` 区分两种情况。
 
-正式接入时，按产品分别固定已验收的 SDK 版本，将已验证的 provider 和测试放到正常编译目录，移除对应的替代文件并复跑独立构建。Canvas 还需独立验证和配置生产信任根，Transito 还需在真实安装包中验收安装重启与回退。无需所有工具同时迁移。
+- `overlay` 用于早期补丁，单独构建时不依赖 SDK。另一次构建使用 Go `-overlay` 载入对应的 `_sdk` 文件。
+- `module` 使用普通编译目录内的代码，忽略旧覆盖文件。独立构建使用产品指定的版本。报告保存该版本和模块校验和。复测时仅通过临时工作区使用当前 SDK。脚本拒绝用 `replace` 冒充发布版本。
+
+新接入的产品应固定已验收的 SDK 版本，将更新适配代码和测试放到正常编译目录，移除旧覆盖文件并复跑独立构建。签发和晋级流程见[受保护的产品发布](RELEASE.md)。Transito 的下一步是在隔离的安装环境中验收停写、重启与回退。

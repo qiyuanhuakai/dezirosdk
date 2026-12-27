@@ -38,6 +38,29 @@ async function modFiles(root){
   return Promise.all(['go.mod','go.sum'].map(async name=>hash(await readFile(join(root,name)))));
 }
 
+// Exercise the product's own pinned SDK with a fresh client state. The
+// archive is verified and discarded by the product test, never executed.
+async function deployedCanvas(w,work,test){
+  const app=await readFile(join(w.root,canvas.sub,'app.go'),'utf8');
+  const version=app.match(/^var Version = "(\d+\.\d+\.\d+)"\r?$/m)?.[1];
+  assert(version,'Missing stable Canvas version');
+  const env={CANVAS_LIVE_SIGNED_VERSION:'v'+version};
+  if(out){
+    env.CANVAS_TEST_CAPTURES=join(work,'signed-update');
+    await mkdir(env.CANVAS_TEST_CAPTURES);
+  }
+  const log=run(w.root,'go',['test','-mod=readonly',...canvas.tags,'-v',...test,'-run=^TestSignedReleaseUI$',canvas.cli],env,true);
+  for(const scenario of ['idle','current','older']){
+    assert(log.includes('--- PASS: TestSignedReleaseUI/'+scenario+' '),'Skipped signed UI scenario '+scenario);
+  }
+  const match=log.match(/verified ([a-z0-9_.-]+) · ([1-9]\d*) bytes · Show file received the path/);
+  assert(match,'Missing verified download');
+  const [os,cpu]=host.split('-');
+  const name=['deziro-canvas',version,os,cpu].join('_')+(os==='windows'?'.zip':'.tar.gz');
+  assert.equal(match[1],name);
+  return {version:'v'+version,name,size:Number(match[2]),temporaryFileRemoved:true};
+}
+
 await temporary(async work=>{
   const fixture=o.transito&&!host.startsWith('darwin-')?await transitoFixture(work,host,manifestDir):null;
   report.sdkInputs=await sdkInputs();
@@ -47,7 +70,7 @@ await temporary(async work=>{
     const w=await workspace(join(work,app.id),source,app);
     const before=await modFiles(w.root);
     const meta=app===transito?JSON.parse(await readFile(join(w.root,'mygo.json'),'utf8')):null;
-    const item={id:app.id,source:run(w.root,'git',['rev-parse','HEAD']),builds:[]};
+    const item={id:app.id,source:run(w.root,'git',['rev-parse','HEAD']),integration:w.integration,builds:[]};
     const test=['-timeout=5m','-p=2','-count=1',...(o.race?['-race']:[])];
     console.log(app.id,'standalone');
     run(w.root,'go',['test',...app.tags,...test,...app.packages],{},true);
@@ -72,6 +95,7 @@ await temporary(async work=>{
     if(o.live)passed(app===canvas?'TestSDKCanvasLivePublic':'TestSDKTransitoLive');
     item.tests=result.split(/\r?\n/).filter(l=>/^--- PASS: TestSDK/.test(l)).map(l=>l.split(' ')[2]);
     item.liveChecks=result.split(/\r?\n/).map(l=>l.match(/(?:public v|MyGo (?:stable|preview) v)\d+\.\d+\.\d+(?:-[a-zA-Z0-9.-]+)?/g)?.[0]).filter(Boolean);
+    if(app===canvas&&o.live&&w.integration.mode==='module')item.signedDownload=await deployedCanvas(w,work,test);
     if(app===canvas&&o['signed-canvas'])item.signed=await signedCanvas(join(work,'canvas-fixture'),w);
     for(const platform of o.matrix?platforms:[host]){
       const dir=join(work,'binaries',app.id,platform);
@@ -104,6 +128,11 @@ await temporary(async work=>{
         }
       }
       if(item.id===canvas.id)await copyFile(join(work,'canvas-settings.png'),join(dir,'settings.png'));
+      if(item.signedDownload){
+        for(const step of ['ready','current','offer','verified']){
+          await copyFile(join(work,'signed-update',step+'.png'),join(dir,'update-'+step+'.png'));
+        }
+      }
     }
     await writeFile(join(out,'report.json'),JSON.stringify(report,null,2)+'\n',{flag:'wx'});
   }

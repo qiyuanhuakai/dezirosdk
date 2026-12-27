@@ -3,6 +3,7 @@ package promotion
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"maps"
 	"slices"
 	"sort"
@@ -14,9 +15,24 @@ import (
 	"github.com/qiyuanhuakai/dezirosdk/sdk/verify/trust"
 )
 
+// A check name is fixed by the provider. Keep the underlying failure for
+// classification without returning process output, local paths or signed URLs.
+type checkError struct {
+	check string
+	cause error
+}
+
+func (e checkError) Error() string { return e.check }
+func (e checkError) Unwrap() error { return e.cause }
+
 func Rejection(p v.Policy, err error, requirement string) v.Decision {
 	code := trust.FailureCode(err)
 	d := v.Decision{EngineBuild: v.Build, Action: v.Publish, PolicyDigest: p.Digest(), Subject: v.Subject{ID: p.ID, Repo: p.Repo}, Code: code, Status: v.Deny}
+	d.FailedCheck, _, _ = strings.Cut(requirement, ":")
+	var detail checkError
+	if errors.As(err, &detail) {
+		d.FailedCheck = detail.check
+	}
 	switch code {
 	case v.ProofMissing, v.SourceUnavailable, v.RateLimited, v.RecoveryRequired:
 		d.Status = v.Pending
