@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "engineBuild": "0.2.0-dev",
+  "engineBuild": "0.2.0-dev.1",
   "scope": "offline_demo_text_only",
   "id": "deziro-offline-demo",
   "target": "windows-amd64-portable",
@@ -8,7 +8,7 @@
     "v1.0.0",
     "v2.0.0"
   ],
-  "validUntil": "2026-12-27T17:48:07Z",
+  "validUntil": "2026-12-27T18:55:17Z",
   "rollback": "CATALOG_ROLLBACK",
   "tamperedArchive": "DIGEST_MISMATCH",
   "staged": {

@@ -4,10 +4,12 @@
 
 | 系统 | 整合包 | 本地运行记录 |
 | --- | --- | --- |
-| Windows x64 | `Deziro-Native-Kit-0.2.0-dev-windows-amd64.zip` | [Windows 验收](evidence/verification.json) 和[隐藏窗口](evidence/windows-native.json) |
-| Linux x64 | `Deziro-Native-Kit-0.2.0-dev-linux-amd64.zip` | [Ubuntu 24.04 / WSL2 验收](evidence/linux-verification.json)，图形测试使用 Xvfb 与隔离的 D-Bus 会话 |
+| Windows x64 | `Deziro-Native-Kit-0.2.0-dev.1-windows-amd64.zip` | [Windows 验收](evidence/verification.json) 和[隐藏窗口](evidence/windows-native.json) |
+| Linux x64 | `Deziro-Native-Kit-0.2.0-dev.1-linux-amd64.zip` | [Ubuntu 24.04 / WSL2 验收](evidence/linux-verification.json)，图形测试使用 Xvfb 与隔离的 D-Bus 会话 |
 
 这些程序用于开发和离线核对。没有安装器、自动开机项或生产密钥。`KIT-SHA256SUMS.txt` 列出本包文件，便于发现损坏。分发来源和外部摘要仍须独立核实。`THIRD-PARTY-MODULES.json` 按本平台的五个程序分别列出模块。对应的依赖声明保存在 `THIRD-PARTY-NOTICES.txt`。
+
+[GitHub 跨平台检查](https://github.com/qiyuanhuakai/dezirosdk/actions/workflows/check.yml)另在 Intel Mac 上运行 Go 测试、竞态检测、离屏界面测试和项目生成。可手动选择 Apple Silicon 运行器。macOS 暂无套件安装包。交叉编译记录和实际运行结果请分开查看。
 
 ## Windows
 
@@ -24,7 +26,7 @@
 在新目录中使用保留执行权限的解压程序。文件系统须允许执行本机程序。图形界面需要 GTK 4.14 或更高版本和图形会话。
 
 ~~~sh
-unzip Deziro-Native-Kit-0.2.0-dev-linux-amd64.zip
+unzip Deziro-Native-Kit-0.2.0-dev.1-linux-amd64.zip
 cd deziro-kit
 sha256sum --check --quiet KIT-SHA256SUMS.txt
 ./bin/dz version

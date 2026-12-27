@@ -36,7 +36,7 @@ async function preview(dir,tmp,copy,body){
   await write('index.html');
   return {files:Object.keys(data).length,entry:'index.html#dezirclip',sha256:sha(data['index.html'])};
 }
-const patch=join(kit,'dist','Deziro-Pages-0.2.0-dev.patch');
+const patch=join(kit,'dist','Deziro-Pages-0.2.0-dev.1.patch');
 let diff=await read(join(kit,'site/pages.patch'));
 for(const path of ['manual-downloads.json','update-keys.json','update-products.json','scripts/prepare-updates.mjs']){
   const text=await read(join(kit,'site',path));

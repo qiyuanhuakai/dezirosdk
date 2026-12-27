@@ -1,9 +1,11 @@
-# Native Kit 0.2.0-dev 开发进度
+# Native Kit 0.2.0-dev.1 开发进度
 
 从 [0.1.0 原型基线](archive/baseline-0.1.0.json) 和 [修订 0.2 审计](../Deziro-Native-Spec.md) 开始。下表写明每个结论适用的范围。[本次验收记录](evidence/verification.md) 列出实际执行的检查。[复验指南](evidence/README.md) 说明如何取样。
 
 ## 当前可以使用什么
 
+- 0.2.0-dev.1 修复了经过符号链接时 `dz new` 和 `dz pack` 对 Go 工作区的路径处理。Windows 在目录被短暂占用时会重试移动，总退避时间最多 630 毫秒，仍然拒绝覆盖已有目标。见[工作区回归测试](../sdk/internal/project/module_test.go)、[打包测试](../sdk/internal/packaging/build_test.go)和[Windows 占用测试](../sdk/internal/fsx/movenew_windows_test.go)。
+- 在本地全量验收后，针对 macOS 的紧凑窗口调整了 [DezirClip 迁移界面](../preview/migration-verified.png)。文件名跟随平台选项显示。两种语言均检查文件名与说明、页脚的位置，并在 Windows 和 Ubuntu 上重新测试了[文件选择与校验](../starter/migration_test.go)。
 - [应用模板](MYGO-TEMPLATE.md)支持自定义 GitHub 所有者，生成独立的应用标识和仓库链接。`minimal` 只需要 MyGo 与界面依赖。其他预设可引用本地 SDK，或指定 `--sdk-version` 固定模块并启用 CI。各预设保留 [MITNC-1.0](../LICENSE) 许可文本。
 - [已有产品试点](PILOTS.md)包括 Canvas 的手动更新入口和 Transito 的 MyGo 更新检查。已测试两套构建，生产信任配置和发布流程保持原状。
 - [DezirClip Native 预览通道](DEZIRCLIP.md#复验已发布的-native-预览版)已用 RC1、RC2 两批实物验证，包含从上一版证明重建下一份索引。v0.4.0 正式版仍待验收。

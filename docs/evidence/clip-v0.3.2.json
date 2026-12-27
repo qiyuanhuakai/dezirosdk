@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "engineBuild": "0.2.0-dev",
+  "engineBuild": "0.2.0-dev.1",
   "scope": "inventory_and_channel_and_signed_files",
   "tag": "v0.3.2",
   "lastTauri": "v0.3.3",

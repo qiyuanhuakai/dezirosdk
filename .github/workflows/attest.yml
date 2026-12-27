@@ -74,7 +74,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(find . -mindepth 1 | wc -l)" -eq 7
-          sha256sum LICENSE Deziro-Native-Kit-0.2.0-dev{,-linux-amd64,-windows-amd64}.zip Deziro-Pages-0.2.0-dev.patch dz-linux-amd64 | LC_ALL=C sort > "$RUNNER_TEMP/expected"
+          sha256sum LICENSE Deziro-Native-Kit-0.2.0-dev.1{,-linux-amd64,-windows-amd64}.zip Deziro-Pages-0.2.0-dev.1.patch dz-linux-amd64 | LC_ALL=C sort > "$RUNNER_TEMP/expected"
           LC_ALL=C sort SHA256SUMS.txt | diff -u "$RUNNER_TEMP/expected" -
       - name: Sign the artifact digests with GitHub build provenance
         id: provenance
@@ -85,7 +85,7 @@ jobs:
       - name: Save the verification bundle
         env:
           PROOF: ${{ steps.provenance.outputs.bundle-path }}
-        run: cp "$PROOF" assets/Deziro-Native-Kit-0.2.0-dev.sigstore.json
+        run: cp "$PROOF" assets/Deziro-Native-Kit-0.2.0-dev.1.sigstore.json
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: signed-bundle

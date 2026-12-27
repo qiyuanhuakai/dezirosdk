@@ -13,7 +13,7 @@ node scripts/site-bundle.mjs --source ../deziro --live build/releases.js
 node scripts/site-bundle.mjs --source ../deziro --preview build/preview
 ~~~
 
-- 完整补丁位于 `dist/Deziro-Pages-0.2.0-dev.patch`，分发包的 `site/` 下也附有一份。`pages.patch` 是生成它的片段，请使用完整补丁。
+- 完整补丁位于 `dist/Deziro-Pages-0.2.0-dev.1.patch`，分发包的 `site/` 下也附有一份。`pages.patch` 是生成它的片段，请使用完整补丁。
 - 裸命令只生成补丁。提供 `--source` 才会执行 `git apply --check`、在临时目录应用、回放八个产品及 33 个链接、检查 DezirClip 的桌面切换和验证静态发布门禁。
 - `--live` 需要另给一份下载到本地的官网 `releases.js`。脚本仅解析其中的 JSON 数据，不执行脚本。同版本链接不一致时会失败，不同版本单独记录。[本次对比](../docs/evidence/site.json) 保留了取样时间与文件摘要。
 - `--preview` 需要全新的输出目录，会额外核对全部资源。浏览器打开 `build/preview/index.html`，选择 DezirClip 即可查看 v0.3.3 迁移入口。页面采用冻结的公开发布记录，按钮指向真实的 GitHub 发布附件。没有模拟的未来版本、更新目录、域名配置或部署脚本。
@@ -25,7 +25,7 @@ node scripts/site-bundle.mjs --source ../deziro --preview build/preview
 git clone --no-checkout https://github.com/qiyuanhuakai/deziro.git build/site-base
 git -C build/site-base checkout --detach c7daefd73e2f925cf575491e6c745960878638c7
 node scripts/site-bundle.mjs --source build/site-base
-git -C build/site-base apply --check ../../dist/Deziro-Pages-0.2.0-dev.patch
+git -C build/site-base apply --check ../../dist/Deziro-Pages-0.2.0-dev.1.patch
 ~~~
 
 ## 发布边界

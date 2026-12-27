@@ -1,4 +1,4 @@
-# Deziro Native Kit · 0.2.0-dev
+# Deziro Native Kit · 0.2.0-dev.1
 
 用六种预设创建 MyGo 原生桌面应用，或在现有 Go 项目中单独使用更新 SDK。[Deziro](https://deziro.qiyuaner.moe/) 的命令行工具、更新检查和官网构建共用一套 Go 校验规则。
 
@@ -28,10 +28,10 @@ go -C ../my-notes run . -tools
 
 ## 在已有应用中使用 SDK
 
-在现有 Go 模块中选择需要的包。下面的命令固定开发版，使用前可先在 [Go 模块标签](https://github.com/qiyuanhuakai/dezirosdk/tags) 核对 `sdk/v0.2.0-dev`。
+在现有 Go 模块中选择需要的包。下面的命令固定开发版，使用前可先在 [Go 模块标签](https://github.com/qiyuanhuakai/dezirosdk/tags) 核对 `sdk/v0.2.0-dev.1`。
 
 ~~~sh
-go get github.com/qiyuanhuakai/dezirosdk/sdk/portable@v0.2.0-dev
+go get github.com/qiyuanhuakai/dezirosdk/sdk/portable@v0.2.0-dev.1
 ~~~
 
 [Canvas 和 Transito 试点](docs/PILOTS.md)分别演示手动检查版本和接入 MyGo 更新器。两个试点均需显式构建，普通产品构建保持原行为。
@@ -126,8 +126,8 @@ go -C ..\dezironotes run . -tools
 
 `--with cli` 添加 `-info`。除 minimal 外，可额外组合 `resident`、`hybrid`。项目元数据在 `deziro.project.json`，包含名称、版本、模块、能力、安装标识和目标平台。新产品版本从 0.1.0 开始，与模板版本分开。替换 `workspace.go` 可从自己的业务界面起步。
 
-- 默认生成本地 `go.work`，引用套件的 `sdk/`。请保留二者相对位置。没有复制 `local-sdk`。CI 示例保存在 `packaging/check.yml.example`。
-- 除 `minimal` 外，可加 `--sdk-version v0.2.0-dev` 将 [SDK 模块](sdk/go.mod) 固定在 `go.mod`，生成后项目不再依赖本地 Kit，跨平台 CI 随之启用。`minimal` 本身不依赖 SDK。
+- 默认生成本地 `go.work`，引用套件的 `sdk/`。通常保留项目与套件的相对位置即可。跨盘或符号链接导致相对引用不可靠时，生成器会记录本机的绝对路径。`go.work` 已加入忽略清单。CI 示例保存在 `packaging/check.yml.example`。
+- 除 `minimal` 外，可加 `--sdk-version v0.2.0-dev.1` 将 [SDK 模块](sdk/go.mod) 固定在 `go.mod`，生成后项目不再依赖本地 Kit，跨平台 CI 随之启用。`minimal` 本身不依赖 SDK。
 - 只给 `--public-key` 使用 v1 兼容检查。同时给 `--trust-root` 和产品公钥可嵌入受信 v2 初始根。请从独立渠道核对它们。演练生成的根只能用于演练。
 - `-snapshot FILE` 在不打开窗口、不读取个人设置的情况下渲染 PNG。可加 `-updates`、`-about`、`-dark` 或 `-lang en`。带附加页面的模板还支持 `-tools`。`-diagnostics` 只打印本地诊断，`-config-dir DIR` 指定一次独立的配置目录。
 

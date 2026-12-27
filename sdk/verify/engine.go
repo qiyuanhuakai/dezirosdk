@@ -14,7 +14,7 @@ import (
 	"golang.org/x/mod/semver"
 )
 
-const Build = "0.2.0-dev"
+const Build = "0.2.0-dev.1"
 const PolicyVersion = "deziro.v1.2"
 
 type Action string

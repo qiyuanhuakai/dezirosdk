@@ -84,7 +84,7 @@ const final=data['clip-v0.3.3'],cutover=data['clip-cutover'];
 for(const result of [native,hosts,menu,clip,final,cutover,registry]){
   assert.equal(result.status,'allow');
   assert.equal(result.code,'OK');
-  assert.equal(result.engineBuild,'0.2.0-dev');
+  assert.equal(result.engineBuild,'0.2.0-dev.1');
 }
 assert.equal(native.evidence.length,15);
 assert(native.evidence.every(e=>e.archive?.binary?.size>0&&/^[a-f0-9]{64}$/.test(e.archive.binary.sha256)));

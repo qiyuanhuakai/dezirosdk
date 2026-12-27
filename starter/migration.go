@@ -182,7 +182,7 @@ func migrationWithFiles(h *desktop, open func(string), choose selectPackage, che
 	}
 	panel := func(c *ui.Context, k controls.Kit, l locale) {
 		muted := func() s.Color { return k.Theme(c).TextMuted }
-		ui.Column().Style(s.Width(s.Fill), s.Gap(8)).Children(func() {
+		ui.Column().Style(s.Width(s.Fill), s.Gap(spacing(c, 8, 6))).Children(func() {
 			ui.Row().Style(s.Width(s.Fill), s.Gap(8)).Children(func() {
 				ui.Text(l.pick("DezirClip 迁移", "DezirClip migration")).Style(s.FontSize(19), s.FontWeight(650), s.Grow(1))
 				ui.DynamicOn(func() result { return result{choice: current(), busy: status.Get().busy} }, func(st result) {
@@ -216,12 +216,11 @@ func migrationWithFiles(h *desktop, open func(string), choose selectPackage, che
 				ui.Spacer()
 				group(arch, l.pick("处理器", "Processor"), option("amd64", "x64"), option("arm64", "ARM64"))
 			})
-			ui.Divider().Style(s.Background(func() s.Color { return k.Theme(c).Border }))
 			ui.DynamicOn(current, func(q clipChoice) {
 				a := q.guide(h.ctx, l)
-				ui.Column().Style(s.Width(s.Fill), s.Gap(6)).Children(func() {
-					ui.Text(a.title).Role(ui.RoleStatus).Style(s.FontSize(16), s.FontWeight(650), s.Wrap(true))
-					ui.Text(a.detail).Style(s.FontSize(14), s.Wrap(true), s.TextColor(muted))
+				ui.Column().Style(s.Width(s.Fill), s.Gap(spacing(c, 7, 5))).Children(func() {
+					// Keep the selected file beside its platform controls. A long
+					// translated paragraph must not push it below the viewport.
 					if a.reference != "" {
 						label := l.pick("安装包", "Package")
 						if a.code == v.OK {
@@ -232,6 +231,9 @@ func migrationWithFiles(h *desktop, open func(string), choose selectPackage, che
 							ui.Text(a.reference).Style(s.FontSize(13), s.FontWeight(550), s.Wrap(true), s.Grow(1), s.Basis(0), s.MinWidth(0))
 						})
 					}
+					ui.Divider().Style(s.Background(func() s.Color { return k.Theme(c).Border }))
+					ui.Text(a.title).Role(ui.RoleStatus).Style(s.Width(s.Fill), s.FontSize(16), s.FontWeight(650), s.Wrap(true))
+					ui.Text(a.detail).Style(s.Width(s.Fill), s.FontSize(14), s.Wrap(true), s.TextColor(muted))
 				})
 			})
 		})

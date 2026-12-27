@@ -2,7 +2,7 @@
 
 DeziroCanvas 是首个手动更新试点。DeziroTransito 复用 MyGo 更新器。两者都保留自己的主窗口、设置、版本号和发布工作流。其他工具可以继续独立发布，后续按需要逐一接入。
 
-在已有 Go 项目中，可用 `go get github.com/qiyuanhuakai/dezirosdk/sdk@v0.2.0-dev` 固定开发版 SDK。下文示例使用公开模块路径，原型中的 `github.com/qiyuanhuakai/deziro-update` 仅用于历史复验。试点脚本默认查验当前本地源码，方便比较尚未发布的修改。
+在已有 Go 项目中，可用 `go get github.com/qiyuanhuakai/dezirosdk/sdk@v0.2.0-dev.1` 固定开发版 SDK。下文示例使用公开模块路径，原型中的 `github.com/qiyuanhuakai/deziro-update` 仅用于历史复验。试点脚本默认查验当前本地源码，方便比较尚未发布的修改。
 
 ## 本次实测范围
 

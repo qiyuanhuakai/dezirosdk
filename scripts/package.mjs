@@ -11,7 +11,7 @@ import {notices} from './notices.mjs';
 
 const root=dirname(dirname(fileURLToPath(import.meta.url))),dist=join(root,'dist'),build=join(root,'build');
 const {values:o}=parseArgs({options:{'source-only':{type:'boolean'}}});
-const version='0.2.0-dev',kit='Deziro-Native-Kit-'+version,patch='Deziro-Pages-'+version+'.patch';
+const version='0.2.0-dev.1',kit='Deziro-Native-Kit-'+version,patch='Deziro-Pages-'+version+'.patch';
 const env={...process.env,CGO_ENABLED:'0',GOWORK:'off'};
 for(const key of Object.keys(env))if(/^DZ_/i.test(key))delete env[key];
 for(const key of ['GITHUB_TOKEN','GH_TOKEN','DZ_BIN','NODE_OPTIONS','GOOS','GOARCH'])delete env[key];

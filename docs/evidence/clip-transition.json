@@ -4,7 +4,7 @@
   "productionReady": false,
   "last": {
     "schema": 1,
-    "engineBuild": "0.2.0-dev",
+    "engineBuild": "0.2.0-dev.1",
     "scope": "release_plan",
     "tag": "v0.3.3",
     "lastTauri": "v0.3.3",
@@ -78,7 +78,7 @@
   },
   "next": {
     "schema": 1,
-    "engineBuild": "0.2.0-dev",
+    "engineBuild": "0.2.0-dev.1",
     "scope": "release_plan",
     "tag": "v0.4.0",
     "lastTauri": "v0.3.3",
@@ -128,7 +128,7 @@
   },
   "migration": {
     "schema": 1,
-    "engineBuild": "0.2.0-dev",
+    "engineBuild": "0.2.0-dev.1",
     "scope": "release_plan",
     "tag": "v0.4.0",
     "lastTauri": "v0.3.3",
@@ -185,7 +185,7 @@
   },
   "retained": {
     "schema": 1,
-    "engineBuild": "0.2.0-dev",
+    "engineBuild": "0.2.0-dev.1",
     "scope": "release_plan",
     "tag": "v0.4.0",
     "lastTauri": "v0.3.3",
@@ -242,7 +242,7 @@
   },
   "beta": {
     "schema": 1,
-    "engineBuild": "0.2.0-dev",
+    "engineBuild": "0.2.0-dev.1",
     "scope": "release_plan",
     "tag": "v0.4.0-rc.1",
     "lastTauri": "v0.3.3",
@@ -298,7 +298,7 @@
   },
   "early": {
     "schema": 1,
-    "engineBuild": "0.2.0-dev",
+    "engineBuild": "0.2.0-dev.1",
     "scope": "release_plan",
     "tag": "v0.4.0",
     "lastTauri": "v0.3.3",
@@ -356,7 +356,7 @@
   },
   "bridge": {
     "schema": 1,
-    "engineBuild": "0.2.0-dev",
+    "engineBuild": "0.2.0-dev.1",
     "scope": "release_plan",
     "tag": "v0.3.3",
     "lastTauri": "v0.3.3",

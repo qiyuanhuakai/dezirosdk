@@ -41,10 +41,12 @@ go -C ../my-notes run . -tools
 
 外部项目不接受 Deziro 的 `--public-key` 或 `--trust-root`。省略 `--owner` 会沿用 Deziro 原有命名，适合维护者创建系列产品。
 
-除 `minimal` 外，默认生成本地 `go.work`。这种模式需保留项目和 Kit 的相对位置。若希望生成后单独提交应用仓库，可指定公开的 SDK 模块版本。此时 `go.mod` 固定 SDK 依赖，生成器不写 `go.work`，并直接启用 CI。完整预设列表见[根目录说明](../README.md#生成自己的工程)。
+除 `minimal` 外，默认生成本地 `go.work`。引用 SDK 时优先使用相对路径。若项目与 Kit 跨盘，或符号链接会让相对路径指向不同位置，则使用本机绝对路径。请勿提交 `go.work`。迁移电脑后，可按生成项目的 README 重建工作区。
+
+若希望生成后单独提交应用仓库，可指定公开的 SDK 模块版本。此时 `go.mod` 固定 SDK 依赖，生成器不写 `go.work`，并直接启用 CI。完整预设列表见[根目录说明](../README.md#生成自己的工程)。
 
 ~~~sh
-go -C sdk run ./cmd/dz new sketchpad --name "Sketch Pad" --owner example-team --preset workbench --sdk-version v0.2.0-dev --kit .. --dest ../../sketchpad
+go -C sdk run ./cmd/dz new sketchpad --name "Sketch Pad" --owner example-team --preset workbench --sdk-version v0.2.0-dev.1 --kit .. --dest ../../sketchpad
 go -C ../sketchpad test ./...
 ~~~
 

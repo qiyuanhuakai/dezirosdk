@@ -77,7 +77,17 @@ func TestMigrationInteraction(t *testing.T) {
 	click(t, tt, "Windows")
 	click(t, tt, "Tauri")
 	click(t, tt, "x64")
-	visible(t, tt, "先备份，再手动切换到 MyGo", "DezirClip-v0.3.3-windows-x64-MyGo-setup.exe")
+	checkReference := func(file, title, site string) {
+		t.Helper()
+		visible(t, tt, file, title, site)
+		ref, _ := tt.Find(file)
+		advice, _ := tt.Find(title)
+		footer, _ := tt.Find(site)
+		if ref.Y+ref.H > advice.Y || advice.Y+advice.H > footer.Y {
+			t.Fatalf("package hidden behind migration instructions or footer: %+v %+v %+v", ref, advice, footer)
+		}
+	}
+	checkReference(testClipFile, "先备份，再手动切换到 MyGo", "访问官网")
 	tt.Key(0, ui.KeyRight)
 	tt.Advance(time.Millisecond * 160)
 	tt.Frame()
@@ -102,7 +112,7 @@ func TestMigrationInteraction(t *testing.T) {
 	click(t, tt, "DezirClip")
 	visible(t, tt, "native-stable.json")
 	click(t, tt, "Tauri")
-	visible(t, tt, "Back up before switching to MyGo", "DezirClip-MyGo_0.3.3_aarch64.AppImage")
+	checkReference("DezirClip-MyGo_0.3.3_aarch64.AppImage", "Back up before switching to MyGo", "Website")
 	h.live = true
 	click(t, tt, "v0.3.3 release notes")
 	if len(urls) != 1 || urls[0] != "https://github.com/qiyuanhuakai/dezirclip/releases/tag/v0.3.3" {

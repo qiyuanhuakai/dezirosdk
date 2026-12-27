@@ -11,7 +11,7 @@ import {checkLifecycleFiles} from './check-lifecycle.mjs';
 
 const {values:o}=parseArgs({options:{smoke:{type:'boolean'},'source-only':{type:'boolean'},rebuild:{type:'boolean'}}});
 const root=dirname(dirname(fileURLToPath(import.meta.url))),dist=join(root,'dist'),build=join(root,'build');
-const version='0.2.0-dev',name='Deziro-Native-Kit-'+version;
+const version='0.2.0-dev.1',name='Deziro-Native-Kit-'+version;
 const src=name+'.zip',patch='Deziro-Pages-'+version+'.patch';
 const sums='KIT-SHA256SUMS.txt',linux='dz-linux-amd64';
 const programs=['dz','dzfeed','dzproof','DeziroStarter','DeziroWorkbench'];
