@@ -1,0 +1,20 @@
+* text=auto eol=lf
+*.png binary
+*.zip binary
+*.tar.gz binary
+*.patch text eol=lf
+# Frozen inventories must retain the exact bytes included in local evidence.
+adapters/sigstore/testdata/menu-0.2.0/github.json -text
+docs/archive/baseline-0.1.0.json -text
+examples/canvas/github-v0.1.0.json -text
+sdk/testdata/native/set.json -text
+sdk/testdata/products.json -text
+sdk/testdata/native/**/update-*.json -text
+sdk/testdata/hosts/**/dezirclip-candidate.json -text
+sdk/testdata/hosts/**/SHA256SUMS.txt -text
+sdk/testdata/clip-v0.3.3/*.json -text
+sdk/testdata/clip-v0.4.0-rc.*/*.json -text
+*.zsync binary
+adapters/sigstore/testdata/**/SHA256SUMS.txt -text
+adapters/sigstore/testdata/**/*.sigstore.json -text
+adapters/sigstore/roots/*.json -text
