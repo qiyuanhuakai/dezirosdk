@@ -1,0 +1,20 @@
+// Test-only command resolution. The original encoder and subprocess caller
+// are compiled unchanged. No product executable or install command is used.
+package client
+
+import (
+	"context"
+	"errors"
+	"os"
+	"os/exec"
+)
+
+var ErrProtocol = errors.New("protocol error")
+var Version, OS, CPU string
+
+func packageToolCommand(ctx context.Context, action string) (*exec.Cmd, error) {
+	if action != "evaluate-update" {
+		return nil, ErrProtocol
+	}
+	return exec.CommandContext(ctx, os.Getenv("KIT_TEST_POLICY"), Version, OS, CPU), nil
+}

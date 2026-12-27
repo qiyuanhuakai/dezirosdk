@@ -1,0 +1,263 @@
+package main
+
+import (
+	"bytes"
+	"context"
+	"encoding/base64"
+	"encoding/json"
+	"io"
+	"net/http"
+	"os"
+	"slices"
+	"strings"
+	"testing"
+
+	"github.com/qiyuanhuakai/dezirclip/clients/go/client"
+)
+
+// Only required to compile the original, unaltered updater.go.
+type DesktopShell struct{}
+
+type asset struct {
+	URL       string `json:"url"`
+	Signature string `json:"signature"`
+}
+type manifest struct {
+	Version   string           `json:"version"`
+	Platforms map[string]asset `json:"platforms"`
+	MyGo      map[string]asset `json:"mygo_platforms"`
+}
+type decision struct {
+	CurrentVersion, Channel, Status, ChannelVersion string
+	Available                                       *struct {
+		Version, ReleaseURL string
+		Artifact            asset
+	}
+	Support             struct{ CanInstall bool }
+	UnpublishedChannels []string
+}
+type report struct {
+	Tag                 string   `json:"tag"`
+	Targets             []string `json:"targets"`
+	Endpoints           []string `json:"endpoints"`
+	PublishedStatus     string   `json:"publishedStatus"`
+	PublishedChecks     int      `json:"publishedChecks"`
+	LegacyPreviewChecks int      `json:"legacyPreviewChecks"`
+	SimulatedChecks     int      `json:"simulatedChecks"`
+	PreviewSeriesChecks int      `json:"previewSeriesChecks"`
+	MissingPlatforms    int      `json:"missingPlatformsRejected"`
+	Rejections          int      `json:"rejections"`
+}
+
+type mockTransport struct {
+	t       *testing.T
+	names   []string
+	replies [][]byte
+	count   int
+}
+
+func (m *mockTransport) RoundTrip(req *http.Request) (*http.Response, error) {
+	m.t.Helper()
+	if m.count >= len(m.names) {
+		m.t.Fatalf("unexpected request %s", req.URL)
+	}
+	link := "https://github.com/qiyuanhuakai/dezirclip/releases/download/updater-channels/" + m.names[m.count]
+	if req.Method != "GET" || req.URL.String() != link || req.Header.Get("Accept") != "application/json" || req.Header.Get("Authorization") != "" {
+		m.t.Fatal("unexpected channel or request headers", req.URL)
+	}
+	data := m.replies[m.count]
+	m.count++
+	status := http.StatusOK
+	if data == nil {
+		status = http.StatusNotFound
+	}
+	return &http.Response{StatusCode: status, Body: io.NopCloser(bytes.NewReader(data))}, nil
+}
+func encode(t *testing.T, v any) []byte {
+	t.Helper()
+	b, e := json.Marshal(v)
+	if e != nil {
+		t.Fatal(e)
+	}
+	return b
+}
+func decode(t *testing.T, raw []byte) manifest {
+	t.Helper()
+	var entry manifest
+	if err := json.Unmarshal(raw, &entry); err != nil {
+		t.Fatal(err)
+	}
+	return entry
+}
+
+// The release evaluator reads only public file/version metadata. These explicit
+// placeholders cannot validate as Minisign signatures and never reach a
+// production validator, distribution archive or download service.
+func synthetic(t *testing.T, stable []byte, version string) []byte {
+	t.Helper()
+	next := decode(t, stable)
+	next.Version = version
+	next.Platforms = map[string]asset{}
+	for k, value := range next.MyGo {
+		value.URL = strings.ReplaceAll(value.URL, "0.3.3", version)
+		fields := strings.Split(value.URL, "/")
+		metadata := "untrusted comment: offline test only\ntrusted comment: file:" + fields[len(fields)-1] + "\tversion:" + version
+		value.Signature = base64.StdEncoding.EncodeToString([]byte(metadata))
+		next.MyGo[k] = value
+	}
+	return encode(t, next)
+}
+func TestReleasedDesktop(t *testing.T) {
+	var out report
+	out.Tag = os.Getenv("KIT_TEST_TAG")
+	bridge := out.Tag == "v0.3.3"
+	prefix := ""
+	out.PublishedStatus = "available"
+	if bridge {
+		prefix = "native-"
+		out.PublishedStatus = "current"
+	} else if out.Tag != "v0.3.2" {
+		t.Fatal("unexpected tag")
+	}
+	out.Endpoints = []string{prefix + "stable.json", prefix + "preview.json"}
+	source, err := os.ReadFile(out.Endpoints[0])
+	if err != nil {
+		t.Fatal(err)
+	}
+	published := decode(t, source)
+	earlier, err := os.ReadFile("preview.json")
+	if err != nil || decode(t, earlier).Version != "0.3.0-rc.4" {
+		t.Fatal("invalid historical preview", err)
+	}
+	if published.Version != "0.3.3" || len(published.MyGo) != 6 {
+		t.Fatal("unexpected channel")
+	}
+	client.Version = out.Tag[1:]
+	for _, system := range []string{"windows", "linux", "darwin"} {
+		for _, arch := range []string{"x86_64", "aarch64"} {
+			client.OS, client.CPU = system, arch
+			if system == "darwin" {
+				client.OS = "macos"
+			}
+			key := system + "-" + arch
+			out.Targets = append(out.Targets, key)
+			run := func(channel string, replies [][]byte, code string) decision {
+				t.Helper()
+				count := 0
+				switch channel {
+				case "stable":
+					count = 1
+				case "preview":
+					count = 2
+				}
+				if len(replies) != count {
+					t.Fatal("invalid fixture")
+				}
+				m := &mockTransport{t: t, names: out.Endpoints[:count], replies: replies}
+				data, e := checkManualUpdate(context.Background(), channel, &http.Client{Transport: m, CheckRedirect: updateRedirect})
+				if m.count != count {
+					t.Fatalf("%s %s requested %d indexes", key, channel, m.count)
+				}
+				if code != "" {
+					if e == nil || e.Error() != code || len(data) != 0 {
+						t.Fatalf("%s: expected %s, got %v", key, code, e)
+					}
+					out.Rejections++
+					return decision{}
+				}
+				if e != nil {
+					t.Fatalf("%s: %v", key, e)
+				}
+				var d decision
+				if err := json.Unmarshal(data, &d); err != nil {
+					t.Fatal(err)
+				}
+				if d.Channel != channel || d.CurrentVersion != client.Version || d.Support.CanInstall {
+					t.Fatal("invalid host result")
+				}
+				return d
+			}
+			check := func(d decision, status string, expected manifest, absent ...string) {
+				t.Helper()
+				if d.Status != status || d.ChannelVersion != expected.Version || !slices.Equal(d.UnpublishedChannels, absent) {
+					t.Fatalf("%s: got %s %s, unpublished %s", key, d.Status, d.ChannelVersion, d.UnpublishedChannels)
+				}
+				if status == "available" {
+					a := d.Available
+					if a == nil || a.Version != expected.Version || a.ReleaseURL != desktopReleasesURL+"/tag/v"+expected.Version ||
+						a.Artifact.URL == "" || a.Artifact != expected.MyGo[key] {
+						t.Fatalf("%s: wrong artifact for %s", key, expected.Version)
+					}
+				} else if d.Available != nil {
+					t.Fatal("unexpected candidate")
+				}
+			}
+			check(run("stable", [][]byte{source}, ""), out.PublishedStatus, published)
+			check(run("preview", [][]byte{source, nil}, ""), out.PublishedStatus, published, "preview")
+			out.PublishedChecks += 2
+			run("invalid", nil, "update_invalid_endpoint")
+			run("stable", [][]byte{[]byte("null")}, "update_invalid_manifest")
+			run("stable", [][]byte{bytes.Repeat([]byte(" "), 256*1024+1)}, "update_invalid_manifest")
+			if !bridge {
+				check(run("preview", [][]byte{source, earlier}, ""), out.PublishedStatus, published)
+				out.LegacyPreviewChecks++
+				continue
+			}
+			candidate := synthetic(t, source, "0.4.0")
+			rc := synthetic(t, source, "0.4.0-rc.1")
+			check(run("stable", [][]byte{candidate}, ""), "available", decode(t, candidate))
+			check(run("preview", [][]byte{source, rc}, ""), "available", decode(t, rc))
+			check(run("preview", [][]byte{candidate, rc}, ""), "available", decode(t, candidate))
+			out.SimulatedChecks += 3
+			// A Native-only release still has a required empty legacy map
+			// in the published v0.3.3 Rust wire format.
+			noLegacy := bytes.Replace(candidate, []byte(`"platforms":{},`), nil, 1)
+			if bytes.Equal(noLegacy, candidate) {
+				t.Fatal("missing legacy map in test input")
+			}
+			run("stable", [][]byte{noLegacy}, "update_invalid_manifest")
+			out.MissingPlatforms++
+			// Run the existing policy with hypothetical installed versions.
+			// Switching to Stable must never offer a downgrade.
+			rc2 := synthetic(t, source, "0.4.0-rc.2")
+			client.Version = "0.4.0-rc.1"
+			check(run("preview", [][]byte{source, rc2}, ""), "available", decode(t, rc2))
+			check(run("stable", [][]byte{source}, ""), "ahead", published)
+			client.Version = "0.4.0-rc.2"
+			check(run("preview", [][]byte{source, rc2}, ""), "current", decode(t, rc2))
+			check(run("preview", [][]byte{source, rc}, ""), "ahead", decode(t, rc))
+			check(run("preview", [][]byte{candidate, rc2}, ""), "available", decode(t, candidate))
+			check(run("stable", [][]byte{candidate}, ""), "available", decode(t, candidate))
+			client.Version = "0.4.0"
+			check(run("preview", [][]byte{candidate, rc2}, ""), "current", decode(t, candidate))
+			out.PreviewSeriesChecks += 7
+			client.Version = out.Tag[1:]
+			run("stable", [][]byte{rc}, "update_invalid_stable_manifest")
+			missing := decode(t, candidate)
+			delete(missing.MyGo, key)
+			run("stable", [][]byte{encode(t, missing)}, "update_invalid_manifest")
+			wrong := decode(t, candidate)
+			other := "x86_64"
+			if arch == other {
+				other = "aarch64"
+			}
+			wrong.MyGo[key] = wrong.MyGo[system+"-"+other]
+			run("stable", [][]byte{encode(t, wrong)}, "update_untrusted_download")
+			changed := decode(t, candidate)
+			broken := changed.MyGo[key]
+			broken.Signature = published.MyGo[key].Signature
+			changed.MyGo[key] = broken
+			run("stable", [][]byte{encode(t, changed)}, "update_signature_version_mismatch")
+		}
+	}
+	wantFailures := 18
+	if bridge {
+		wantFailures = 48
+	}
+	if out.PublishedChecks != 12 || out.Rejections != wantFailures || bridge && (out.PreviewSeriesChecks != 42 || out.MissingPlatforms != 6) {
+		t.Fatalf("unexpected counts: %+v", out)
+	}
+	if err := os.WriteFile("report.json", encode(t, out), 0600); err != nil {
+		t.Fatal(err)
+	}
+}

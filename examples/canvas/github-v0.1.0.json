@@ -1,0 +1,50 @@
+{
+  "assets": [
+    {
+      "digest": "sha256:83c173af215859dcbfa57c5f950beff48a282806a15a05ed5a5c6c4a3f315130",
+      "name": "deziro-canvas_0.1.0_darwin_amd64.tar.gz",
+      "size": 20542220,
+      "state": "uploaded"
+    },
+    {
+      "digest": "sha256:4378e8a6726eda045e736d825d8a1e18ea98c9005615ea9531124af657e68452",
+      "name": "deziro-canvas_0.1.0_darwin_arm64.tar.gz",
+      "size": 20063501,
+      "state": "uploaded"
+    },
+    {
+      "digest": "sha256:e4066147fba606e3af2cb5dd7f8fa3cccb351633f72393cc5def8e6d38ec373d",
+      "name": "deziro-canvas_0.1.0_linux_amd64.tar.gz",
+      "size": 20469912,
+      "state": "uploaded"
+    },
+    {
+      "digest": "sha256:fb5f7bf85cda2d4fcd9692fec320f3565dc528898102cb1ff56c6016efbeb258",
+      "name": "deziro-canvas_0.1.0_linux_arm64.tar.gz",
+      "size": 19760862,
+      "state": "uploaded"
+    },
+    {
+      "digest": "sha256:4c54fbbfc5581a49729f7d042a6b165fa88f256a360d272c5aebe9de36e3f69b",
+      "name": "deziro-canvas_0.1.0_windows_amd64.zip",
+      "size": 20709895,
+      "state": "uploaded"
+    },
+    {
+      "digest": "sha256:62b4f54a0fc54cb0c3dceb2f2179b567fcf0b5ecab2df00ce34c724023d65e04",
+      "name": "deziro-canvas_0.1.0_windows_arm64.zip",
+      "size": 19967318,
+      "state": "uploaded"
+    },
+    {
+      "digest": "sha256:0b9e12ac669553640ba22d1f5d32f5df7a5fe0b291402b352d1c45ae9fc9f0ab",
+      "name": "SHA256SUMS.txt",
+      "size": 630,
+      "state": "uploaded"
+    }
+  ],
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-12-26T07:30:47Z",
+  "tag_name": "v0.1.0"
+}

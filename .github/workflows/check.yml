@@ -1,0 +1,81 @@
+name: Native Kit checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version-file: starter/go.mod
+          cache-dependency-path: |
+            sdk/go.sum
+            starter/go.sum
+            adapters/sigstore/go.sum
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - name: Check formatting
+        shell: bash
+        run: |
+          set -euo pipefail
+          files="$(gofmt -l sdk starter adapters scripts)"
+          if [[ -n "$files" ]]; then
+            printf '%s\n' "$files"
+            exit 1
+          fi
+      - name: Prepare isolated GTK display
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libgtk-4-1 xvfb xauth dbus-daemon
+      - name: Run Linux window and cross-platform checks
+        if: runner.os == 'Linux'
+        run: xvfb-run -a -s "-screen 0 1280x900x24 -nolisten tcp" dbus-run-session -- node verify.mjs --full --linux-window
+      - name: Exercise all presets on macOS
+        if: runner.os == 'macOS'
+        run: node verify.mjs --race --all-presets
+      - name: Exercise Windows native window and all presets
+        if: runner.os == 'Windows'
+        run: node verify.mjs --race --all-presets --windows-window
+      - name: Keep validation reports
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: verification-${{ runner.os }}-${{ runner.arch }}
+          if-no-files-found: warn
+          retention-days: 14
+          path: |
+            build/verification.json
+            build/verification.md
+            build/registry.json
+            build/release-gate.json
+            build/native-metadata.json
+            build/menu-metadata.json
+            build/demo.json
+            build/rehearsal.json
+            build/lifecycle.json
+            build/pack-test.json
+            build/hosts-metadata.json
+            build/clip-metadata.json
+            build/clip-final-metadata.json
+            build/clip-cutover-metadata.json
+            build/clip-transition.json
+            build/windows-native.json
+            build/linux-native.json

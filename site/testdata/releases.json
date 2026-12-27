@@ -1,0 +1,634 @@
+{
+  "dezirclip": {
+    "assets": [
+      {
+        "name": "DezirClip-0.3.3-1.aarch64.rpm",
+        "state": "uploaded"
+      },
+      {
+        "name": "DezirClip-0.3.3-1.aarch64.rpm.sig",
+        "state": "uploaded"
+      },
+      {
+        "name": "DezirClip-0.3.3-1.x86_64.rpm",
+        "state": "uploaded"
+      },
+      {
+        "name": "DezirClip-0.3.3-1.x86_64.rpm.sig",
+        "state": "uploaded"
+      },
+      {
+        "name": "dezirclip-bin-0.3.3-1-x86_64.pkg.tar.zst",
+        "state": "uploaded"
+      },
+      {
+        "name": "dezirclip-bin-0.3.3-1.src.tar.gz",
+        "state": "uploaded"
+      },
+      {
+        "name": "dezirclip-candidate.json",
+        "state": "uploaded"
+      },
+      {
+        "name": "DezirClip-MyGo-0.3.3-1.aarch64.rpm",
+        "state": "uploaded"
+      },
+      {
+        "name": "DezirClip-MyGo-0.3.3-1.aarch64.rpm.sig",
+        "state": "uploaded"
+      },
+      {
+        "name": "DezirClip-MyGo-0.3.3-1.x86_64.rpm",
+        "state": "uploaded"
+      },
+      {
+        "name": "DezirClip-MyGo-0.3.3-1.x86_64.rpm.sig",
+        "state": "uploaded"
+      },
+      {
+        "name": "dezirclip-mygo-bin-0.3.3-1-x86_64.pkg.tar.zst",
+        "state": "uploaded"
+      },
+      {
+        "name": "dezirclip-mygo-bin-0.3.3-1.src.tar.gz",
+        "state": "uploaded"
+      },
+      {
+        "name": "DezirClip-MyGo_0.3.3_aarch64.AppImage",
+        "state": "uploaded"
+      },
+      {
+        "name": "DezirClip-MyGo_0.3.3_aarch64.AppImage.sig",
+        "state": "uploaded"
+      },
+      {
+        "name": "DezirClip-MyGo_0.3.3_aarch64.AppImage.zsync",
+        "state": "uploaded"
+      },
+      {
+        "name": "DezirClip-MyGo_0.3.3_aarch64.dmg",
+        "state": "uploaded"
+      },
+      {
+        "name": "DezirClip-MyGo_0.3.3_aarch64.dmg.sig",
+        "state": "uploaded"
+      },
+      {
+        "name": "DezirClip-MyGo_0.3.3_amd64.AppImage",
+        "state": "uploaded"
+      },
+      {
+        "name": "DezirClip-MyGo_0.3.3_amd64.AppImage.sig",
+        "state": "uploaded"
+      },
+      {
+        "name": "DezirClip-MyGo_0.3.3_amd64.AppImage.zsync",
+        "state": "uploaded"
+      },
+      {
+        "name": "DezirClip-MyGo_0.3.3_amd64.deb",
+        "state": "uploaded"
+      },
+      {
+        "name": "DezirClip-MyGo_0.3.3_amd64.deb.sig",
+        "state": "uploaded"
+      },
+      {
+        "name": "DezirClip-MyGo_0.3.3_arm64.deb",
+        "state": "uploaded"
+      },
+      {
+        "name": "DezirClip-MyGo_0.3.3_arm64.deb.sig",
+        "state": "uploaded"
+      },
+      {
+        "name": "DezirClip-MyGo_0.3.3_x86_64.dmg",
+        "state": "uploaded"
+      },
+      {
+        "name": "DezirClip-MyGo_0.3.3_x86_64.dmg.sig",
+        "state": "uploaded"
+      },
+      {
+        "name": "DezirClip-v0.3.3-windows-arm64-MyGo-setup.exe",
+        "state": "uploaded"
+      },
+      {
+        "name": "DezirClip-v0.3.3-windows-arm64-MyGo-setup.exe.sig",
+        "state": "uploaded"
+      },
+      {
+        "name": "DezirClip-v0.3.3-windows-x64-MyGo-setup.exe",
+        "state": "uploaded"
+      },
+      {
+        "name": "DezirClip-v0.3.3-windows-x64-MyGo-setup.exe.sig",
+        "state": "uploaded"
+      },
+      {
+        "name": "DezirClip_0.3.3_aarch64.AppImage",
+        "state": "uploaded"
+      },
+      {
+        "name": "DezirClip_0.3.3_aarch64.AppImage.sig",
+        "state": "uploaded"
+      },
+      {
+        "name": "DezirClip_0.3.3_aarch64.AppImage.zsync",
+        "state": "uploaded"
+      },
+      {
+        "name": "DezirClip_0.3.3_amd64.AppImage",
+        "state": "uploaded"
+      },
+      {
+        "name": "DezirClip_0.3.3_amd64.AppImage.sig",
+        "state": "uploaded"
+      },
+      {
+        "name": "DezirClip_0.3.3_amd64.AppImage.zsync",
+        "state": "uploaded"
+      },
+      {
+        "name": "DezirClip_0.3.3_amd64.deb",
+        "state": "uploaded"
+      },
+      {
+        "name": "DezirClip_0.3.3_amd64.deb.sig",
+        "state": "uploaded"
+      },
+      {
+        "name": "DezirClip_0.3.3_arm64-setup.exe",
+        "state": "uploaded"
+      },
+      {
+        "name": "DezirClip_0.3.3_arm64-setup.exe.sig",
+        "state": "uploaded"
+      },
+      {
+        "name": "DezirClip_0.3.3_arm64.deb",
+        "state": "uploaded"
+      },
+      {
+        "name": "DezirClip_0.3.3_arm64.deb.sig",
+        "state": "uploaded"
+      },
+      {
+        "name": "DezirClip_0.3.3_x64-setup.exe",
+        "state": "uploaded"
+      },
+      {
+        "name": "DezirClip_0.3.3_x64-setup.exe.sig",
+        "state": "uploaded"
+      },
+      {
+        "name": "dzc-0.3.3-linux-aarch64.tar.gz",
+        "state": "uploaded"
+      },
+      {
+        "name": "dzc-0.3.3-linux-aarch64.tar.gz.sha256",
+        "state": "uploaded"
+      },
+      {
+        "name": "dzc-0.3.3-linux-x86_64.tar.gz",
+        "state": "uploaded"
+      },
+      {
+        "name": "dzc-0.3.3-linux-x86_64.tar.gz.sha256",
+        "state": "uploaded"
+      },
+      {
+        "name": "dzc-0.3.3-windows-aarch64.zip",
+        "state": "uploaded"
+      },
+      {
+        "name": "dzc-0.3.3-windows-aarch64.zip.sha256",
+        "state": "uploaded"
+      },
+      {
+        "name": "dzc-0.3.3-windows-x86_64.zip",
+        "state": "uploaded"
+      },
+      {
+        "name": "dzc-0.3.3-windows-x86_64.zip.sha256",
+        "state": "uploaded"
+      }
+    ],
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-12-26T10:45:24Z",
+    "tag_name": "v0.3.3"
+  },
+  "dezirotransito": {
+    "assets": [
+      {
+        "name": "dezirotransito-0.4.10-1.aarch64.rpm",
+        "state": "uploaded"
+      },
+      {
+        "name": "dezirotransito-0.4.10-1.x86_64.rpm",
+        "state": "uploaded"
+      },
+      {
+        "name": "dezirotransito-0.4.10-amd64.dmg",
+        "state": "uploaded"
+      },
+      {
+        "name": "dezirotransito-0.4.10-arm64.dmg",
+        "state": "uploaded"
+      },
+      {
+        "name": "dezirotransito-0.4.10-aur.src.tar.gz",
+        "state": "uploaded"
+      },
+      {
+        "name": "dezirotransito-0.4.10-darwin-amd64.mygo-update",
+        "state": "uploaded"
+      },
+      {
+        "name": "dezirotransito-0.4.10-darwin-arm64.mygo-update",
+        "state": "uploaded"
+      },
+      {
+        "name": "dezirotransito-0.4.10-darwin-universal.mygo-update",
+        "state": "uploaded"
+      },
+      {
+        "name": "dezirotransito-0.4.10-linux-amd64.mygo-update",
+        "state": "uploaded"
+      },
+      {
+        "name": "dezirotransito-0.4.10-linux-arm64.mygo-update",
+        "state": "uploaded"
+      },
+      {
+        "name": "dezirotransito-0.4.10-windows-amd64.mygo-update",
+        "state": "uploaded"
+      },
+      {
+        "name": "dezirotransito-0.4.10-windows-arm64.mygo-update",
+        "state": "uploaded"
+      },
+      {
+        "name": "dezirotransito-bin-0.4.10-1-aarch64.pkg.tar.zst",
+        "state": "uploaded"
+      },
+      {
+        "name": "dezirotransito-bin-0.4.10-1-x86_64.pkg.tar.zst",
+        "state": "uploaded"
+      },
+      {
+        "name": "dezirotransito-setup-0.4.10-amd64.exe",
+        "state": "uploaded"
+      },
+      {
+        "name": "dezirotransito-setup-0.4.10-arm64.exe",
+        "state": "uploaded"
+      },
+      {
+        "name": "dezirotransito_0.4.10_amd64.deb",
+        "state": "uploaded"
+      },
+      {
+        "name": "dezirotransito_0.4.10_arm64.deb",
+        "state": "uploaded"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "state": "uploaded"
+      },
+      {
+        "name": "update-darwin-amd64.json",
+        "state": "uploaded"
+      },
+      {
+        "name": "update-darwin-arm64.json",
+        "state": "uploaded"
+      },
+      {
+        "name": "update-darwin-universal.json",
+        "state": "uploaded"
+      },
+      {
+        "name": "update-linux-amd64.json",
+        "state": "uploaded"
+      },
+      {
+        "name": "update-linux-arm64.json",
+        "state": "uploaded"
+      },
+      {
+        "name": "update-windows-amd64.json",
+        "state": "uploaded"
+      },
+      {
+        "name": "update-windows-arm64.json",
+        "state": "uploaded"
+      }
+    ],
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-12-26T03:26:31Z",
+    "tag_name": "v0.4.10"
+  },
+  "deziromenu": {
+    "assets": [
+      {
+        "name": "default.SRCINFO",
+        "state": "uploaded"
+      },
+      {
+        "name": "deziromenu-0.2.0-1.aarch64.rpm",
+        "state": "uploaded"
+      },
+      {
+        "name": "deziromenu-0.2.0-1.x86_64.rpm",
+        "state": "uploaded"
+      },
+      {
+        "name": "deziromenu-0.2.0-windows-amd64-setup.exe",
+        "state": "uploaded"
+      },
+      {
+        "name": "deziromenu-0.2.0-windows-arm64-setup.exe",
+        "state": "uploaded"
+      },
+      {
+        "name": "deziromenu-0.2.0.sigstore.json",
+        "state": "uploaded"
+      },
+      {
+        "name": "deziromenu_0.2.0_amd64.deb",
+        "state": "uploaded"
+      },
+      {
+        "name": "deziromenu_0.2.0_arm64.deb",
+        "state": "uploaded"
+      },
+      {
+        "name": "PKGBUILD",
+        "state": "uploaded"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "state": "uploaded"
+      }
+    ],
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-12-20T12:26:11Z",
+    "tag_name": "v0.2.0"
+  },
+  "dezirobroso": {
+    "assets": [
+      {
+        "name": "dezirobroso-0.4.61-windows-x64-setup.exe",
+        "state": "uploaded"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "state": "uploaded"
+      }
+    ],
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-12-26T08:48:13Z",
+    "tag_name": "v0.4.61"
+  },
+  "dezirocanvas": {
+    "assets": [
+      {
+        "name": "deziro-canvas_0.1.0_darwin_amd64.tar.gz",
+        "state": "uploaded"
+      },
+      {
+        "name": "deziro-canvas_0.1.0_darwin_arm64.tar.gz",
+        "state": "uploaded"
+      },
+      {
+        "name": "deziro-canvas_0.1.0_linux_amd64.tar.gz",
+        "state": "uploaded"
+      },
+      {
+        "name": "deziro-canvas_0.1.0_linux_arm64.tar.gz",
+        "state": "uploaded"
+      },
+      {
+        "name": "deziro-canvas_0.1.0_windows_amd64.zip",
+        "state": "uploaded"
+      },
+      {
+        "name": "deziro-canvas_0.1.0_windows_arm64.zip",
+        "state": "uploaded"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "state": "uploaded"
+      }
+    ],
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-12-26T07:30:47Z",
+    "tag_name": "v0.1.0"
+  },
+  "deziroslides": {
+    "assets": [
+      {
+        "name": "DeziroSlides-0.3.0-linux-amd64.deb",
+        "state": "uploaded"
+      },
+      {
+        "name": "DeziroSlides-0.3.0-linux-amd64.update",
+        "state": "uploaded"
+      },
+      {
+        "name": "DeziroSlides-0.3.0-linux-arm64.deb",
+        "state": "uploaded"
+      },
+      {
+        "name": "DeziroSlides-0.3.0-linux-arm64.update",
+        "state": "uploaded"
+      },
+      {
+        "name": "DeziroSlides-0.3.0-windows-amd64-setup.exe",
+        "state": "uploaded"
+      },
+      {
+        "name": "DeziroSlides-0.3.0-windows-amd64.update",
+        "state": "uploaded"
+      },
+      {
+        "name": "DeziroSlides-0.3.0-windows-arm64-setup.exe",
+        "state": "uploaded"
+      },
+      {
+        "name": "DeziroSlides-0.3.0-windows-arm64.update",
+        "state": "uploaded"
+      },
+      {
+        "name": "DeziroSlides-demo.html",
+        "state": "uploaded"
+      },
+      {
+        "name": "DeziroSlides-report.html",
+        "state": "uploaded"
+      },
+      {
+        "name": "explore.deziro.json",
+        "state": "uploaded"
+      },
+      {
+        "name": "explore.dzs",
+        "state": "uploaded"
+      },
+      {
+        "name": "geometry.deziro.json",
+        "state": "uploaded"
+      },
+      {
+        "name": "geometry.dzs",
+        "state": "uploaded"
+      },
+      {
+        "name": "minimal.dzs",
+        "state": "uploaded"
+      },
+      {
+        "name": "minimal.dzss",
+        "state": "uploaded"
+      },
+      {
+        "name": "minimal.dzst",
+        "state": "uploaded"
+      },
+      {
+        "name": "route.deziro.json",
+        "state": "uploaded"
+      },
+      {
+        "name": "route.dzs",
+        "state": "uploaded"
+      },
+      {
+        "name": "SHA256SUMS",
+        "state": "uploaded"
+      },
+      {
+        "name": "traversal.deziro.json",
+        "state": "uploaded"
+      },
+      {
+        "name": "traversal.dzs",
+        "state": "uploaded"
+      },
+      {
+        "name": "update-linux-amd64.json",
+        "state": "uploaded"
+      },
+      {
+        "name": "update-linux-arm64.json",
+        "state": "uploaded"
+      },
+      {
+        "name": "update-windows-amd64.json",
+        "state": "uploaded"
+      },
+      {
+        "name": "update-windows-arm64.json",
+        "state": "uploaded"
+      }
+    ],
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-12-26T08:30:43Z",
+    "tag_name": "v0.3.0"
+  },
+  "dezirojoy": {
+    "assets": [
+      {
+        "name": "DeziroJoy-0.0.2-aarch64.AppImage",
+        "state": "uploaded"
+      },
+      {
+        "name": "DeziroJoy-0.0.2-aarch64.AppImage.sha256",
+        "state": "uploaded"
+      },
+      {
+        "name": "DeziroJoy-0.0.2-aarch64.rpm",
+        "state": "uploaded"
+      },
+      {
+        "name": "DeziroJoy-0.0.2-aarch64.rpm.sha256",
+        "state": "uploaded"
+      },
+      {
+        "name": "DeziroJoy-0.0.2-win-arm64-setup.exe",
+        "state": "uploaded"
+      },
+      {
+        "name": "DeziroJoy-0.0.2-win-arm64-setup.exe.sha256",
+        "state": "uploaded"
+      },
+      {
+        "name": "DeziroJoy-0.0.2-win-x64-setup.exe",
+        "state": "uploaded"
+      },
+      {
+        "name": "DeziroJoy-0.0.2-win-x64-setup.exe.sha256",
+        "state": "uploaded"
+      },
+      {
+        "name": "DeziroJoy-0.0.2-x86_64.AppImage",
+        "state": "uploaded"
+      },
+      {
+        "name": "DeziroJoy-0.0.2-x86_64.AppImage.sha256",
+        "state": "uploaded"
+      },
+      {
+        "name": "DeziroJoy-0.0.2-x86_64.rpm",
+        "state": "uploaded"
+      },
+      {
+        "name": "DeziroJoy-0.0.2-x86_64.rpm.sha256",
+        "state": "uploaded"
+      },
+      {
+        "name": "DeziroJoy_0.0.2_amd64.deb",
+        "state": "uploaded"
+      },
+      {
+        "name": "DeziroJoy_0.0.2_amd64.deb.sha256",
+        "state": "uploaded"
+      },
+      {
+        "name": "DeziroJoy_0.0.2_arm64.deb",
+        "state": "uploaded"
+      },
+      {
+        "name": "DeziroJoy_0.0.2_arm64.deb.sha256",
+        "state": "uploaded"
+      }
+    ],
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-11-16T04:41:21Z",
+    "tag_name": "v0.0.2"
+  },
+  "deziro-ui": {
+    "assets": [
+      {
+        "name": "deziro-ui-react-0.8.4.tgz",
+        "state": "uploaded"
+      },
+      {
+        "name": "release-candidate.json",
+        "state": "uploaded"
+      }
+    ],
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-12-21T10:20:46Z",
+    "tag_name": "v0.8.4"
+  }
+}

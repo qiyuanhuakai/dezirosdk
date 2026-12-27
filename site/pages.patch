@@ -1,0 +1,322 @@
+diff --git a/.github/workflows/pages.yml b/.github/workflows/pages.yml
+index ee6ee93..95bd676 100644
+--- a/.github/workflows/pages.yml
++++ b/.github/workflows/pages.yml
+@@ -17,8 +17,10 @@ jobs:
+     permissions:
+       contents: read
+     steps:
+-      - uses: actions/checkout@v6
+-      - uses: actions/setup-node@v6
++      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
++        with:
++          persist-credentials: false
++      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+         with:
+           node-version: '24'
+       - name: Prepare site and sync releases
+@@ -28,7 +30,26 @@ jobs:
+           mkdir _site
+           cp -r index.html style.css products.js app.js assets .nojekyll CNAME _site/
+           node scripts/sync-releases.mjs _site/releases.js
+-      - uses: actions/upload-pages-artifact@v4
++      - name: Stage authenticated update catalogs
++        env:
++          DZ_TAG: ${{ vars.DZ_RELEASE_TAG }}
++          DZ_SHA: ${{ vars.DZ_LINUX_AMD64_SHA256 }}
++        shell: bash
++        run: |
++          set -euo pipefail
++          if [[ -z "$DZ_TAG" && -z "$DZ_SHA" ]]; then
++            node scripts/prepare-updates.mjs _site --static-only
++            exit 0
++          fi
++          [[ "$DZ_TAG" =~ ^v[0-9A-Za-z._-]+$ && "$DZ_SHA" =~ ^[0-9a-f]{64}$ ]]
++          export DZ_BIN="$RUNNER_TEMP/dz"
++          curl --fail --silent --show-error --location --max-redirs 5 \
++            --max-time 120 --proto '=https' --proto-redir '=https' \
++            "https://github.com/qiyuanhuakai/dezirosdk/releases/download/$DZ_TAG/dz-linux-amd64" -o "$DZ_BIN"
++          printf '%s  %s\n' "$DZ_SHA" "$DZ_BIN" | sha256sum --check --strict -
++          chmod 700 "$DZ_BIN"
++          node scripts/prepare-updates.mjs _site --check-releases --report "$RUNNER_TEMP/updates.json"
++      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+         with:
+           path: _site
+   deploy:
+@@ -41,5 +62,5 @@ jobs:
+       name: github-pages
+       url: ${{ steps.deployment.outputs.page_url }}
+     steps:
+-      - uses: actions/deploy-pages@v4
++      - uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+         id: deployment
+diff --git a/README.md b/README.md
+index 1a4a14d..336e7e4 100644
+--- a/README.md
++++ b/README.md
+@@ -7,7 +7,9 @@
+ ## 更新产品
+ 
+ - `products.js` 保存介绍、截图、状态、平台和首选安装包格式。`id` 对应仓库名和分享链接。
+-- `scripts/sync-releases.mjs` 读取公开发布和实际附件，生成 `releases.js`。优先采用 GitHub 标记的最新正式版，只有注明 `preview: true` 的平台才会在找不到对应正式包时选用公开预览版。
++- `manual-downloads.json` 保存人工下载的匹配规则。`scripts/sync-releases.mjs` 只读取这份静态数据和 GitHub 发布信息，生成 `releases.js`。只有注明 `preview: true` 的平台才会在找不到对应正式包时选用公开预览版。
++- DezirClip 从 [v0.3.3](https://github.com/qiyuanhuakai/dezirclip/releases/tag/v0.3.3) 过渡到 MyGo Native。缺少所选架构时保留选择并提示无包。迁移说明固定指向最后一版 Tauri 的发布页。新增文件名格式前核对 Native 稳定通道。
++- `update-products.json` 和 `update-keys.json` 单独用于应用内更新。全部产品待启用时，Pages 仅构建静态页面。启用前需独立核实 `DZ_RELEASE_TAG` 和 `DZ_LINUX_AMD64_SHA256` 并接入已批准目录。人工下载链接不能作为应用内更新的授权。
+ - Pages 工作流每天同步，也可在 Actions 中手动运行。同步错误会中止本次部署，保留上一版页面。本地可运行 `node scripts/sync-releases.mjs` 刷新仓库中的下载快照。遇到 API 限流时，可在本地为命令提供 `GITHUB_TOKEN`。
+ - `index.html` 提供导航、下载区和常见问题。`app.js` 管理筛选、详情、下载和主题。`style.css` 提供响应式布局及深浅色样式。
+ - 本地预览可在仓库根目录运行 `python -m http.server 4180 --bind 127.0.0.1`，再打开 http://127.0.0.1:4180/ 。
+diff --git a/app.js b/app.js
+index 228dd30..19ca311 100644
+--- a/app.js
++++ b/app.js
+@@ -68,19 +68,27 @@ function available(p){return releaseData[p.id]?.builds?.[os]?.[arch];}
+ function pkg(p){
+   const build = available(p);
+   const architecture = (os === 'mac' ? ['Intel','Apple 芯片'] : ['x64','ARM64'])[arch];
++  const migration = p.migrationTag ? external(releaseLink(p,p.migrationTag),'迁移说明','migration') : '';
+   if (!build) {
+     const tag = releaseData[p.id]?.tag;
++    if (p.exactArch) {
++      return `<div class="build"><div><span role="status">暂无 ${platforms[os]} ${architecture} 安装包</span>${migration}
++        <small>请核对所选架构，或稍后再试。</small></div></div>`;
++    }
+     return `<div class="build"><div>${external(releaseLink(p,tag),tag || 'GitHub Releases','version')}<small>请在发布页查看 ${architecture} 安装包</small></div></div>`;
+   }
+   const rule = p.downloads[os];
+   const notes = [rule.note, build.preview && '预览版', architecture].filter(Boolean).join(' · ');
+   const format = {exe:'EXE',dmg:'DMG',deb:'DEB',zip:'ZIP','tar.gz':'TAR.GZ',AppImage:'AppImage'}[rule.format];
+-  return `<div class="build"><div>${external(releaseLink(p,build.tag),build.tag,'version')}<small>${notes}</small></div>
++  const version = build.tag === p.migrationTag
++    ? external(releaseLink(p,build.tag),build.tag+' <span class="migration">迁移说明</span>','version')
++    : external(releaseLink(p,build.tag),build.tag,'version') + migration;
++  return `<div class="build"><div>${version}<small>${notes}</small></div>
+     <a class="btn primary compact" href="${assetLink(p,build)}" aria-label="下载 ${p.name} ${platforms[os]} ${architecture}">${icon('download')}下载 ${format}</a></div>`;
+ }
+ function renderDownloads(){
+   $('#platform').innerHTML=controls();
+-  $('#packages').innerHTML=products.filter(p=>p.downloads?.[os] && (available(p) || !releaseData[p.id]?.builds?.[os]?.some(Boolean))).map(p=>`<div class="line">
++  $('#packages').innerHTML=products.filter(p=>p.downloads?.[os] && (p.exactArch || available(p) || !releaseData[p.id]?.builds?.[os]?.some(Boolean))).map(p=>`<div class="line">
+     <a class="identity" href="#${p.id}">${logo(p)}<span class="download-name"><strong>${p.name}</strong>${statusBadge(p)}</span></a>${pkg(p)}</div>`).join('') || '<p>当前系统和架构没有匹配的安装包。</p>';
+ }
+ renderDownloads();
+@@ -93,7 +101,7 @@ function renderInstaller(p){
+   const supported = Object.fromEntries(Object.keys(p.downloads).map(k=>[k,platforms[k]]));
+   if(!supported[os])setOS(Object.keys(supported)[0]);
+   const builds = releaseData[p.id]?.builds?.[os];
+-  const matches = [0,1].filter(index => builds?.[index]);
++  const matches = [0,1].filter(index => p.exactArch || builds?.[index]);
+   if (matches.length && !matches.includes(arch)) arch = matches[0];
+   $('#installer').innerHTML=`<div class="selects">${controls(supported,matches.length ? matches : [0,1])}</div>${pkg(p)}
+     ${external(repo(p)+'/releases','查看全部版本和安装格式','minor')}`;
+diff --git a/index.html b/index.html
+index 5df34e3..bf2336a 100644
+--- a/index.html
++++ b/index.html
+@@ -10,10 +10,10 @@
+   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+   <link rel="preload" href="assets/sky.webp" as="image">
+   <script>try{if(localStorage.getItem('deziro-dark')==='true') document.documentElement.classList.add('dark')}catch{}</script>
+-  <link rel="stylesheet" href="style.css?v=2">
+-  <script defer src="products.js?v=2"></script>
+-  <script defer src="releases.js"></script>
+-  <script defer src="app.js?v=2"></script>
++  <link rel="stylesheet" href="style.css?v=3">
++  <script defer src="products.js?v=3"></script>
++  <script defer src="releases.js?v=3"></script>
++  <script defer src="app.js?v=3"></script>
+ </head>
+ <body id="top">
+   <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+@@ -71,7 +71,11 @@
+       <div>
+         <details><summary>需要一起安装吗？</summary><p>每款桌面应用都可以单独安装。Deziro UI 是开发用的组件库，使用其他产品时无需另行安装。</p></details>
+         <details><summary>怎样选择 x64 和 ARM64？</summary><p>在 Windows「设置 → 系统 → 系统信息」里查看系统类型。大部分 Intel 和 AMD 电脑选择 x64，搭载骁龙处理器的 Windows 电脑通常选择 ARM64。Mac 在「关于本机」里查看芯片。Linux 可运行 <code>uname -m</code>，x86_64 对应 x64，aarch64 对应 ARM64。</p></details>
+-        <details><summary>DezirClip 的两个桌面版本有什么区别？</summary><p>MyGo Native 直接绘制原生界面，Tauri 使用系统 WebView。Windows 和 Linux 的两个版本共用本机历史，安装其中一个就够了。下载中心提供 MyGo Native，<a href="https://github.com/qiyuanhuakai/dezirclip/releases/latest">正式发布页</a>也可找到 Tauri 版。macOS 目前提供原生预览版。</p></details>
++        <details><summary>DezirClip 的 Tauri 用户怎样转到 MyGo Native？</summary>
++          <p><a href="https://github.com/qiyuanhuakai/dezirclip/releases/tag/v0.3.3">v0.3.3</a> 是最后一版 Tauri，可以继续使用。从 v0.4.0 起，桌面版只提供 MyGo Native。Tauri 的应用内更新不会自动换到原生版。</p>
++          <p>换用原生版时，请在「设置 → 数据管理」备份到新位置，记下数据目录，关闭旧版自启，从托盘退出。按系统和处理器选择 <a href="#dezirclip">MyGo Native 安装包</a>，打开后核对历史、附件和受保护条目。请保留备份，避免同时运行两个版本。</p>
++          <p>已经使用早期 MyGo Native 的用户，请先更新到 v0.3.3，以便通过独立通道接收后续更新。</p>
++        </details>
+         <details><summary>在哪里反馈问题或提出建议？</summary><p>打开产品详情，点击「源代码」进入对应仓库，在 Issues 中附上系统版本、产品版本和复现步骤。提交截图前，请遮住剪贴板内容、文件路径等私人信息。</p></details>
+       </div>
+     </section>
+diff --git a/products.js b/products.js
+index cc1a6ac..7657e28 100644
+--- a/products.js
++++ b/products.js
+@@ -2,17 +2,18 @@
+ const products = [
+   {
+     id:'dezirclip', name:'DezirClip', icon:'clip.png', type:'剪贴板管理',
++    exactArch:true, migrationTag:'v0.3.3',
+     description:'搜索剪贴板里的文字、图片和文件，把常用内容置顶，再粘贴回原来的窗口。',
+     features:[
+       ['找回上一条复制记录','按内容或类型查找，给常用片段加标签，把总要用到的地址和模板置顶。'],
+       ['粘贴回原来的位置','打开历史面板选中条目，送回刚才的输入框。系统权限不足时可以先复制，再手动粘贴。'],
+-      ['选择界面','Windows 和 Linux 可选原生版或 Tauri 版。macOS 原生版从菜单栏打开。']
++      ['转到 MyGo Native','v0.3.3 是最后一版 Tauri。换用原生版前，请先备份数据，关闭旧版自启并从托盘退出。早期 MyGo 用户请先更新到 v0.3.3。']
+     ],
+     shot:'clipboard.png', caption:'MyGo Native 版的剪贴板历史与分类筛选',
+     doc:'blob/master/README.zh-CN.md',
+     downloads:{
+       windows:{format:'exe',variant:'MyGo',note:'MyGo Native'},
+-      mac:{format:'dmg',variant:'MyGo',note:'MyGo Native',preview:true},
++      mac:{format:'dmg',variant:'MyGo',note:'MyGo Native'},
+       linux:{format:'AppImage',variant:'MyGo',note:'MyGo Native'}
+     }
+   },
+diff --git a/releases.js b/releases.js
+index a584db0..f722b6c 100644
+--- a/releases.js
++++ b/releases.js
+@@ -1,41 +1,41 @@
+ // Generated by scripts/sync-releases.mjs from public GitHub Releases.
+ const releases = {
+   "dezirclip": {
+-    "tag": "v0.2.0",
++    "tag": "v0.3.3",
+     "builds": {
+       "windows": [
+         {
+-          "tag": "v0.2.0",
+-          "file": "DezirClip-v0.2.0-windows-x64-MyGo-setup.exe",
++          "tag": "v0.3.3",
++          "file": "DezirClip-v0.3.3-windows-x64-MyGo-setup.exe",
+           "preview": false
+         },
+         {
+-          "tag": "v0.2.0",
+-          "file": "DezirClip-v0.2.0-windows-arm64-MyGo-setup.exe",
++          "tag": "v0.3.3",
++          "file": "DezirClip-v0.3.3-windows-arm64-MyGo-setup.exe",
+           "preview": false
+         }
+       ],
+       "mac": [
+         {
+-          "tag": "v0.3.0-rc.4",
+-          "file": "DezirClip-MyGo_0.3.0-rc.4_x86_64.dmg",
+-          "preview": true
++          "tag": "v0.3.3",
++          "file": "DezirClip-MyGo_0.3.3_x86_64.dmg",
++          "preview": false
+         },
+         {
+-          "tag": "v0.3.0-rc.4",
+-          "file": "DezirClip-MyGo_0.3.0-rc.4_aarch64.dmg",
+-          "preview": true
++          "tag": "v0.3.3",
++          "file": "DezirClip-MyGo_0.3.3_aarch64.dmg",
++          "preview": false
+         }
+       ],
+       "linux": [
+         {
+-          "tag": "v0.2.0",
+-          "file": "DezirClip-MyGo_0.2.0_amd64.AppImage",
++          "tag": "v0.3.3",
++          "file": "DezirClip-MyGo_0.3.3_amd64.AppImage",
+           "preview": false
+         },
+         {
+-          "tag": "v0.2.0",
+-          "file": "DezirClip-MyGo_0.2.0_aarch64.AppImage",
++          "tag": "v0.3.3",
++          "file": "DezirClip-MyGo_0.3.3_aarch64.AppImage",
+           "preview": false
+         }
+       ]
+diff --git a/scripts/sync-releases.mjs b/scripts/sync-releases.mjs
+index 1e38cd0..177174e 100644
+--- a/scripts/sync-releases.mjs
++++ b/scripts/sync-releases.mjs
+@@ -1,15 +1,18 @@
+ import { readFile, writeFile } from 'node:fs/promises';
+-import { runInNewContext } from 'node:vm';
+ 
+-const source = await readFile(new URL('../products.js', import.meta.url), 'utf8');
+-const products = runInNewContext(source + '\nproducts');
++const products = JSON.parse(await readFile(new URL('../manual-downloads.json', import.meta.url), 'utf8'));
++if (!Array.isArray(products) || products.length === 0 ||
++    products.some(({id}) => typeof id !== 'string' || !/^[a-z0-9][a-z0-9-]*$/.test(id)) ||
++    new Set(products.map(p => p.id)).size !== products.length) {
++  throw new Error('Invalid manual download list');
++}
+ const api = 'https://api.github.com/repos/qiyuanhuakai/';
+ const architecturePatterns = [/(?:^|[-_])(?:x86_64|amd64|x64)(?=[-_.]|$)/i, /(?:^|[-_])(?:aarch64|arm64)(?=[-_.]|$)/i];
+ 
+ async function request(id, path, allowMissing = false) {
+   const headers = { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+   if (process.env.GITHUB_TOKEN) headers.Authorization = 'Bearer ' + process.env.GITHUB_TOKEN;
+-  const response = await fetch(api + id + path, { headers, signal: AbortSignal.timeout(20000) });
++  const response = await fetch(api + id + path, { headers, redirect: 'error', signal: AbortSignal.timeout(20000) });
+   if (allowMissing && response.status === 404) return null;
+   if (!response.ok) throw new Error(`${id}${path}: HTTP ${response.status}`);
+   return response.json();
+@@ -22,6 +25,10 @@ function pickAsset(release, system, rule, architecture) {
+     const lower = name.toLowerCase();
+     if (!lower.endsWith('.' + rule.format.toLowerCase()) || !architecturePatterns[architecture].test(name)) return false;
+     if (rule.variant && !name.includes(rule.variant)) return false;
++    if (rule.files) {
++      const expected = rule.files[architecture].replace('{tag}', release.tag_name).replace('{version}', release.tag_name.replace(/^v/, ''));
++      if (name !== expected) return false;
++    }
+     if (rule.format === 'exe') return /[-_]setup(?=[-_.])/i.test(name);
+     if (rule.format === 'zip') return /[-_](?:win|windows)[-_.]/i.test(name);
+     if (rule.format === 'tar.gz') return (system === 'mac' ? /[-_](?:darwin|macos)[-_.]/i : /[-_]linux[-_.]/i).test(name);
+@@ -32,7 +39,10 @@ function pickAsset(release, system, rule, architecture) {
+ async function syncProduct(product) {
+   const {id, downloads} = product;
+   const latest = await request(id, '/releases/latest', true);
+-  const stable = published(latest) && !latest.prerelease ? latest : null;
++  // Manual Native links use only final release filenames. An RC is never a
++  // substitute, even if the release was mistakenly marked stable.
++  const stable = published(latest) && latest.prerelease === false &&
++    (!product.stableOnly || /^v(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/.test(latest.tag_name)) ? latest : null;
+   const builds = Object.fromEntries(Object.keys(downloads || {}).map(system => [system, [null, null]]));
+   const demo = product.demoAsset && stable && files(stable).find(file => file.name === product.demoAsset);
+   const react = product.examples && stable && files(stable).find(file => /^deziro-ui-react-.*\.tgz$/.test(file.name));
+@@ -52,7 +62,7 @@ async function syncProduct(product) {
+     }
+   }
+   if (stable) match(stable);
+-  if (Object.entries(downloads || {}).some(([system, rule]) => rule.preview && builds[system].includes(null))) {
++  if (!product.stableOnly && Object.entries(downloads || {}).some(([system, rule]) => rule.preview && builds[system].includes(null))) {
+     for (let page = 1; page <= 5; page++) {
+       const releases = await request(id, '/releases?per_page=100&page=' + page);
+       for (const release of releases) {
+diff --git a/style.css b/style.css
+index 0161dc0..9892a94 100644
+--- a/style.css
++++ b/style.css
+@@ -141,6 +141,8 @@ select:hover{border-color:var(--ink)}
+ .build{gap:16px;justify-content:space-between}
+ .build small,.hint,figcaption{display:block;color:var(--muted);font-size:.875rem}
+ .version{font-size:.9375rem}
++.migration{display:inline-block;margin-inline-start:12px;color:var(--ink);font-size:.875rem;font-weight:500;text-decoration:underline;text-underline-offset:3px}
++.migration:hover{text-decoration-thickness:2px}
+ .btn.compact{min-height:42px;font-size:.9rem;border-radius:12px;padding:7px 16px}
+ .hint{margin-top:17px}
+ .faq{display:grid;grid-template-columns:1fr 2.2fr;gap:25px;padding-bottom:88px}
+@@ -263,6 +265,8 @@ kbd{display:inline-block;text-align:center;padding:10px;min-width:58px;margin-ri
+   .close{margin:6px 6px 0 0}
+ }
+ @media(max-width:400px){
++  .selects label:after{right:11px}
++  select{padding-inline:10px 27px;font-size:.9rem}
+   .wrap{width:calc(100% - 28px)}
+   #filters{font-size:.81rem}
+   #filters button{padding-inline:3px}
+@@ -273,6 +277,12 @@ kbd{display:inline-block;text-align:center;padding:10px;min-width:58px;margin-ri
+   #pane h2{font-size:1.18rem}
+   .btn.compact svg{display:none}
+ }
++@media(max-width:340px){
++  #installer .selects{flex-wrap:wrap}
++  #installer .selects label{flex:1 1 124px}
++  #installer .build{flex-wrap:wrap;row-gap:10px}
++  #installer .build .btn{width:100%}
++}
+ @media(prefers-reduced-motion:reduce){
+   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ }

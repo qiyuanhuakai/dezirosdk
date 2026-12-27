@@ -1,0 +1,30 @@
+{
+  "commit": "c7daefd73e2f925cf575491e6c745960878638c7",
+  "files": {
+    "products.js": "4853ff6748a2cf1f5f939c1569e0fba1dc1e9ad79f4a65b871135d7e0022d04f",
+    ".github/workflows/pages.yml": "675be3cf79bf4c14e63f178967f657ca1942d3e4c07fbce0cf0b14dc6943c04c",
+    "scripts/sync-releases.mjs": "6ab42046ddd5d29e4f07215051ff605d308fbd429e70059e488ea42d750ba556",
+    "app.js": "de612265613d7fc59772ac2aedffc4eb8541749ba5f0a0fd199157c225eecc18",
+    "index.html": "a8de535a6f1b13451cf330f8ce4e183dd4b2c394966985a4482cabd661368006",
+    "style.css": "f35c9855ec3ad9aaebafb62f28b792fb4805c713b0658f4ebafccc5b29ccb024",
+    "README.md": "f73eee6fa32b7ea732da77a3bf183433e4b7a87df8aeadc1ca30f90ce226eb24",
+    "releases.js": "37c2b2299fdc04e712098dc9535ad61756ed7010fc9db1175d44559ff38a9ad3"
+  },
+  "assets": {
+    "assets/broso.png": "86797ff7518eb7748c8b60e1ea285ebb54c1dfd75ad7354bec10348e8d05cb2c",
+    "assets/canvas.svg": "51eb78c65f7e79c9ebfa77bab5c682b40dede3a6e3a0013de4aac3fde6db90aa",
+    "assets/clip.png": "2b67dabf483ffc6337e243b983b22a11f9104fb2141af41b3498e7246ee6e3ff",
+    "assets/clipboard.png": "12732f3fb0b3e5f5068221c1edb5e31a7ba0c5b2be08072480de9c34ce0c2577",
+    "assets/components.png": "ed6c8e2c581596f337c87ddd514d6f53bc561a2935899c7ffd5b7712c4016f02",
+    "assets/joy.png": "c921257f9ea6bf5b05010c48d5ffa8a71e847f67be15aeb091e3015e3324a5ca",
+    "assets/mark.svg": "f1bcfec76c5351658f3a8296825cfe9f737495a27b8e65acba55c557fb059d20",
+    "assets/menu.png": "f6ad412a6ed104471ba4cadc8bfd588379c9f2abf484e5d4ce5681acb6f79156",
+    "assets/peach.webp": "810693e5c7ca6daf7f0d2053ef17829c4c6ade383e86ccae75cfa24c7492bfa9",
+    "assets/shelf.png": "4e3b1b9b8eaac012cf6d58ab1aac144ce1379fe852e9f8c7a5ffad873d98b3c0",
+    "assets/sky.webp": "daa360cbb67c74ff509c679ef45e8d18ee93500cfd9ad9a57cfed47df30e139f",
+    "assets/slides-report.png": "82b373fabebc2b524bbe1e1372b73e47df5c617ff0526b3545e7f908f01e2302",
+    "assets/slides.png": "94443bd4a767ed0a3d23d63e43ffa16c487bca6eaed955e41377004805bd37bd",
+    "assets/transito.png": "bdd30a2519726ce4fe926aaf675c3c99ae38de856852c810681823cb0a11a684",
+    "assets/ui.svg": "9dcca8bccc8015500e192b4aa0b20de0cfe513f5419b0872d9350c0a2b49ded2"
+  }
+}

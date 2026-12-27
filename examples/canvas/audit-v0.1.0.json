@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "engineBuild": "0.2.0-dev",
+  "id": "dezirocanvas",
+  "version": "v0.1.0",
+  "action": "audit",
+  "scope": "local_archives_and_frozen_metadata",
+  "status": "pending",
+  "code": "PROOF_MISSING",
+  "assets": [
+    {
+      "target": "darwin-amd64-portable",
+      "asset": {
+        "name": "deziro-canvas_0.1.0_darwin_amd64.tar.gz",
+        "size": 20542220,
+        "sha256": "83c173af215859dcbfa57c5f950beff48a282806a15a05ed5a5c6c4a3f315130"
+      },
+      "binary": {
+        "entry": "deziro-canvas",
+        "size": 30704096,
+        "sha256": "7947b6bba003e96805c83822de4a2234f2ae5596560b2b22467b95afd477d4df",
+        "os": "darwin",
+        "architectures": [
+          "amd64"
+        ],
+        "program": "github.com/qiyuanhuakai/dezirocanvas/cmd/deziro-canvas",
+        "module": "github.com/qiyuanhuakai/dezirocanvas",
+        "version": "v0.1.0+dirty",
+        "revision": "5fa141a1f50ebad1ba5f1ad4fb167c6893c5b5a8",
+        "modified": true
+      },
+      "resources": {
+        "files": 14,
+        "bytes": 6019930,
+        "sha256": "5cc7a62416422bfc9eade9914703de78b88b8239ebe91c19cbd6bd107a473595"
+      },
+      "entries": 19
+    },
+    {
+      "target": "darwin-arm64-portable",
+      "asset": {
+        "name": "deziro-canvas_0.1.0_darwin_arm64.tar.gz",
+        "size": 20063501,
+        "sha256": "4378e8a6726eda045e736d825d8a1e18ea98c9005615ea9531124af657e68452"
+      },
+      "binary": {
+        "entry": "deziro-canvas",
+        "size": 29395762,
+        "sha256": "ae627efaccee143d13e8e3dc7dbc534e93ef1f056a391140d3c7870fd1af7569",
+        "os": "darwin",
+        "architectures": [
+          "arm64"
+        ],
+        "program": "github.com/qiyuanhuakai/dezirocanvas/cmd/deziro-canvas",
+        "module": "github.com/qiyuanhuakai/dezirocanvas",
+        "version": "v0.1.0",
+        "revision": "5fa141a1f50ebad1ba5f1ad4fb167c6893c5b5a8",
+        "modified": false
+      },
+      "resources": {
+        "files": 14,
+        "bytes": 6019930,
+        "sha256": "5cc7a62416422bfc9eade9914703de78b88b8239ebe91c19cbd6bd107a473595"
+      },
+      "entries": 19
+    },
+    {
+      "target": "linux-amd64-portable",
+      "asset": {
+        "name": "deziro-canvas_0.1.0_linux_amd64.tar.gz",
+        "size": 20469912,
+        "sha256": "e4066147fba606e3af2cb5dd7f8fa3cccb351633f72393cc5def8e6d38ec373d"
+      },
+      "binary": {
+        "entry": "deziro-canvas",
+        "size": 30445831,
+        "sha256": "8bbbd016434a90eaa8bad4eae31dd455467120ff77621dc231c0ee93da02506e",
+        "os": "linux",
+        "architectures": [
+          "amd64"
+        ],
+        "program": "github.com/qiyuanhuakai/dezirocanvas/cmd/deziro-canvas",
+        "module": "github.com/qiyuanhuakai/dezirocanvas",
+        "version": "v0.1.0",
+        "revision": "5fa141a1f50ebad1ba5f1ad4fb167c6893c5b5a8",
+        "modified": false
+      },
+      "resources": {
+        "files": 14,
+        "bytes": 6019930,
+        "sha256": "5cc7a62416422bfc9eade9914703de78b88b8239ebe91c19cbd6bd107a473595"
+      },
+      "entries": 19
+    },
+    {
+      "target": "linux-arm64-portable",
+      "asset": {
+        "name": "deziro-canvas_0.1.0_linux_arm64.tar.gz",
+        "size": 19760862,
+        "sha256": "fb5f7bf85cda2d4fcd9692fec320f3565dc528898102cb1ff56c6016efbeb258"
+      },
+      "binary": {
+        "entry": "deziro-canvas",
+        "size": 29032711,
+        "sha256": "73223c305da501eed7c52556691716a5a7032d85b389244d59520a0bf347221b",
+        "os": "linux",
+        "architectures": [
+          "arm64"
+        ],
+        "program": "github.com/qiyuanhuakai/dezirocanvas/cmd/deziro-canvas",
+        "module": "github.com/qiyuanhuakai/dezirocanvas",
+        "version": "v0.1.0+dirty",
+        "revision": "5fa141a1f50ebad1ba5f1ad4fb167c6893c5b5a8",
+        "modified": true
+      },
+      "resources": {
+        "files": 14,
+        "bytes": 6019930,
+        "sha256": "5cc7a62416422bfc9eade9914703de78b88b8239ebe91c19cbd6bd107a473595"
+      },
+      "entries": 19
+    },
+    {
+      "target": "windows-amd64-portable",
+      "asset": {
+        "name": "deziro-canvas_0.1.0_windows_amd64.zip",
+        "size": 20709895,
+        "sha256": "4c54fbbfc5581a49729f7d042a6b165fa88f256a360d272c5aebe9de36e3f69b"
+      },
+      "binary": {
+        "entry": "deziro-canvas.exe",
+        "size": 30800896,
+        "sha256": "45781a5dc20856ec8cec083a6aa48d91e64863247c7691b85b919cbb4dbdee9d",
+        "os": "windows",
+        "architectures": [
+          "amd64"
+        ],
+        "program": "github.com/qiyuanhuakai/dezirocanvas/cmd/deziro-canvas",
+        "module": "github.com/qiyuanhuakai/dezirocanvas",
+        "version": "v0.1.0",
+        "revision": "5fa141a1f50ebad1ba5f1ad4fb167c6893c5b5a8",
+        "modified": false
+      },
+      "resources": {
+        "files": 15,
+        "bytes": 6020568,
+        "sha256": "c7f31e8a4127ce3aa5e7ff3ac86193227ce2bd824bc011e7c69c9ff53bbf72c6"
+      },
+      "entries": 16
+    },
+    {
+      "target": "windows-arm64-portable",
+      "asset": {
+        "name": "deziro-canvas_0.1.0_windows_arm64.zip",
+        "size": 19967318,
+        "sha256": "62b4f54a0fc54cb0c3dceb2f2179b567fcf0b5ecab2df00ce34c724023d65e04"
+      },
+      "binary": {
+        "entry": "deziro-canvas.exe",
+        "size": 29084160,
+        "sha256": "f40e38fd65a69aea38e9279621683fce3647f5703139bb13ef0e6c8aca5dedf9",
+        "os": "windows",
+        "architectures": [
+          "arm64"
+        ],
+        "program": "github.com/qiyuanhuakai/dezirocanvas/cmd/deziro-canvas",
+        "module": "github.com/qiyuanhuakai/dezirocanvas",
+        "version": "v0.1.0+dirty",
+        "revision": "5fa141a1f50ebad1ba5f1ad4fb167c6893c5b5a8",
+        "modified": true
+      },
+      "resources": {
+        "files": 15,
+        "bytes": 6020568,
+        "sha256": "c7f31e8a4127ce3aa5e7ff3ac86193227ce2bd824bc011e7c69c9ff53bbf72c6"
+      },
+      "entries": 16
+    }
+  ],
+  "matched": 6,
+  "unclean": [
+    "darwin-amd64-portable",
+    "linux-arm64-portable",
+    "windows-arm64-portable"
+  ],
+  "publicSnapshotSHA256": "9c31a196ddc895fa8f602c0fcdb654c43b8f534de89fdd8b3aede205d8ee1f6b",
+  "matrixSHA256": "6aaca6b1379e7614c9d8e7f22602e1016bba0061fb85f9ccad497a2b48e62451"
+}

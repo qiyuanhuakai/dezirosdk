@@ -1,0 +1,95 @@
+name: Attest Native Kit
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  build:
+    if: github.repository == 'qiyuanhuakai/dezirosdk' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Require the verified source revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.commit.verification.verified')" = true
+          git ls-files | LC_ALL=C sort > "$RUNNER_TEMP/files"
+          LC_ALL=C sort scripts/kit-files.txt | diff -u "$RUNNER_TEMP/files" -
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version-file: starter/go.mod
+          cache: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - name: Build and verify the archives from a clean checkout
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libgtk-4-1 xvfb xauth dbus-daemon
+          for mod in sdk starter adapters/sigstore; do
+            go -C "$mod" mod download
+            go -C "$mod" mod verify
+          done
+          xvfb-run -a -s "-screen 0 1280x900x24 -nolisten tcp" dbus-run-session -- node scripts/package.mjs
+          xvfb-run -a -s "-screen 0 1280x900x24 -nolisten tcp" dbus-run-session -- node scripts/verify-dist.mjs --smoke --rebuild
+          (cd dist && sha256sum -c SHA256SUMS.txt)
+          git diff --exit-code
+          mkdir assets
+          cp LICENSE dist/Deziro-Native-Kit-*.zip dist/Deziro-Pages-*.patch dist/dz-linux-amd64 assets/
+          (cd assets && sha256sum LICENSE *.zip *.patch dz-linux-amd64 > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: unsigned-bundle
+          path: assets/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+
+  attest:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      attestations: write
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: unsigned-bundle
+          path: assets
+      - name: Confirm the expected files
+        working-directory: assets
+        run: |
+          set -euo pipefail
+          test "$(find . -mindepth 1 | wc -l)" -eq 7
+          sha256sum LICENSE Deziro-Native-Kit-0.2.0-dev{,-linux-amd64,-windows-amd64}.zip Deziro-Pages-0.2.0-dev.patch dz-linux-amd64 | LC_ALL=C sort > "$RUNNER_TEMP/expected"
+          LC_ALL=C sort SHA256SUMS.txt | diff -u "$RUNNER_TEMP/expected" -
+      - name: Sign the artifact digests with GitHub build provenance
+        id: provenance
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
+        with:
+          subject-path: assets/*
+          create-storage-record: false
+      - name: Save the verification bundle
+        env:
+          PROOF: ${{ steps.provenance.outputs.bundle-path }}
+        run: cp "$PROOF" assets/Deziro-Native-Kit-0.2.0-dev.sigstore.json
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: signed-bundle
+          path: assets/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
