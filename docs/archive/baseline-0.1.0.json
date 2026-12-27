@@ -1,0 +1,45 @@
+{
+  "sha256": "562f3b7bdaf5a600d376f5ff9282b55c8a42fdce454d6d3f374055aa3cd736d5",
+  "observed": {
+    "R01": [
+      {
+        "pages": 0,
+        "sdk": "v2.0.0"
+      },
+      {
+        "pages": 0,
+        "sdk": "v1.0.0"
+      }
+    ],
+    "R02": {
+      "pages": 0,
+      "sdk": "release expired"
+    },
+    "R03": {
+      "pages": 0,
+      "sdk": "invalid or unauthenticated release"
+    },
+    "R04": {
+      "pages": 0,
+      "sdk": "invalid or unauthenticated release"
+    },
+    "R05": {
+      "pages": 0,
+      "sdk": "v1.0.0"
+    },
+    "R06": {
+      "pages": 0
+    },
+    "R07": {
+      "generator": 0,
+      "go": 1
+    },
+    "R08": {
+      "known": 1,
+      "fresh": 0
+    },
+    "R09": {
+      "universal": 1
+    }
+  }
+}

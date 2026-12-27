@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "engineBuild": "0.2.0-dev",
+  "profile": "release",
+  "status": "pending",
+  "code": "NO_TARGET",
+  "products": [
+    {
+      "id": "dezirclip",
+      "state": "pending",
+      "source": "disabled",
+      "policyDigest": "06054dcd98232a0cf1055382231d5d664ca50ba9fbbd8b5764f5efda8800e85b",
+      "retryable": false
+    },
+    {
+      "id": "dezirobroso",
+      "state": "pending",
+      "source": "disabled",
+      "policyDigest": "fb508743cde034c9c2eb3ae5752027a0596717701f32da152b84714a6e109d87",
+      "retryable": false
+    },
+    {
+      "id": "dezirocanvas",
+      "state": "pending",
+      "source": "disabled",
+      "policyDigest": "a4f44afca09d6c72f347cc04cfa8d5fdf593f02d9cdca81000a82158f9971d56",
+      "retryable": false
+    },
+    {
+      "id": "deziromenu",
+      "state": "pending",
+      "source": "disabled",
+      "policyDigest": "f26d34d8dc0734aaac87d4c19b38af6475712e97cb26f4955f9a541fa2224c10",
+      "retryable": false
+    },
+    {
+      "id": "deziroslides",
+      "state": "pending",
+      "source": "disabled",
+      "policyDigest": "bd5c5fa7ebfbfe3406b164ab6596ce76dc96948aaab96b99f38114fb884eaa44",
+      "retryable": false
+    },
+    {
+      "id": "dezirotransito",
+      "state": "pending",
+      "source": "disabled",
+      "policyDigest": "b3f67ae533d45b9f7ebd9a7e4e6b9e7861a598536719bf44542e774cc25a76ae",
+      "retryable": false
+    }
+  ],
+  "approved": 0,
+  "retained": 0,
+  "active": 0,
+  "missing": [
+    "active_product"
+  ]
+}

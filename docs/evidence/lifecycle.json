@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "scope": "isolated_local_service_with_synthetic_versions",
+  "cases": [
+    {
+      "case": "healthy",
+      "phase": "committed",
+      "code": "OK",
+      "reason": "healthy",
+      "activeVersion": "v1.1.0",
+      "restoredHostStarted": false,
+      "healthConfirmed": true,
+      "journalReopened": false
+    },
+    {
+      "case": "no_consent",
+      "phase": "deferred",
+      "code": "CONSENT_REQUIRED",
+      "reason": "consent_required",
+      "activeVersion": "v1.0.0",
+      "restoredHostStarted": false,
+      "healthConfirmed": false,
+      "journalReopened": false
+    },
+    {
+      "case": "managed",
+      "phase": "deferred",
+      "code": "MANAGED_INSTALL",
+      "reason": "managed_install",
+      "activeVersion": "v1.0.0",
+      "restoredHostStarted": false,
+      "healthConfirmed": false,
+      "journalReopened": false
+    },
+    {
+      "case": "old_busy",
+      "phase": "deferred",
+      "code": "HOST_BUSY",
+      "reason": "host_busy",
+      "activeVersion": "v1.0.0",
+      "restoredHostStarted": false,
+      "healthConfirmed": false,
+      "journalReopened": false
+    },
+    {
+      "case": "crash",
+      "phase": "rolled_back",
+      "code": "OK",
+      "reason": "crash",
+      "activeVersion": "v1.0.0",
+      "restoredHostStarted": true,
+      "healthConfirmed": true,
+      "journalReopened": true
+    },
+    {
+      "case": "timeout",
+      "phase": "rolled_back",
+      "code": "OK",
+      "reason": "timeout",
+      "activeVersion": "v1.0.0",
+      "restoredHostStarted": true,
+      "healthConfirmed": true,
+      "journalReopened": true
+    },
+    {
+      "case": "stale",
+      "phase": "rolled_back",
+      "code": "OK",
+      "reason": "stale",
+      "activeVersion": "v1.0.0",
+      "restoredHostStarted": true,
+      "healthConfirmed": true,
+      "journalReopened": true
+    },
+    {
+      "case": "wrong_process",
+      "phase": "rolled_back",
+      "code": "OK",
+      "reason": "wrong_process",
+      "activeVersion": "v1.0.0",
+      "restoredHostStarted": true,
+      "healthConfirmed": true,
+      "journalReopened": true
+    },
+    {
+      "case": "wrong_image",
+      "phase": "rolled_back",
+      "code": "OK",
+      "reason": "wrong_image",
+      "activeVersion": "v1.0.0",
+      "restoredHostStarted": true,
+      "healthConfirmed": true,
+      "journalReopened": true
+    },
+    {
+      "case": "wrong_version",
+      "phase": "rolled_back",
+      "code": "OK",
+      "reason": "wrong_version",
+      "activeVersion": "v1.0.0",
+      "restoredHostStarted": true,
+      "healthConfirmed": true,
+      "journalReopened": true
+    },
+    {
+      "case": "unhealthy",
+      "phase": "rolled_back",
+      "code": "OK",
+      "reason": "unhealthy",
+      "activeVersion": "v1.0.0",
+      "restoredHostStarted": true,
+      "healthConfirmed": true,
+      "journalReopened": true
+    },
+    {
+      "case": "interrupted",
+      "phase": "rolled_back",
+      "code": "OK",
+      "reason": "interrupted",
+      "activeVersion": "v1.0.0",
+      "restoredHostStarted": true,
+      "healthConfirmed": true,
+      "journalReopened": true
+    },
+    {
+      "case": "new_busy",
+      "phase": "recovery_required",
+      "code": "RECOVERY_REQUIRED",
+      "reason": "unknown_owner",
+      "activeVersion": "v1.1.0",
+      "restoredHostStarted": false,
+      "healthConfirmed": false,
+      "journalReopened": true
+    },
+    {
+      "case": "changed_schema",
+      "phase": "recovery_required",
+      "code": "RECOVERY_REQUIRED",
+      "reason": "data_changed",
+      "activeVersion": "v1.1.0",
+      "restoredHostStarted": false,
+      "healthConfirmed": false,
+      "journalReopened": true
+    },
+    {
+      "case": "damaged_backup",
+      "phase": "recovery_required",
+      "code": "RECOVERY_REQUIRED",
+      "reason": "invalid_backup",
+      "activeVersion": "v1.1.0",
+      "restoredHostStarted": false,
+      "healthConfirmed": false,
+      "journalReopened": true
+    },
+    {
+      "case": "broken_restore",
+      "phase": "recovery_required",
+      "code": "RECOVERY_REQUIRED",
+      "reason": "restored_host_unhealthy",
+      "activeVersion": "v1.0.0",
+      "restoredHostStarted": true,
+      "healthConfirmed": false,
+      "journalReopened": true
+    }
+  ],
+  "committed": 1,
+  "rolledBack": 8,
+  "recoveryRequired": 4,
+  "deferred": 3,
+  "installed": false,
+  "productionReady": false
+}

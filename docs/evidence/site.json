@@ -1,0 +1,53 @@
+{
+  "base": "c7daefd73e2f925cf575491e6c745960878638c7",
+  "patchSHA256": "1ea0eb9e578d5c7469dfd0694e53f34940cd5bbef51e71a1a19496f4cb4edabb",
+  "tested": true,
+  "products": 8,
+  "links": 33,
+  "releasesSHA256": "317d085d70689a7271bab620ac21a8488baa0ae06f70e789e5c6d0b400d1d076",
+  "publishedClip": {
+    "tag": "v0.3.3",
+    "assets": 53,
+    "nativeLinks": 6
+  },
+  "simulatedClip": {
+    "tag": "v0.4.0",
+    "links": 6,
+    "missing": [
+      "windows-amd64",
+      "windows-arm64",
+      "mac-amd64",
+      "mac-arm64",
+      "linux-amd64",
+      "linux-arm64"
+    ],
+    "previewBlocked": true,
+    "mislabeledBlocked": true
+  },
+  "ui": {
+    "checks": 48,
+    "focusCount": 96,
+    "selectedArchitecturePreserved": true,
+    "bridgeLinkPinned": true
+  },
+  "differences": [
+    {
+      "id": "dezirobroso",
+      "website": "v0.4.65",
+      "fixture": "v0.4.61"
+    },
+    {
+      "id": "deziroslides",
+      "website": "v0.3.7",
+      "fixture": "v0.3.0"
+    },
+    {
+      "id": "deziro-ui",
+      "website": "v0.10.2",
+      "fixture": "v0.8.4"
+    }
+  ],
+  "checkedAt": "2026-12-27T13:55:23.6803647Z",
+  "website": "https://deziro.qiyuaner.moe/releases.js",
+  "liveSHA256": "9fe3d8265495bd9fab30696181dbaceea551207eeba55b267855e366d6652e21"
+}

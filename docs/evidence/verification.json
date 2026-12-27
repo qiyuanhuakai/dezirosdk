@@ -1,0 +1,1065 @@
+{
+  "schema": 1,
+  "profile": "ci",
+  "status": "pass",
+  "steps": [
+    {
+      "name": "Local documentation links and previews",
+      "status": "pass",
+      "result": {
+        "documents": 16,
+        "references": 238,
+        "images": 11
+      },
+      "ms": 124
+    },
+    {
+      "name": "Reproduce 0.1.0 R01–R09",
+      "status": "pass",
+      "result": {
+        "sha256": "562f3b7bdaf5a600d376f5ff9282b55c8a42fdce454d6d3f374055aa3cd736d5",
+        "observed": {
+          "R01": [
+            {
+              "pages": 0,
+              "sdk": "v2.0.0"
+            },
+            {
+              "pages": 0,
+              "sdk": "v1.0.0"
+            }
+          ],
+          "R02": {
+            "pages": 0,
+            "sdk": "release expired"
+          },
+          "R03": {
+            "pages": 0,
+            "sdk": "invalid or unauthenticated release"
+          },
+          "R04": {
+            "pages": 0,
+            "sdk": "invalid or unauthenticated release"
+          },
+          "R05": {
+            "pages": 0,
+            "sdk": "v1.0.0"
+          },
+          "R06": {
+            "pages": 0
+          },
+          "R07": {
+            "generator": 0,
+            "go": 1
+          },
+          "R08": {
+            "known": 1,
+            "fresh": 0
+          },
+          "R09": {
+            "universal": 1
+          }
+        }
+      },
+      "ms": 3541
+    },
+    {
+      "name": "Build dz and dzfeed",
+      "status": "pass",
+      "result": "dz 0.2.0-dev",
+      "ms": 4430
+    },
+    {
+      "name": "Check dependencies and prime offline module tests",
+      "status": "pass",
+      "ms": 892
+    },
+    {
+      "name": "sdk tests, vet and module checks",
+      "status": "pass",
+      "result": {
+        "race": true,
+        "packages": [
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk 3.413s coverage: 75.4% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/cmd/dz 11.965s coverage: 59.6% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/cmd/dzfeed 6.934s coverage: 83.8% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/examples/lab 9.641s coverage: 75.9% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/internal/clipplan 4.010s coverage: 81.4% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/internal/clipprofile 1.593s coverage: 100.0% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/internal/demo 3.416s coverage: 74.1% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/internal/fsx 4.178s coverage: 80.4% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/internal/lifecycle 28.745s coverage: 67.6% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/internal/packaging 7.818s coverage: 66.7% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/internal/project 52.695s coverage: 73.3% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/internal/rehearsal 8.910s coverage: 69.5% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/internal/release 5.114s coverage: 73.3% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/internal/safejson 1.940s coverage: 97.3% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/internal/site 2.556s coverage: 83.8% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/internal/testrepo 2.480s coverage: 72.1% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/internal/trial 3.453s coverage: 29.4% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/mygohttp 4.051s coverage: 90.4% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/portable 5.612s coverage: 64.0% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/scaffold 4.777s coverage: 94.7% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/verify 1.761s coverage: 58.3% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/verify/artifact 18.706s coverage: 70.6% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/verify/clip 6.363s coverage: 92.9% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/verify/trust 21.700s coverage: 81.7% of statements"
+        ]
+      },
+      "ms": 97948
+    },
+    {
+      "name": "starter tests, vet and module checks",
+      "status": "pass",
+      "result": {
+        "race": true,
+        "packages": [
+          "ok example.org/deziro-starter 36.008s coverage: 73.6% of statements",
+          "ok example.org/deziro-starter/internal/app 2.072s coverage: 83.6% of statements"
+        ]
+      },
+      "ms": 47026
+    },
+    {
+      "name": "Sigstore tests, vet and module checks",
+      "status": "pass",
+      "result": {
+        "race": true,
+        "packages": [
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/adapters/sigstore 4.841s coverage: 83.0% of statements",
+          "ok github.com/qiyuanhuakai/dezirosdk/sdk/adapters/sigstore/cmd/dzproof 8.262s coverage: 78.6% of statements"
+        ]
+      },
+      "ms": 21673
+    },
+    {
+      "name": "Windows native hidden window, resize, settings and shutdown",
+      "status": "pass",
+      "result": {
+        "platform": "windows",
+        "ready": true,
+        "nativeHandle": true,
+        "hidden": true,
+        "resized": true,
+        "settingsPersisted": true,
+        "closed": true,
+        "quit": true
+      },
+      "ms": 8317
+    },
+    {
+      "name": "Offline v2 demo, restart, rollback and same-size corruption",
+      "status": "pass",
+      "result": {
+        "scope": "offline_demo_text_only",
+        "rollback": "CATALOG_ROLLBACK",
+        "tamperedArchive": "DIGEST_MISMATCH",
+        "cleanup": true
+      },
+      "ms": 1081
+    },
+    {
+      "name": "Service startup, concurrent ownership, interruption and verified rollback",
+      "status": "pass",
+      "result": {
+        "schema": 1,
+        "scope": "isolated_local_service_with_synthetic_versions",
+        "cases": [
+          {
+            "case": "healthy",
+            "phase": "committed",
+            "code": "OK",
+            "reason": "healthy",
+            "activeVersion": "v1.1.0",
+            "restoredHostStarted": false,
+            "healthConfirmed": true,
+            "journalReopened": false
+          },
+          {
+            "case": "no_consent",
+            "phase": "deferred",
+            "code": "CONSENT_REQUIRED",
+            "reason": "consent_required",
+            "activeVersion": "v1.0.0",
+            "restoredHostStarted": false,
+            "healthConfirmed": false,
+            "journalReopened": false
+          },
+          {
+            "case": "managed",
+            "phase": "deferred",
+            "code": "MANAGED_INSTALL",
+            "reason": "managed_install",
+            "activeVersion": "v1.0.0",
+            "restoredHostStarted": false,
+            "healthConfirmed": false,
+            "journalReopened": false
+          },
+          {
+            "case": "old_busy",
+            "phase": "deferred",
+            "code": "HOST_BUSY",
+            "reason": "host_busy",
+            "activeVersion": "v1.0.0",
+            "restoredHostStarted": false,
+            "healthConfirmed": false,
+            "journalReopened": false
+          },
+          {
+            "case": "crash",
+            "phase": "rolled_back",
+            "code": "OK",
+            "reason": "crash",
+            "activeVersion": "v1.0.0",
+            "restoredHostStarted": true,
+            "healthConfirmed": true,
+            "journalReopened": true
+          },
+          {
+            "case": "timeout",
+            "phase": "rolled_back",
+            "code": "OK",
+            "reason": "timeout",
+            "activeVersion": "v1.0.0",
+            "restoredHostStarted": true,
+            "healthConfirmed": true,
+            "journalReopened": true
+          },
+          {
+            "case": "stale",
+            "phase": "rolled_back",
+            "code": "OK",
+            "reason": "stale",
+            "activeVersion": "v1.0.0",
+            "restoredHostStarted": true,
+            "healthConfirmed": true,
+            "journalReopened": true
+          },
+          {
+            "case": "wrong_process",
+            "phase": "rolled_back",
+            "code": "OK",
+            "reason": "wrong_process",
+            "activeVersion": "v1.0.0",
+            "restoredHostStarted": true,
+            "healthConfirmed": true,
+            "journalReopened": true
+          },
+          {
+            "case": "wrong_image",
+            "phase": "rolled_back",
+            "code": "OK",
+            "reason": "wrong_image",
+            "activeVersion": "v1.0.0",
+            "restoredHostStarted": true,
+            "healthConfirmed": true,
+            "journalReopened": true
+          },
+          {
+            "case": "wrong_version",
+            "phase": "rolled_back",
+            "code": "OK",
+            "reason": "wrong_version",
+            "activeVersion": "v1.0.0",
+            "restoredHostStarted": true,
+            "healthConfirmed": true,
+            "journalReopened": true
+          },
+          {
+            "case": "unhealthy",
+            "phase": "rolled_back",
+            "code": "OK",
+            "reason": "unhealthy",
+            "activeVersion": "v1.0.0",
+            "restoredHostStarted": true,
+            "healthConfirmed": true,
+            "journalReopened": true
+          },
+          {
+            "case": "interrupted",
+            "phase": "rolled_back",
+            "code": "OK",
+            "reason": "interrupted",
+            "activeVersion": "v1.0.0",
+            "restoredHostStarted": true,
+            "healthConfirmed": true,
+            "journalReopened": true
+          },
+          {
+            "case": "new_busy",
+            "phase": "recovery_required",
+            "code": "RECOVERY_REQUIRED",
+            "reason": "unknown_owner",
+            "activeVersion": "v1.1.0",
+            "restoredHostStarted": false,
+            "healthConfirmed": false,
+            "journalReopened": true
+          },
+          {
+            "case": "changed_schema",
+            "phase": "recovery_required",
+            "code": "RECOVERY_REQUIRED",
+            "reason": "data_changed",
+            "activeVersion": "v1.1.0",
+            "restoredHostStarted": false,
+            "healthConfirmed": false,
+            "journalReopened": true
+          },
+          {
+            "case": "damaged_backup",
+            "phase": "recovery_required",
+            "code": "RECOVERY_REQUIRED",
+            "reason": "invalid_backup",
+            "activeVersion": "v1.1.0",
+            "restoredHostStarted": false,
+            "healthConfirmed": false,
+            "journalReopened": true
+          },
+          {
+            "case": "broken_restore",
+            "phase": "recovery_required",
+            "code": "RECOVERY_REQUIRED",
+            "reason": "restored_host_unhealthy",
+            "activeVersion": "v1.0.0",
+            "restoredHostStarted": true,
+            "healthConfirmed": false,
+            "journalReopened": true
+          }
+        ],
+        "committed": 1,
+        "rolledBack": 8,
+        "recoveryRequired": 4,
+        "deferred": 3,
+        "installed": false,
+        "productionReady": false
+      },
+      "ms": 2907
+    },
+    {
+      "name": "Local repository rehearsal, conditional commits, v1 bridge and replay",
+      "status": "pass",
+      "result": {
+        "scope": "local_rehearsal",
+        "bridge": "identical",
+        "conflict": "CATALOG_CONFLICT",
+        "retry": "CURRENT",
+        "rollback": "CATALOG_ROLLBACK"
+      },
+      "ms": 533
+    },
+    {
+      "name": "Registry and six frozen release samples",
+      "status": "pass",
+      "result": {
+        "registered": 6,
+        "approved": 0,
+        "release": "pending",
+        "missing": [
+          "active_product"
+        ]
+      },
+      "ms": 394
+    },
+    {
+      "name": "Website patch and manual-download replay",
+      "status": "pass",
+      "result": {
+        "base": "c7daefd73e2f925cf575491e6c745960878638c7",
+        "patchSHA256": "1ea0eb9e578d5c7469dfd0694e53f34940cd5bbef51e71a1a19496f4cb4edabb",
+        "tested": true,
+        "products": 8,
+        "links": 33,
+        "releasesSHA256": "317d085d70689a7271bab620ac21a8488baa0ae06f70e789e5c6d0b400d1d076",
+        "publishedClip": {
+          "tag": "v0.3.3",
+          "assets": 53,
+          "nativeLinks": 6
+        },
+        "simulatedClip": {
+          "tag": "v0.4.0",
+          "links": 6,
+          "missing": [
+            "windows-amd64",
+            "windows-arm64",
+            "mac-amd64",
+            "mac-arm64",
+            "linux-amd64",
+            "linux-arm64"
+          ],
+          "previewBlocked": true,
+          "mislabeledBlocked": true
+        },
+        "ui": {
+          "checks": 48,
+          "focusCount": 96,
+          "selectedArchitecturePreserved": true,
+          "bridgeLinkPinned": true
+        }
+      },
+      "ms": 2811
+    },
+    {
+      "name": "MyGo, manifest proof and Linux package evidence",
+      "status": "pass",
+      "result": {
+        "targets": 15,
+        "systemPackagesRead": 6,
+        "scope": "metadata_signatures_and_local_archives"
+      },
+      "ms": 9358
+    },
+    {
+      "name": "DezirClip v0.3.2 and simulated Tauri retirement",
+      "status": "pass",
+      "result": {
+        "tag": "v0.3.2",
+        "scope": "inventory_and_channel_and_signed_files",
+        "releaseFiles": 49,
+        "verified": 10,
+        "lastTauri": "v0.3.3",
+        "simulated": {
+          "mygoOnly": "v0.4.0",
+          "legacyClient": "MANUAL_MIGRATION",
+          "olderNative": "BRIDGE_REQUIRED",
+          "preview": "WAIT_FOR_STABLE"
+        }
+      },
+      "ms": 1082
+    },
+    {
+      "name": "DezirClip v0.3.3 final Tauri and Native stable indexes",
+      "status": "pass",
+      "result": {
+        "tag": "v0.3.3",
+        "scope": "bridge_release_files",
+        "releaseFiles": 53,
+        "channels": 2,
+        "nativeMatches": 6,
+        "verified": 18,
+        "appImages": 4,
+        "cli": 4,
+        "singleFile": {
+          "missing": 6,
+          "verified": 6,
+          "wrongCPU": 6,
+          "modified": 6
+        }
+      },
+      "ms": 3549
+    },
+    {
+      "name": "DezirClip cutover from the last Tauri release to Native only",
+      "status": "pass",
+      "result": {
+        "tag": "v0.3.3",
+        "releaseFiles": 14,
+        "verified": 6,
+        "appImages": 2,
+        "legacyPinned": true,
+        "rebuiltNativeSHA256": "6b56d242573a0e47355cdfc888954f3f9a3a52257a585084a9bac8440b4278d3",
+        "simulated": [
+          {
+            "tag": "v0.4.0-rc.1",
+            "index": "native-preview.json",
+            "code": "PROOF_MISSING",
+            "rejectedUnsigned": true,
+            "unverifiedPrevious": "CATALOG_CONFLICT",
+            "previousPreview": "CATALOG_ROLLBACK"
+          },
+          {
+            "tag": "v0.4.0",
+            "index": "native-stable.json",
+            "code": "PROOF_MISSING",
+            "rejectedUnsigned": true,
+            "unverifiedPrevious": "CATALOG_CONFLICT",
+            "previousPreview": "PROOF_MISSING"
+          }
+        ]
+      },
+      "ms": 2770
+    },
+    {
+      "name": "Published DezirClip Native previews",
+      "status": "pass",
+      "result": [
+        {
+          "tag": "v0.4.0-rc.1",
+          "releaseID": 498751719,
+          "releaseSHA256": "9f09fa3f3c9970b0351d50ff0c3eb8fa6ab61b1030e1362e58ef1abc7c4c844f",
+          "nativePreviewSHA256": "2e6fa9c7ab114f30546f65931f226caa0735a8d2133ea615c815425394bf0dee",
+          "countedAssets": 33,
+          "desktopTargets": 6,
+          "verified": 6,
+          "rebuilt": 3,
+          "legacyPinned": true,
+          "productionReady": false,
+          "releaseFilesMatched": 14,
+          "aliases": 2
+        },
+        {
+          "tag": "v0.4.0-rc.2",
+          "releaseID": 499364412,
+          "releaseSHA256": "25fc680cd2ee798e08c09aa6104a3694deefbe303c336b79d999ae4d6f990915",
+          "nativePreviewSHA256": "61a2041278950ef335aed8ad2e33810f041a04acb4318a8f2ec72862186e9c3a",
+          "countedAssets": 33,
+          "desktopTargets": 6,
+          "verified": 6,
+          "rebuilt": 3,
+          "legacyPinned": true,
+          "productionReady": false,
+          "previousPreview": "v0.4.0-rc.1",
+          "releaseFilesMatched": 14,
+          "aliases": 2
+        }
+      ],
+      "ms": 2839
+    },
+    {
+      "name": "Public DezirClip release inventory and active channels",
+      "status": "pass",
+      "result": {
+        "snapshot": {
+          "schema": 1,
+          "engineBuild": "0.2.0-dev",
+          "scope": "public_native_inputs",
+          "status": "allow",
+          "code": "OK",
+          "tag": "v0.3.3",
+          "observedAt": "2026-12-27T13:48:58.3908416Z",
+          "releaseID": 498288254,
+          "releaseFiles": 53,
+          "releaseSHA256": "091add179b2c82bc558ed15067971978e0a3382d1d86f25bb370c0a906241138",
+          "channelReleaseID": 418413063,
+          "channelAssets": 54,
+          "activeChannels": [
+            {
+              "name": "stable.json",
+              "id": 945895838,
+              "size": 8888,
+              "state": "uploaded",
+              "digest": "sha256:e0e2b70acfef5d5606e036cec3cf671b0f3b250474c1216e77708646ca773a76",
+              "updated_at": "2026-12-26T10:45:39Z"
+            },
+            {
+              "name": "preview.json",
+              "id": 915382265,
+              "size": 8331,
+              "state": "uploaded",
+              "digest": "sha256:c88204701cdb8ed6a58511498e8ffaa6623e289a74b862697225bb357a36de2a",
+              "updated_at": "2026-12-21T10:55:54Z"
+            },
+            {
+              "name": "native-stable.json",
+              "id": 945900367,
+              "size": 6454,
+              "state": "uploaded",
+              "digest": "sha256:6b56d242573a0e47355cdfc888954f3f9a3a52257a585084a9bac8440b4278d3",
+              "updated_at": "2026-12-26T10:46:36Z"
+            },
+            {
+              "name": "native-preview.json",
+              "id": 951405445,
+              "size": 8576,
+              "state": "uploaded",
+              "digest": "sha256:61a2041278950ef335aed8ad2e33810f041a04acb4318a8f2ec72862186e9c3a",
+              "updated_at": "2026-12-27T09:33:27Z"
+            },
+            {
+              "name": "DezirClip-MyGo-preview-amd64.AppImage.zsync",
+              "id": 951403196,
+              "size": 113485,
+              "state": "uploaded",
+              "digest": "sha256:86a616a22c158e01dd38e66078e8d6c5b3caaf1caaa6e78369682cec6055235a",
+              "updated_at": "2026-12-27T09:32:52Z"
+            },
+            {
+              "name": "DezirClip-MyGo-preview-aarch64.AppImage.zsync",
+              "id": 951404277,
+              "size": 105425,
+              "state": "uploaded",
+              "digest": "sha256:51461d7c05c9f0c05281e5d601356487696f0dd74ee677baab90e872b71ebebe",
+              "updated_at": "2026-12-27T09:33:10Z"
+            }
+          ],
+          "captured": true,
+          "productionReady": false
+        },
+        "matched": 14,
+        "signed": 6,
+        "rebuilt": {
+          "name": "native-stable.json",
+          "size": 6454,
+          "sha256": "6b56d242573a0e47355cdfc888954f3f9a3a52257a585084a9bac8440b4278d3"
+        },
+        "preview": {
+          "tag": "v0.4.0-rc.2",
+          "sha256": "61a2041278950ef335aed8ad2e33810f041a04acb4318a8f2ec72862186e9c3a",
+          "verified": 6,
+          "aliases": 2
+        }
+      },
+      "ms": 25654
+    },
+    {
+      "name": "DezirClip migration file check in the desktop guide",
+      "status": "pass",
+      "result": {
+        "target": "windows-amd64-setup",
+        "input": "v0.3.3",
+        "picker": "simulated",
+        "verified": true
+      },
+      "ms": 4402
+    },
+    {
+      "name": "Public HTTPS range readback with DezirClip v0.3.3",
+      "status": "pass",
+      "result": {
+        "asset": {
+          "name": "DezirClip-v0.3.3-windows-x64-MyGo-setup.exe",
+          "size": 19050825,
+          "sha256": "d05542d401ce26cc8ae3f597c4479d44e1e0b957fcd8c9b221773c121a3d2407"
+        },
+        "installed": false,
+        "minisignVerified": true,
+        "offset": 1048576,
+        "productionReady": false,
+        "requests": [
+          {
+            "host": "github.com",
+            "status": 302,
+            "bytes": 0,
+            "strongTag": false
+          },
+          {
+            "host": "release-assets.githubusercontent.com",
+            "status": 200,
+            "bytes": 19050825,
+            "strongTag": true
+          },
+          {
+            "host": "release-assets.githubusercontent.com",
+            "status": 206,
+            "bytes": 18002249,
+            "strongTag": true
+          }
+        ],
+        "scope": "single_public_asset_ephemeral_catalog",
+        "temporaryFilesRemoved": true
+      },
+      "ms": 6970
+    },
+    {
+      "name": "DezirClip Go and Rust source replay at v0.3.2 and v0.3.3",
+      "status": "pass",
+      "result": {
+        "schema": 1,
+        "scope": "pinned_source_offline_index_evaluation",
+        "productionReady": false,
+        "installAttempted": false,
+        "source": {
+          "policySHA256": "263e3fad04a9a64a857e989b003a97711d676cddd57b934ffa1e93796514a932",
+          "goClientSHA256": "76f96220ba89966461ba131687953e2d32906f9007cc4bc7519d21e76d119e73",
+          "upstreamTests": 11,
+          "lockedDependencies": 14
+        },
+        "http": "simulated",
+        "platforms": "parameters_only",
+        "future": "synthetic_metadata_only",
+        "builds": [
+          {
+            "tag": "v0.3.2",
+            "targets": [
+              "windows-x86_64",
+              "windows-aarch64",
+              "linux-x86_64",
+              "linux-aarch64",
+              "darwin-x86_64",
+              "darwin-aarch64"
+            ],
+            "endpoints": [
+              "stable.json",
+              "preview.json"
+            ],
+            "publishedStatus": "available",
+            "publishedChecks": 12,
+            "legacyPreviewChecks": 6,
+            "simulatedChecks": 0,
+            "previewSeriesChecks": 0,
+            "missingPlatformsRejected": 0,
+            "rejections": 18,
+            "revision": "b17868f2869b016756ce00b41ae3633ac3b10c46",
+            "updaterSHA256": "9181cead765fb9b3a1c564e4b10937cc417ccc0b768814078d534455e25a6b83"
+          },
+          {
+            "tag": "v0.3.3",
+            "targets": [
+              "windows-x86_64",
+              "windows-aarch64",
+              "linux-x86_64",
+              "linux-aarch64",
+              "darwin-x86_64",
+              "darwin-aarch64"
+            ],
+            "endpoints": [
+              "native-stable.json",
+              "native-preview.json"
+            ],
+            "publishedStatus": "current",
+            "publishedChecks": 12,
+            "legacyPreviewChecks": 0,
+            "simulatedChecks": 18,
+            "previewSeriesChecks": 42,
+            "missingPlatformsRejected": 6,
+            "rejections": 48,
+            "revision": "522da9db643d618a04cc9f2bb061d81eed27aae6",
+            "updaterSHA256": "baa5f308103f6ee11ad4310d8ace5976fead6243b8d805e43e220a2a12c2936e"
+          }
+        ]
+      },
+      "ms": 15643
+    },
+    {
+      "name": "DezirClip and Broso host evidence",
+      "status": "pass",
+      "result": {
+        "scope": "frozen_release_and_local_files",
+        "targets": 25,
+        "files": 51,
+        "signed": 18,
+        "cliBinaries": 4,
+        "channelEntries": 10
+      },
+      "ms": 1523
+    },
+    {
+      "name": "Menu v0.2.0 Sigstore identity and release set",
+      "status": "pass",
+      "result": {
+        "scope": "sigstore_frozen_metadata_and_local_files",
+        "signedSubjects": 9,
+        "matched": 10
+      },
+      "ms": 3576
+    },
+    {
+      "name": "Signing, renewal, fresh directory, site and release gate",
+      "status": "pass",
+      "ms": 1071
+    },
+    {
+      "name": "Generated desktop app, offline selection and compatibility entry point",
+      "status": "pass",
+      "ms": 19870
+    },
+    {
+      "name": "Standalone GitHub owner and isolation from Deziro",
+      "status": "pass",
+      "result": {
+        "presets": [
+          "minimal",
+          "workbench"
+        ],
+        "siteRegistration": false,
+        "deziroUpdates": false
+      },
+      "ms": 36520
+    },
+    {
+      "name": "Generate and test minimal",
+      "status": "pass",
+      "result": {
+        "mode": "none",
+        "capabilities": [
+          "window",
+          "cli"
+        ],
+        "hostRequirements": []
+      },
+      "ms": 14358
+    },
+    {
+      "name": "Generate and test desktop",
+      "status": "pass",
+      "result": {
+        "mode": "workspace",
+        "capabilities": [
+          "window",
+          "settings",
+          "updates",
+          "about",
+          "cli"
+        ],
+        "hostRequirements": []
+      },
+      "ms": 26923
+    },
+    {
+      "name": "Generate and test resident",
+      "status": "pass",
+      "result": {
+        "mode": "workspace",
+        "capabilities": [
+          "window",
+          "settings",
+          "updates",
+          "about",
+          "cli",
+          "resident"
+        ],
+        "hostRequirements": [
+          "single-instance",
+          "tray",
+          "background-scheduler"
+        ]
+      },
+      "ms": 35370
+    },
+    {
+      "name": "Generate and test overlay",
+      "status": "pass",
+      "result": {
+        "mode": "workspace",
+        "capabilities": [
+          "window",
+          "settings",
+          "updates",
+          "about",
+          "cli",
+          "overlay"
+        ],
+        "hostRequirements": [
+          "window-position",
+          "pass-through",
+          "hotkeys"
+        ]
+      },
+      "ms": 28340
+    },
+    {
+      "name": "Generate and test workbench",
+      "status": "pass",
+      "result": {
+        "mode": "workspace",
+        "capabilities": [
+          "window",
+          "settings",
+          "updates",
+          "about",
+          "cli",
+          "workbench"
+        ],
+        "hostRequirements": [
+          "document-lifecycle",
+          "multi-window",
+          "recovery"
+        ]
+      },
+      "ms": 30187
+    },
+    {
+      "name": "Generate and test hybrid",
+      "status": "pass",
+      "result": {
+        "mode": "workspace",
+        "capabilities": [
+          "window",
+          "settings",
+          "updates",
+          "about",
+          "cli",
+          "hybrid"
+        ],
+        "hostRequirements": [
+          "ipc",
+          "host-health",
+          "host-shutdown"
+        ]
+      },
+      "ms": 34829
+    },
+    {
+      "name": "Generate and test combined",
+      "status": "pass",
+      "result": {
+        "mode": "workspace",
+        "capabilities": [
+          "window",
+          "settings",
+          "updates",
+          "about",
+          "cli",
+          "resident",
+          "workbench",
+          "hybrid"
+        ],
+        "hostRequirements": [
+          "document-lifecycle",
+          "multi-window",
+          "recovery",
+          "single-instance",
+          "tray",
+          "background-scheduler",
+          "ipc",
+          "host-health",
+          "host-shutdown"
+        ]
+      },
+      "ms": 84127
+    },
+    {
+      "name": "Package a tagged project for six targets and replay a simulated release",
+      "status": "pass",
+      "result": {
+        "scope": "temporary_git_project_simulated_github",
+        "archives": 6,
+        "matched": 6,
+        "modifiedDigest": "DIGEST_MISMATCH",
+        "dirtySourceBlocked": true,
+        "trialReadback": 6,
+        "trialPipes": 6,
+        "trialResumes": 6,
+        "trialCleanup": true,
+        "generatedClientReadback": true,
+        "generatedStartup": true
+      },
+      "ms": 63822
+    },
+    {
+      "name": "Canvas v0.1.0 frozen archive regression",
+      "status": "pass",
+      "result": {
+        "matched": 6,
+        "reviewRequired": [
+          "darwin-amd64-portable",
+          "linux-arm64-portable",
+          "windows-arm64-portable"
+        ],
+        "releaseStatus": "pending",
+        "trialCode": "PROOF_MISSING",
+        "trialOutputCreated": false
+      },
+      "ms": 4635
+    },
+    {
+      "name": "Canvas isolated source rebuild against six public programs",
+      "status": "pass",
+      "result": {
+        "cleanMatches": 3,
+        "replayedMatches": 6,
+        "cleanAfterFix": 6,
+        "resourcesMatched": 86,
+        "productionReady": false
+      },
+      "ms": 63486
+    },
+    {
+      "name": "Cross-compile windows/amd64",
+      "status": "pass",
+      "result": {
+        "scope": "compile only",
+        "projects": [
+          "starter",
+          "overlay",
+          "combined"
+        ]
+      },
+      "ms": 11349
+    },
+    {
+      "name": "Cross-compile windows/arm64",
+      "status": "pass",
+      "result": {
+        "scope": "compile only",
+        "projects": [
+          "starter",
+          "overlay",
+          "combined"
+        ]
+      },
+      "ms": 10910
+    },
+    {
+      "name": "Cross-compile linux/amd64",
+      "status": "pass",
+      "result": {
+        "scope": "compile only",
+        "projects": [
+          "starter",
+          "overlay",
+          "combined"
+        ]
+      },
+      "ms": 10226
+    },
+    {
+      "name": "Cross-compile linux/arm64",
+      "status": "pass",
+      "result": {
+        "scope": "compile only",
+        "projects": [
+          "starter",
+          "overlay",
+          "combined"
+        ]
+      },
+      "ms": 8690
+    },
+    {
+      "name": "Cross-compile darwin/amd64",
+      "status": "pass",
+      "result": {
+        "scope": "compile only",
+        "projects": [
+          "starter",
+          "overlay",
+          "combined"
+        ]
+      },
+      "ms": 8590
+    },
+    {
+      "name": "Cross-compile darwin/arm64",
+      "status": "pass",
+      "result": {
+        "scope": "compile only",
+        "projects": [
+          "starter",
+          "overlay",
+          "combined"
+        ]
+      },
+      "ms": 8868
+    }
+  ],
+  "productionReady": false,
+  "startedAt": "2026-12-27T13:45:02.891Z",
+  "host": "win32/x64",
+  "evidence": {
+    "baseline": true,
+    "canvas": true,
+    "nativeFiles": true,
+    "menuFiles": true,
+    "hostFiles": true,
+    "sitePatch": true,
+    "clipFiles": true,
+    "clipFinalFiles": true,
+    "clipPreviewFiles": true,
+    "clipPublic": true,
+    "clipSource": true,
+    "canvasRebuild": true,
+    "platform": "headless+windows-hidden-window",
+    "http": "simulated+public-https-range",
+    "moduleProxy": "local",
+    "platformInstall": "pending"
+  },
+  "pending": [
+    "production-trust",
+    "host-integration",
+    "real-platform-upgrade",
+    "external-mirrors"
+  ],
+  "go": "go version go1.27.5 windows/amd64",
+  "node": "v22.24.0",
+  "finishedAt": "2026-12-27T13:57:54.487Z"
+}

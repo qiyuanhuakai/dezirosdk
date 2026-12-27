@@ -1,0 +1,189 @@
+{
+  "schema": 1,
+  "scope": "isolated_main_executable_rebuild",
+  "productionReady": false,
+  "toolchain": "go1.27.5",
+  "tag": "v0.1.0",
+  "revision": "5fa141a1f50ebad1ba5f1ad4fb167c6893c5b5a8",
+  "workflowOnlyFix": "8050d53f5eabb2bef02dc7da28184b3a4086a5ba",
+  "simulatedUntrackedFile": "stage/first/README.md",
+  "publicArchiveStatus": "pending",
+  "publicArchiveCode": "PROOF_MISSING",
+  "results": [
+    {
+      "target": "windows-amd64-portable",
+      "lineEndings": "crlf",
+      "verifiedResources": {
+        "files": 15,
+        "bytes": 6020568,
+        "sha256": "c7f31e8a4127ce3aa5e7ff3ac86193227ce2bd824bc011e7c69c9ff53bbf72c6"
+      },
+      "observedSHA256": "45781a5dc20856ec8cec083a6aa48d91e64863247c7691b85b919cbb4dbdee9d",
+      "observedSize": 30800896,
+      "observedModified": false,
+      "clean": {
+        "size": 30800896,
+        "sha256": "45781a5dc20856ec8cec083a6aa48d91e64863247c7691b85b919cbb4dbdee9d",
+        "version": "v0.1.0",
+        "modified": false,
+        "matchesPublicBinary": true
+      },
+      "afterFix": {
+        "size": 30801920,
+        "sha256": "a10229b0eab92e3cfc6811191d6f27b4cdb6bcf51cf099a4aa0aecbb22ceaf62",
+        "version": "v0.1.1-0.20261226073535-8050d53f5eab",
+        "modified": false
+      }
+    },
+    {
+      "target": "windows-arm64-portable",
+      "lineEndings": "crlf",
+      "verifiedResources": {
+        "files": 15,
+        "bytes": 6020568,
+        "sha256": "c7f31e8a4127ce3aa5e7ff3ac86193227ce2bd824bc011e7c69c9ff53bbf72c6"
+      },
+      "observedSHA256": "f40e38fd65a69aea38e9279621683fce3647f5703139bb13ef0e6c8aca5dedf9",
+      "observedSize": 29084160,
+      "observedModified": true,
+      "clean": {
+        "size": 29084160,
+        "sha256": "f44634c11b44f3b549ef5021a54220d343aad90e09c6feac53fd16f155df85f0",
+        "version": "v0.1.0",
+        "modified": false,
+        "matchesPublicBinary": false
+      },
+      "withUntrackedFile": {
+        "size": 29084160,
+        "sha256": "f40e38fd65a69aea38e9279621683fce3647f5703139bb13ef0e6c8aca5dedf9",
+        "version": "v0.1.0+dirty",
+        "modified": true,
+        "matchesPublicBinary": true
+      },
+      "afterFix": {
+        "size": 29084672,
+        "sha256": "2d5dee073ff768c175cc3ebec4e4da96ac611d78eee91263e4d01923f4996679",
+        "version": "v0.1.1-0.20261226073535-8050d53f5eab",
+        "modified": false
+      }
+    },
+    {
+      "target": "linux-amd64-portable",
+      "lineEndings": "lf",
+      "verifiedResources": {
+        "files": 14,
+        "bytes": 6019930,
+        "sha256": "5cc7a62416422bfc9eade9914703de78b88b8239ebe91c19cbd6bd107a473595"
+      },
+      "observedSHA256": "8bbbd016434a90eaa8bad4eae31dd455467120ff77621dc231c0ee93da02506e",
+      "observedSize": 30445831,
+      "observedModified": false,
+      "clean": {
+        "size": 30445831,
+        "sha256": "8bbbd016434a90eaa8bad4eae31dd455467120ff77621dc231c0ee93da02506e",
+        "version": "v0.1.0",
+        "modified": false,
+        "matchesPublicBinary": true
+      },
+      "afterFix": {
+        "size": 30445831,
+        "sha256": "0dbbb491a2edcfa35b14e58b41ea7e96c28a63fceefe6c7324ff12e3ae37a793",
+        "version": "v0.1.1-0.20261226073535-8050d53f5eab",
+        "modified": false
+      }
+    },
+    {
+      "target": "linux-arm64-portable",
+      "lineEndings": "lf",
+      "verifiedResources": {
+        "files": 14,
+        "bytes": 6019930,
+        "sha256": "5cc7a62416422bfc9eade9914703de78b88b8239ebe91c19cbd6bd107a473595"
+      },
+      "observedSHA256": "73223c305da501eed7c52556691716a5a7032d85b389244d59520a0bf347221b",
+      "observedSize": 29032711,
+      "observedModified": true,
+      "clean": {
+        "size": 29032711,
+        "sha256": "4d59c23f8c03752987f19caf74fc7163784db0a667a5e814d10e0b727258bd24",
+        "version": "v0.1.0",
+        "modified": false,
+        "matchesPublicBinary": false
+      },
+      "withUntrackedFile": {
+        "size": 29032711,
+        "sha256": "73223c305da501eed7c52556691716a5a7032d85b389244d59520a0bf347221b",
+        "version": "v0.1.0+dirty",
+        "modified": true,
+        "matchesPublicBinary": true
+      },
+      "afterFix": {
+        "size": 29032711,
+        "sha256": "477baf744acf622724979128340b2f9e355203d11259d4013d6914524fd37942",
+        "version": "v0.1.1-0.20261226073535-8050d53f5eab",
+        "modified": false
+      }
+    },
+    {
+      "target": "darwin-arm64-portable",
+      "lineEndings": "lf",
+      "verifiedResources": {
+        "files": 14,
+        "bytes": 6019930,
+        "sha256": "5cc7a62416422bfc9eade9914703de78b88b8239ebe91c19cbd6bd107a473595"
+      },
+      "observedSHA256": "ae627efaccee143d13e8e3dc7dbc534e93ef1f056a391140d3c7870fd1af7569",
+      "observedSize": 29395762,
+      "observedModified": false,
+      "clean": {
+        "size": 29395762,
+        "sha256": "ae627efaccee143d13e8e3dc7dbc534e93ef1f056a391140d3c7870fd1af7569",
+        "version": "v0.1.0",
+        "modified": false,
+        "matchesPublicBinary": true
+      },
+      "afterFix": {
+        "size": 29395762,
+        "sha256": "4cf42dc0fa77f431bd7e6c44ff9a9d60ac6a1aa09b18e3224d7562f360939575",
+        "version": "v0.1.1-0.20261226073535-8050d53f5eab",
+        "modified": false
+      }
+    },
+    {
+      "target": "darwin-amd64-portable",
+      "lineEndings": "lf",
+      "verifiedResources": {
+        "files": 14,
+        "bytes": 6019930,
+        "sha256": "5cc7a62416422bfc9eade9914703de78b88b8239ebe91c19cbd6bd107a473595"
+      },
+      "observedSHA256": "7947b6bba003e96805c83822de4a2234f2ae5596560b2b22467b95afd477d4df",
+      "observedSize": 30704096,
+      "observedModified": true,
+      "clean": {
+        "size": 30704096,
+        "sha256": "2944db627482f0512ce56e45fd22d6e38c7becd94331944af125955a7d0fa7f6",
+        "version": "v0.1.0",
+        "modified": false,
+        "matchesPublicBinary": false
+      },
+      "withUntrackedFile": {
+        "size": 30704096,
+        "sha256": "7947b6bba003e96805c83822de4a2234f2ae5596560b2b22467b95afd477d4df",
+        "version": "v0.1.0+dirty",
+        "modified": true,
+        "matchesPublicBinary": true
+      },
+      "afterFix": {
+        "size": 30704096,
+        "sha256": "55b5631ac7a354a6f1593f9c3f16d12d19d3faff2e619344b2337bebc8af9b41",
+        "version": "v0.1.1-0.20261226073535-8050d53f5eab",
+        "modified": false
+      }
+    }
+  ],
+  "cleanMatches": 3,
+  "replayedMatches": 6,
+  "cleanAfterFix": 6,
+  "resourcesMatched": 86
+}

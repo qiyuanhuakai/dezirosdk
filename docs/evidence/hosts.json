@@ -1,0 +1,486 @@
+{
+  "schema": 1,
+  "engineBuild": "0.2.0-dev",
+  "scope": "frozen_release_and_local_files",
+  "status": "allow",
+  "code": "OK",
+  "planSHA256": "7e181a6a8f1dc95adf61f7baa14811ec57a772a85c937939fba7a3b2f8d465e5",
+  "evidence": [
+    {
+      "id": "dezirobroso",
+      "version": "v0.4.60",
+      "target": {
+        "component": "app",
+        "variant": "native",
+        "target": "windows-amd64-setup",
+        "name": "dezirobroso-0.4.60-windows-x64-setup.exe",
+        "proof": "sha256"
+      },
+      "asset": {
+        "name": "dezirobroso-0.4.60-windows-x64-setup.exe",
+        "size": 25907021,
+        "sha256": "ff5dafddfad016f106870ace906c6d10f748aeed55c94c6e83b29c83e4918268"
+      },
+      "verification": "checksum_and_sha256"
+    },
+    {
+      "id": "dezirclip",
+      "version": "v0.3.0",
+      "target": {
+        "component": "app",
+        "variant": "tauri",
+        "target": "windows-amd64-setup",
+        "name": "DezirClip_0.3.0_x64-setup.exe",
+        "proof": "minisign"
+      },
+      "asset": {
+        "name": "DezirClip_0.3.0_x64-setup.exe",
+        "size": 15823434,
+        "sha256": "34549d73699eebba1ef0bc8b3d64f4f021804f72aeafdefcc1cda8f25dd5d4d3"
+      },
+      "verification": "minisign_and_sha256",
+      "channelPlatform": "windows-x86_64"
+    },
+    {
+      "id": "dezirclip",
+      "version": "v0.3.0",
+      "target": {
+        "component": "app",
+        "variant": "tauri",
+        "target": "linux-amd64-appimage",
+        "name": "DezirClip_0.3.0_amd64.AppImage",
+        "proof": "minisign"
+      },
+      "asset": {
+        "name": "DezirClip_0.3.0_amd64.AppImage",
+        "size": 97061368,
+        "sha256": "6e4710f65f8140783f26da7b7d47ddfc0a41d1f0c6c94b35d125b230fc990166"
+      },
+      "verification": "minisign_and_sha256",
+      "channelPlatform": "linux-x86_64"
+    },
+    {
+      "id": "dezirclip",
+      "version": "v0.3.0",
+      "target": {
+        "component": "app",
+        "variant": "tauri",
+        "target": "linux-amd64-deb",
+        "name": "DezirClip_0.3.0_amd64.deb",
+        "proof": "minisign"
+      },
+      "asset": {
+        "name": "DezirClip_0.3.0_amd64.deb",
+        "size": 19876972,
+        "sha256": "203b7fa66af730950e1aeb13422834c1752d9a4c8797d77cd23ec1a1ae99f077"
+      },
+      "verification": "minisign_and_sha256"
+    },
+    {
+      "id": "dezirclip",
+      "version": "v0.3.0",
+      "target": {
+        "component": "app",
+        "variant": "tauri",
+        "target": "linux-amd64-rpm",
+        "name": "DezirClip-0.3.0-1.x86_64.rpm",
+        "proof": "minisign"
+      },
+      "asset": {
+        "name": "DezirClip-0.3.0-1.x86_64.rpm",
+        "size": 19881291,
+        "sha256": "fe0808a0a4abd804f5a3843342d48d154d305e881862871ee5690a14ed1f4deb"
+      },
+      "verification": "minisign_and_sha256"
+    },
+    {
+      "id": "dezirclip",
+      "version": "v0.3.0",
+      "target": {
+        "component": "app",
+        "variant": "mygo",
+        "target": "windows-amd64-setup",
+        "name": "DezirClip-v0.3.0-windows-x64-MyGo-setup.exe",
+        "proof": "minisign"
+      },
+      "asset": {
+        "name": "DezirClip-v0.3.0-windows-x64-MyGo-setup.exe",
+        "size": 19035628,
+        "sha256": "cf8d7f0c0411f308c0552fa9aa6f53abef0815e6561c4ecdc0bf87a50b3f7d00"
+      },
+      "verification": "minisign_and_sha256",
+      "channelPlatform": "windows-x86_64"
+    },
+    {
+      "id": "dezirclip",
+      "version": "v0.3.0",
+      "target": {
+        "component": "app",
+        "variant": "mygo",
+        "target": "linux-amd64-appimage",
+        "name": "DezirClip-MyGo_0.3.0_amd64.AppImage",
+        "proof": "minisign"
+      },
+      "asset": {
+        "name": "DezirClip-MyGo_0.3.0_amd64.AppImage",
+        "size": 103229944,
+        "sha256": "e8c0eb2f415650a51aa837ea47194a27418dba00bffbb3c1d52cf03f16ef2b36"
+      },
+      "verification": "minisign_and_sha256",
+      "channelPlatform": "linux-x86_64"
+    },
+    {
+      "id": "dezirclip",
+      "version": "v0.3.0",
+      "target": {
+        "component": "app",
+        "variant": "mygo",
+        "target": "linux-amd64-deb",
+        "name": "DezirClip-MyGo_0.3.0_amd64.deb",
+        "proof": "minisign"
+      },
+      "asset": {
+        "name": "DezirClip-MyGo_0.3.0_amd64.deb",
+        "size": 22173478,
+        "sha256": "09965126713e88494ca868bd644f9eec67cdd92ef47e0beceaebed1de6201313"
+      },
+      "verification": "minisign_and_sha256"
+    },
+    {
+      "id": "dezirclip",
+      "version": "v0.3.0",
+      "target": {
+        "component": "app",
+        "variant": "mygo",
+        "target": "linux-amd64-rpm",
+        "name": "DezirClip-MyGo-0.3.0-1.x86_64.rpm",
+        "proof": "minisign"
+      },
+      "asset": {
+        "name": "DezirClip-MyGo-0.3.0-1.x86_64.rpm",
+        "size": 22178323,
+        "sha256": "a71b464c1868433957eb1692090f6df55990dff91871af2b9ecc5de939414611"
+      },
+      "verification": "minisign_and_sha256"
+    },
+    {
+      "id": "dezirclip",
+      "version": "v0.3.0",
+      "target": {
+        "component": "app",
+        "variant": "mygo",
+        "target": "darwin-amd64-dmg",
+        "name": "DezirClip-MyGo_0.3.0_x86_64.dmg",
+        "proof": "minisign"
+      },
+      "asset": {
+        "name": "DezirClip-MyGo_0.3.0_x86_64.dmg",
+        "size": 18431102,
+        "sha256": "57caf56a517eb12d5c30d0cfce08c6fb90b10f62c849894aab4848672de4274c"
+      },
+      "verification": "minisign_and_sha256",
+      "channelPlatform": "darwin-x86_64"
+    },
+    {
+      "id": "dezirclip",
+      "version": "v0.3.0",
+      "target": {
+        "component": "cli",
+        "variant": "dzc",
+        "target": "linux-amd64-portable",
+        "name": "dzc-0.3.0-linux-x86_64.tar.gz",
+        "proof": "sha256"
+      },
+      "asset": {
+        "name": "dzc-0.3.0-linux-x86_64.tar.gz",
+        "size": 3608895,
+        "sha256": "aa0381c5eab330b1d97903bed9f7635b5cc6d1d5a91ed27178a337d39a3b079f"
+      },
+      "verification": "checksum_and_sha256",
+      "binary": {
+        "entry": "dzc",
+        "size": 8218704,
+        "sha256": "d9b2d73f3412f4bacc8fe352ea1a8d24654d664f3843b6dc71747deeb67727d7",
+        "os": "linux",
+        "architectures": [
+          "amd64"
+        ]
+      }
+    },
+    {
+      "id": "dezirclip",
+      "version": "v0.3.0",
+      "target": {
+        "component": "cli",
+        "variant": "dzc",
+        "target": "windows-amd64-portable",
+        "name": "dzc-0.3.0-windows-x86_64.zip",
+        "proof": "sha256"
+      },
+      "asset": {
+        "name": "dzc-0.3.0-windows-x86_64.zip",
+        "size": 3201374,
+        "sha256": "1d9715710b4e2f1b998d048fb51c2d0c4a1969e14a3d5e9b554791efd6260686"
+      },
+      "verification": "checksum_and_sha256",
+      "binary": {
+        "entry": "dzc.exe",
+        "size": 6753280,
+        "sha256": "243b54baba8a7949b15e3780fffd0ac07322d0caa4629b2e7323f7bb7d80bd7a",
+        "os": "windows",
+        "architectures": [
+          "amd64"
+        ]
+      }
+    },
+    {
+      "id": "dezirclip",
+      "version": "v0.3.0",
+      "target": {
+        "component": "app",
+        "variant": "tauri",
+        "target": "windows-arm64-setup",
+        "name": "DezirClip_0.3.0_arm64-setup.exe",
+        "proof": "minisign"
+      },
+      "asset": {
+        "name": "DezirClip_0.3.0_arm64-setup.exe",
+        "size": 15041792,
+        "sha256": "8c63f06323facf954db95a22e5d109707a9db15c26071469d8291a074b0461ae"
+      },
+      "verification": "minisign_and_sha256",
+      "channelPlatform": "windows-aarch64"
+    },
+    {
+      "id": "dezirclip",
+      "version": "v0.3.0",
+      "target": {
+        "component": "app",
+        "variant": "tauri",
+        "target": "linux-arm64-appimage",
+        "name": "DezirClip_0.3.0_aarch64.AppImage",
+        "proof": "minisign"
+      },
+      "asset": {
+        "name": "DezirClip_0.3.0_aarch64.AppImage",
+        "size": 94267912,
+        "sha256": "286e426129319ba005d1e12aca72c251fead93127b2b333a608960d55e12330b"
+      },
+      "verification": "minisign_and_sha256",
+      "channelPlatform": "linux-aarch64"
+    },
+    {
+      "id": "dezirclip",
+      "version": "v0.3.0",
+      "target": {
+        "component": "app",
+        "variant": "tauri",
+        "target": "linux-arm64-deb",
+        "name": "DezirClip_0.3.0_arm64.deb",
+        "proof": "minisign"
+      },
+      "asset": {
+        "name": "DezirClip_0.3.0_arm64.deb",
+        "size": 19218770,
+        "sha256": "a6d639fdc1fed564051a261bb0fe12f59b4e50d3eb7aa73531e522e5b5c50f31"
+      },
+      "verification": "minisign_and_sha256"
+    },
+    {
+      "id": "dezirclip",
+      "version": "v0.3.0",
+      "target": {
+        "component": "app",
+        "variant": "tauri",
+        "target": "linux-arm64-rpm",
+        "name": "DezirClip-0.3.0-1.aarch64.rpm",
+        "proof": "minisign"
+      },
+      "asset": {
+        "name": "DezirClip-0.3.0-1.aarch64.rpm",
+        "size": 19226981,
+        "sha256": "2897c7451f1e1a68a860569071085ac33d2a825d1736e47f964876e919729724"
+      },
+      "verification": "minisign_and_sha256"
+    },
+    {
+      "id": "dezirclip",
+      "version": "v0.3.0",
+      "target": {
+        "component": "app",
+        "variant": "mygo",
+        "target": "windows-arm64-setup",
+        "name": "DezirClip-v0.3.0-windows-arm64-MyGo-setup.exe",
+        "proof": "minisign"
+      },
+      "asset": {
+        "name": "DezirClip-v0.3.0-windows-arm64-MyGo-setup.exe",
+        "size": 17446031,
+        "sha256": "1bd872f2229c42e0d6d0df80644569e79fad828a0fb741ede2c5b514cc5f094f"
+      },
+      "verification": "minisign_and_sha256",
+      "channelPlatform": "windows-aarch64"
+    },
+    {
+      "id": "dezirclip",
+      "version": "v0.3.0",
+      "target": {
+        "component": "app",
+        "variant": "mygo",
+        "target": "linux-arm64-appimage",
+        "name": "DezirClip-MyGo_0.3.0_aarch64.AppImage",
+        "proof": "minisign"
+      },
+      "asset": {
+        "name": "DezirClip-MyGo_0.3.0_aarch64.AppImage",
+        "size": 99580424,
+        "sha256": "867eabeb348539a66799a7ce49ec61037d360002714078748f1c7bf7b2a66598"
+      },
+      "verification": "minisign_and_sha256",
+      "channelPlatform": "linux-aarch64"
+    },
+    {
+      "id": "dezirclip",
+      "version": "v0.3.0",
+      "target": {
+        "component": "app",
+        "variant": "mygo",
+        "target": "linux-arm64-deb",
+        "name": "DezirClip-MyGo_0.3.0_arm64.deb",
+        "proof": "minisign"
+      },
+      "asset": {
+        "name": "DezirClip-MyGo_0.3.0_arm64.deb",
+        "size": 20688396,
+        "sha256": "e18f3dfa8c028a63c305049c20fafe583dc1e5116b9aae6cd92da6544760a1a6"
+      },
+      "verification": "minisign_and_sha256"
+    },
+    {
+      "id": "dezirclip",
+      "version": "v0.3.0",
+      "target": {
+        "component": "app",
+        "variant": "mygo",
+        "target": "linux-arm64-rpm",
+        "name": "DezirClip-MyGo-0.3.0-1.aarch64.rpm",
+        "proof": "minisign"
+      },
+      "asset": {
+        "name": "DezirClip-MyGo-0.3.0-1.aarch64.rpm",
+        "size": 20695762,
+        "sha256": "3decfd3462ff8ed9e09da5efb8a3d65724f8605df6650135d3e24e7fc352947f"
+      },
+      "verification": "minisign_and_sha256"
+    },
+    {
+      "id": "dezirclip",
+      "version": "v0.3.0",
+      "target": {
+        "component": "app",
+        "variant": "mygo",
+        "target": "darwin-arm64-dmg",
+        "name": "DezirClip-MyGo_0.3.0_aarch64.dmg",
+        "proof": "minisign"
+      },
+      "asset": {
+        "name": "DezirClip-MyGo_0.3.0_aarch64.dmg",
+        "size": 16585686,
+        "sha256": "1eab4287e1d9b39f161b5e7af4543a0b19f2bb75a42372fcd4307489371f3733"
+      },
+      "verification": "minisign_and_sha256",
+      "channelPlatform": "darwin-aarch64"
+    },
+    {
+      "id": "dezirclip",
+      "version": "v0.3.0",
+      "target": {
+        "component": "cli",
+        "variant": "dzc",
+        "target": "linux-arm64-portable",
+        "name": "dzc-0.3.0-linux-aarch64.tar.gz",
+        "proof": "sha256"
+      },
+      "asset": {
+        "name": "dzc-0.3.0-linux-aarch64.tar.gz",
+        "size": 3445005,
+        "sha256": "626e9248b94d434750d48f57d0586b081dddbc6d6cc6760e578ca2c1a851beec"
+      },
+      "verification": "checksum_and_sha256",
+      "binary": {
+        "entry": "dzc",
+        "size": 7563224,
+        "sha256": "8afb0630214de023742c82e41b51c5a9396bc94e40bc34e6f4c4a357f7f7cdf1",
+        "os": "linux",
+        "architectures": [
+          "arm64"
+        ]
+      }
+    },
+    {
+      "id": "dezirclip",
+      "version": "v0.3.0",
+      "target": {
+        "component": "cli",
+        "variant": "dzc",
+        "target": "windows-arm64-portable",
+        "name": "dzc-0.3.0-windows-aarch64.zip",
+        "proof": "sha256"
+      },
+      "asset": {
+        "name": "dzc-0.3.0-windows-aarch64.zip",
+        "size": 2993181,
+        "sha256": "ecc2cda4c3539d4c7a548d26bc08d8b78008999fb537db765b0aecf44e7f12f6"
+      },
+      "verification": "checksum_and_sha256",
+      "binary": {
+        "entry": "dzc.exe",
+        "size": 6209536,
+        "sha256": "2fb7a6c591545d014f13dcb7ffab836d257b494e5cfd79b81e653f6d55934bab",
+        "os": "windows",
+        "architectures": [
+          "arm64"
+        ]
+      }
+    },
+    {
+      "id": "dezirclip",
+      "version": "v0.3.0",
+      "target": {
+        "component": "app",
+        "variant": "tauri",
+        "target": "linux-amd64-managed",
+        "name": "dezirclip-bin-0.3.0-1-x86_64.pkg.tar.zst",
+        "proof": "github"
+      },
+      "asset": {
+        "name": "dezirclip-bin-0.3.0-1-x86_64.pkg.tar.zst",
+        "size": 18686896,
+        "sha256": "cbd77307f87d3b7ac9968de32ea899754f738d0df7299c8bedc07abb700f5847"
+      },
+      "verification": "public_sha256_only"
+    },
+    {
+      "id": "dezirclip",
+      "version": "v0.3.0",
+      "target": {
+        "component": "app",
+        "variant": "mygo",
+        "target": "linux-amd64-managed",
+        "name": "dezirclip-mygo-bin-0.3.0-1-x86_64.pkg.tar.zst",
+        "proof": "github"
+      },
+      "asset": {
+        "name": "dezirclip-mygo-bin-0.3.0-1-x86_64.pkg.tar.zst",
+        "size": 21153904,
+        "sha256": "addde7ad68d04606f51e6653bd720659ba7d5d7aeabd99ce6a54c157b8a0c252"
+      },
+      "verification": "public_sha256_only"
+    }
+  ],
+  "releaseFilesMatched": 51,
+  "minisignVerified": 18,
+  "cliBinariesInspected": 4,
+  "channelEntriesVerified": 10,
+  "historicalChannelSHA256": "24e498ae4cfa59569af511aef3eba1f30c9e36324065771f94a6bdf2608c5df0"
+}

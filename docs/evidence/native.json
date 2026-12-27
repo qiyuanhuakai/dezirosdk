@@ -1,0 +1,813 @@
+{
+  "schema": 1,
+  "engineBuild": "0.2.0-dev",
+  "scope": "metadata_signatures_and_local_archives",
+  "status": "allow",
+  "code": "OK",
+  "evidence": [
+    {
+      "id": "deziroslides",
+      "profile": "manifest-proof-v1",
+      "version": "v0.2.8",
+      "platform": "linux-amd64",
+      "manifestSHA256": "a23bb89ae13d6f7ba354c08c940351065fed1f31042bfedf94d36a6a6f28f08d",
+      "archive": {
+        "target": "linux-amd64-mygo",
+        "asset": {
+          "name": "DeziroSlides-0.2.8-linux-amd64.update",
+          "size": 37205127,
+          "sha256": "c5beab3cb6963723f4277e8a00ee4ed6ff572138861f1b9abbc14f7e8521e347"
+        },
+        "binary": {
+          "entry": "DeziroSlides",
+          "size": 45920519,
+          "sha256": "91390ee3b4b9d4a1a1b6730a9ab5820777bc0be85b0aa1e9916b6a0ca732ea8c",
+          "os": "linux",
+          "architectures": [
+            "amd64"
+          ],
+          "program": "github.com/qiyuanhuakai/deziroslides",
+          "module": "github.com/qiyuanhuakai/deziroslides",
+          "version": "v0.2.8",
+          "revision": "9d670841efe98a8fd924e30a563a7df131ab9c3e",
+          "modified": false
+        },
+        "helpers": [
+          {
+            "entry": "bin/dzs",
+            "size": 45695239,
+            "sha256": "56b3c8d379f1671b40c3f81e9a043015dc59e88c2de399c4332a732d04ec321b",
+            "os": "linux",
+            "architectures": [
+              "amd64"
+            ],
+            "program": "github.com/qiyuanhuakai/deziroslides",
+            "module": "github.com/qiyuanhuakai/deziroslides",
+            "version": "v0.2.8",
+            "revision": "9d670841efe98a8fd924e30a563a7df131ab9c3e",
+            "modified": false
+          }
+        ],
+        "resources": {
+          "files": 11,
+          "bytes": 347377,
+          "sha256": "efd4cb9a41d3bb25ef5a9c2f6453970d271638cd2a98ea4bd0b62771c549a0fd"
+        },
+        "entries": 13
+      }
+    },
+    {
+      "id": "deziroslides",
+      "profile": "manifest-proof-v1",
+      "version": "v0.2.8",
+      "platform": "linux-arm64",
+      "manifestSHA256": "2dda57f18e0d4fb99f23b2e598f1988f33799924e8a471ef999438b9bd4edf37",
+      "archive": {
+        "target": "linux-arm64-mygo",
+        "asset": {
+          "name": "DeziroSlides-0.2.8-linux-arm64.update",
+          "size": 34002930,
+          "sha256": "98519510d5409fd6fd02acb27cc7fe13c231076f8bc189dd16924fb677ffd146"
+        },
+        "binary": {
+          "entry": "DeziroSlides",
+          "size": 42598663,
+          "sha256": "b56ba804bdef3376ce090b543898e53452f76d657eb1d564c5d029f75e478729",
+          "os": "linux",
+          "architectures": [
+            "arm64"
+          ],
+          "program": "github.com/qiyuanhuakai/deziroslides",
+          "module": "github.com/qiyuanhuakai/deziroslides",
+          "version": "v0.2.8",
+          "revision": "9d670841efe98a8fd924e30a563a7df131ab9c3e",
+          "modified": false
+        },
+        "helpers": [
+          {
+            "entry": "bin/dzs",
+            "size": 42402055,
+            "sha256": "21ac6da56d4cf47667a364853f71e92fc1c37aae3984fcf6f3dace77e3be681c",
+            "os": "linux",
+            "architectures": [
+              "arm64"
+            ],
+            "program": "github.com/qiyuanhuakai/deziroslides",
+            "module": "github.com/qiyuanhuakai/deziroslides",
+            "version": "v0.2.8",
+            "revision": "9d670841efe98a8fd924e30a563a7df131ab9c3e",
+            "modified": false
+          }
+        ],
+        "resources": {
+          "files": 11,
+          "bytes": 347377,
+          "sha256": "efd4cb9a41d3bb25ef5a9c2f6453970d271638cd2a98ea4bd0b62771c549a0fd"
+        },
+        "entries": 13
+      }
+    },
+    {
+      "id": "deziroslides",
+      "profile": "manifest-proof-v1",
+      "version": "v0.2.8",
+      "platform": "windows-amd64",
+      "manifestSHA256": "53b12f320164dca5badc5873aaab40f5ca98cb766ee0eb200c6051748dc68ca9",
+      "archive": {
+        "target": "windows-amd64-mygo",
+        "asset": {
+          "name": "DeziroSlides-0.2.8-windows-amd64.update",
+          "size": 38114627,
+          "sha256": "6ddee449803f14f38e8d2308de6294e2448bcc32505341fcd720c1e1db826b00"
+        },
+        "binary": {
+          "entry": "DeziroSlides.exe",
+          "size": 47226368,
+          "sha256": "75dae8c5f1d3d21e30a54317fccf7950139848dda1fea0451fd6a4ecf0a95318",
+          "os": "windows",
+          "architectures": [
+            "amd64"
+          ],
+          "program": "github.com/qiyuanhuakai/deziroslides",
+          "module": "github.com/qiyuanhuakai/deziroslides",
+          "version": "v0.2.8",
+          "revision": "9d670841efe98a8fd924e30a563a7df131ab9c3e",
+          "modified": false
+        },
+        "helpers": [
+          {
+            "entry": "bin/dzs.exe",
+            "size": 46996992,
+            "sha256": "3974d4ad420cbb94bbe5b0547efd99281932a9220efb8165f950d8577985c6b8",
+            "os": "windows",
+            "architectures": [
+              "amd64"
+            ],
+            "program": "github.com/qiyuanhuakai/deziroslides",
+            "module": "github.com/qiyuanhuakai/deziroslides",
+            "version": "v0.2.8",
+            "revision": "9d670841efe98a8fd924e30a563a7df131ab9c3e",
+            "modified": false
+          }
+        ],
+        "resources": {
+          "files": 11,
+          "bytes": 347377,
+          "sha256": "efd4cb9a41d3bb25ef5a9c2f6453970d271638cd2a98ea4bd0b62771c549a0fd"
+        },
+        "entries": 13
+      }
+    },
+    {
+      "id": "deziroslides",
+      "profile": "manifest-proof-v1",
+      "version": "v0.2.8",
+      "platform": "windows-arm64",
+      "manifestSHA256": "40c77896dc9b008d916dab4cba5f1eb047c57a42460268e452020738a67e163c",
+      "archive": {
+        "target": "windows-arm64-mygo",
+        "asset": {
+          "name": "DeziroSlides-0.2.8-windows-arm64.update",
+          "size": 34469536,
+          "sha256": "f093dd6eb3def1007e91bf9aa6ea76991a71d6b2270632fd19662793cca9021e"
+        },
+        "binary": {
+          "entry": "DeziroSlides.exe",
+          "size": 43353088,
+          "sha256": "311f901a401bbdc214023a093046cd146fd557b0e6f92c611fa1747e7a9dcd00",
+          "os": "windows",
+          "architectures": [
+            "arm64"
+          ],
+          "program": "github.com/qiyuanhuakai/deziroslides",
+          "module": "github.com/qiyuanhuakai/deziroslides",
+          "version": "v0.2.8",
+          "revision": "9d670841efe98a8fd924e30a563a7df131ab9c3e",
+          "modified": false
+        },
+        "helpers": [
+          {
+            "entry": "bin/dzs.exe",
+            "size": 43148800,
+            "sha256": "e6ab50e6dc0a3465603fc6ec376bb2305ca1639f9068c26561588ef555a8db73",
+            "os": "windows",
+            "architectures": [
+              "arm64"
+            ],
+            "program": "github.com/qiyuanhuakai/deziroslides",
+            "module": "github.com/qiyuanhuakai/deziroslides",
+            "version": "v0.2.8",
+            "revision": "9d670841efe98a8fd924e30a563a7df131ab9c3e",
+            "modified": false
+          }
+        ],
+        "resources": {
+          "files": 11,
+          "bytes": 347377,
+          "sha256": "efd4cb9a41d3bb25ef5a9c2f6453970d271638cd2a98ea4bd0b62771c549a0fd"
+        },
+        "entries": 13
+      }
+    },
+    {
+      "id": "dezirotransito",
+      "profile": "mygo-v1",
+      "version": "v0.4.10",
+      "platform": "darwin-amd64",
+      "manifestSHA256": "6dbab241f6470000e515209e7e22704bb31d879ca99dbc6fc614f63a9419d1aa",
+      "archive": {
+        "target": "darwin-amd64-mygo",
+        "asset": {
+          "name": "dezirotransito-0.4.10-darwin-amd64.mygo-update",
+          "size": 14923842,
+          "sha256": "b571ec2ea327963973cbbb0fd559b97cc7b1592b7377cc06b857659d9f7d9540"
+        },
+        "binary": {
+          "entry": "dezirotransito.app/Contents/MacOS/dezirotransito",
+          "size": 36738336,
+          "sha256": "5120991761f54ec399d0b5773c1a3506bbbe66ef8070da3b5ffd6bcd056e59dd",
+          "os": "darwin",
+          "architectures": [
+            "amd64"
+          ],
+          "program": "github.com/qiyuanhuakai/dezirotransito",
+          "module": "github.com/qiyuanhuakai/dezirotransito",
+          "version": "v0.4.10",
+          "revision": "075cf01345cc3b8f84e67c452ebe1948d56a6b8d",
+          "modified": false
+        },
+        "resources": {
+          "files": 6,
+          "bytes": 781335,
+          "sha256": "779e7bf706666c2e11f803336093b33c583017bff6ac53c40e759f1355f94b24"
+        },
+        "entries": 12
+      }
+    },
+    {
+      "id": "dezirotransito",
+      "profile": "mygo-v1",
+      "version": "v0.4.10",
+      "platform": "darwin-arm64",
+      "manifestSHA256": "94b5dd9c1de6fedc3f6c6c3982bfa913d281b314e47950b379552a3326ad06f4",
+      "archive": {
+        "target": "darwin-arm64-mygo",
+        "asset": {
+          "name": "dezirotransito-0.4.10-darwin-arm64.mygo-update",
+          "size": 13650646,
+          "sha256": "a899307cb386db364c593ce58ce90bf1d2d5415b04d8b15b94294f3e512ef9b6"
+        },
+        "binary": {
+          "entry": "dezirotransito.app/Contents/MacOS/dezirotransito",
+          "size": 34167120,
+          "sha256": "c33c77473858f73808c3bef6cc3111c72bfaa579b2a217f464db1a3ecacc6147",
+          "os": "darwin",
+          "architectures": [
+            "arm64"
+          ],
+          "program": "github.com/qiyuanhuakai/dezirotransito",
+          "module": "github.com/qiyuanhuakai/dezirotransito",
+          "version": "v0.4.10",
+          "revision": "075cf01345cc3b8f84e67c452ebe1948d56a6b8d",
+          "modified": false
+        },
+        "resources": {
+          "files": 6,
+          "bytes": 781335,
+          "sha256": "779e7bf706666c2e11f803336093b33c583017bff6ac53c40e759f1355f94b24"
+        },
+        "entries": 12
+      }
+    },
+    {
+      "id": "dezirotransito",
+      "profile": "mygo-v1",
+      "version": "v0.4.10",
+      "platform": "darwin-universal",
+      "manifestSHA256": "91082491150db024b81696dfb10899546f4428c352265ea29221071dee2cea93",
+      "archive": {
+        "target": "darwin-universal-mygo",
+        "asset": {
+          "name": "dezirotransito-0.4.10-darwin-universal.mygo-update",
+          "size": 28383070,
+          "sha256": "14ca80c71ad82306bb5e7a2918c9d25e36814cc3626e9b05610aab36883a2b5d"
+        },
+        "binary": {
+          "entry": "dezirotransito.app/Contents/MacOS/dezirotransito",
+          "size": 71128352,
+          "sha256": "5c25294f6c3890fc7114159d826a562402b28a07ec6b8dda6943e46521d95c93",
+          "os": "darwin",
+          "architectures": [
+            "amd64",
+            "arm64"
+          ],
+          "program": "github.com/qiyuanhuakai/dezirotransito",
+          "module": "github.com/qiyuanhuakai/dezirotransito",
+          "version": "v0.4.10",
+          "revision": "075cf01345cc3b8f84e67c452ebe1948d56a6b8d",
+          "modified": false
+        },
+        "resources": {
+          "files": 6,
+          "bytes": 781335,
+          "sha256": "779e7bf706666c2e11f803336093b33c583017bff6ac53c40e759f1355f94b24"
+        },
+        "entries": 12
+      }
+    },
+    {
+      "id": "dezirotransito",
+      "profile": "mygo-v1",
+      "version": "v0.4.10",
+      "platform": "linux-amd64",
+      "manifestSHA256": "20787169f677c5f4230ef2594b56ed32eb69043d536cb12df2c8a5a855b6dfae",
+      "archive": {
+        "target": "linux-amd64-mygo",
+        "asset": {
+          "name": "dezirotransito-0.4.10-linux-amd64.mygo-update",
+          "size": 14245214,
+          "sha256": "464d42667737a532ca97f6d96737dbfe3d04e17ff2939f02253f2896e9c65c25"
+        },
+        "binary": {
+          "entry": "dezirotransito",
+          "size": 35991815,
+          "sha256": "bfd213caef424e8aae155581b43c1bac54a86ef33792f431e323a8198232ed8c",
+          "os": "linux",
+          "architectures": [
+            "amd64"
+          ],
+          "program": "github.com/qiyuanhuakai/dezirotransito",
+          "module": "github.com/qiyuanhuakai/dezirotransito",
+          "version": "v0.4.10",
+          "revision": "075cf01345cc3b8f84e67c452ebe1948d56a6b8d",
+          "modified": false
+        },
+        "resources": {
+          "files": 5,
+          "bytes": 449251,
+          "sha256": "48c34e5690a3f1dac6f11e8baae612fb1e99b1d02c7ad10cf566325920b09e77"
+        },
+        "entries": 6
+      },
+      "packages": [
+        {
+          "name": "dezirotransito-bin-0.4.10-1-x86_64.pkg.tar.zst",
+          "size": 14125801,
+          "sha256": "c0c92c68dba6364187ff454a9290f5ec2bb176f7138832a6ac39c0ebc1e42ae2"
+        },
+        {
+          "name": "dezirotransito_0.4.10_amd64.deb",
+          "size": 14314450,
+          "sha256": "81e558f60ab90dd88d2749347e9f7e415ef23f5464b03bfba363f8caad224564"
+        },
+        {
+          "name": "dezirotransito-0.4.10-1.x86_64.rpm",
+          "size": 14316389,
+          "sha256": "23ffbad3a0f5d364ac56adbe5739c9232f46465253b74d6642d5973bcd34bcd6"
+        }
+      ]
+    },
+    {
+      "id": "dezirotransito",
+      "profile": "mygo-v1",
+      "version": "v0.4.10",
+      "platform": "linux-arm64",
+      "manifestSHA256": "aa7b77e4e77f48352543948e4b0bb82778a293979bc1ea505a4e46f086bad1ca",
+      "archive": {
+        "target": "linux-arm64-mygo",
+        "asset": {
+          "name": "dezirotransito-0.4.10-linux-arm64.mygo-update",
+          "size": 13155865,
+          "sha256": "6a21ef01c25577c30b2feb886319fad7925ddacad4cb27173907eed4c1052a0a"
+        },
+        "binary": {
+          "entry": "dezirotransito",
+          "size": 33685767,
+          "sha256": "9a5953cf4debdd2723f73fb0aaeb7ab1446b570cf913eb5997a4017bdb1ee1ee",
+          "os": "linux",
+          "architectures": [
+            "arm64"
+          ],
+          "program": "github.com/qiyuanhuakai/dezirotransito",
+          "module": "github.com/qiyuanhuakai/dezirotransito",
+          "version": "v0.4.10",
+          "revision": "075cf01345cc3b8f84e67c452ebe1948d56a6b8d",
+          "modified": false
+        },
+        "resources": {
+          "files": 5,
+          "bytes": 449251,
+          "sha256": "48c34e5690a3f1dac6f11e8baae612fb1e99b1d02c7ad10cf566325920b09e77"
+        },
+        "entries": 6
+      },
+      "packages": [
+        {
+          "name": "dezirotransito-bin-0.4.10-1-aarch64.pkg.tar.zst",
+          "size": 12995460,
+          "sha256": "61778ba0571ea12f962be949b9db88a2b6c1d36fd938e0e185e77d7b08b36e7e"
+        },
+        {
+          "name": "dezirotransito_0.4.10_arm64.deb",
+          "size": 13225734,
+          "sha256": "383a12aabc8046cce704ae8d424bcd0bbb63c1219fbe5b0bc76a2b3c8c4dede5"
+        },
+        {
+          "name": "dezirotransito-0.4.10-1.aarch64.rpm",
+          "size": 13226859,
+          "sha256": "90543daba31679ec456e275b9088824ce53c44a8d98ac0c8a729ec8e6b2824b3"
+        }
+      ]
+    },
+    {
+      "id": "dezirotransito",
+      "profile": "mygo-v1",
+      "version": "v0.4.10",
+      "platform": "windows-amd64",
+      "manifestSHA256": "199de64bdbabcf49fa6d14d8eabec4777f47b45c21a1631ae31b4ede8bd7fb62",
+      "archive": {
+        "target": "windows-amd64-mygo",
+        "asset": {
+          "name": "dezirotransito-0.4.10-windows-amd64.mygo-update",
+          "size": 14582406,
+          "sha256": "9585eb572c1fdee759d3522049492d4306bddc112f1d519febb57b275712f337"
+        },
+        "binary": {
+          "entry": "dezirotransito.exe",
+          "size": 37039616,
+          "sha256": "de6557c2b8bfb6033093f6f74b1c81733e7193bc0f1073b2c79323f6fdea1a68",
+          "os": "windows",
+          "architectures": [
+            "amd64"
+          ],
+          "program": "github.com/qiyuanhuakai/dezirotransito",
+          "module": "github.com/qiyuanhuakai/dezirotransito",
+          "version": "v0.4.10",
+          "revision": "075cf01345cc3b8f84e67c452ebe1948d56a6b8d",
+          "modified": false
+        },
+        "resources": {
+          "files": 3,
+          "bytes": 438903,
+          "sha256": "b9c2e3a447b68fd391106c219a914af4eef207795ca5c94b3b027f573b10def4"
+        },
+        "entries": 4
+      }
+    },
+    {
+      "id": "dezirotransito",
+      "profile": "mygo-v1",
+      "version": "v0.4.10",
+      "platform": "windows-arm64",
+      "manifestSHA256": "05680ad60b1ec842f652a79453ae1ce5a07e991bb020f679131802845c6a7604",
+      "archive": {
+        "target": "windows-arm64-mygo",
+        "asset": {
+          "name": "dezirotransito-0.4.10-windows-arm64.mygo-update",
+          "size": 13342820,
+          "sha256": "118c7f55bb0b5ea397f4c73d23e32e5dc35236b2afdcde1b547714611a1737c6"
+        },
+        "binary": {
+          "entry": "dezirotransito.exe",
+          "size": 34355712,
+          "sha256": "8a1902f4bfefc3513ef7f90e9ad2f870a6ccb380a97c9b030e22f69e6d760ca5",
+          "os": "windows",
+          "architectures": [
+            "arm64"
+          ],
+          "program": "github.com/qiyuanhuakai/dezirotransito",
+          "module": "github.com/qiyuanhuakai/dezirotransito",
+          "version": "v0.4.10",
+          "revision": "075cf01345cc3b8f84e67c452ebe1948d56a6b8d",
+          "modified": false
+        },
+        "resources": {
+          "files": 3,
+          "bytes": 438903,
+          "sha256": "b9c2e3a447b68fd391106c219a914af4eef207795ca5c94b3b027f573b10def4"
+        },
+        "entries": 4
+      }
+    },
+    {
+      "id": "deziroslides",
+      "profile": "manifest-proof-v1",
+      "version": "v0.3.0",
+      "platform": "linux-amd64",
+      "manifestSHA256": "5a6ae9751f1d5f34ecbc6c088b647cfff6e77f2d2f447df35a67abd2e8ffc795",
+      "archive": {
+        "target": "linux-amd64-mygo",
+        "asset": {
+          "name": "DeziroSlides-0.3.0-linux-amd64.update",
+          "size": 39881248,
+          "sha256": "cabbb9b01d5664a7b244eee3ec8e7b7f0fee7cdc17e0dd84e20936f442c7bf68"
+        },
+        "binary": {
+          "entry": "DeziroSlides",
+          "size": 48566535,
+          "sha256": "06b0ffe6387d7912d61b66498e8735c2e5c6a9902fc2a2a76682e4150d128a36",
+          "os": "linux",
+          "architectures": [
+            "amd64"
+          ],
+          "program": "github.com/qiyuanhuakai/deziroslides",
+          "module": "github.com/qiyuanhuakai/deziroslides",
+          "version": "v0.3.0",
+          "revision": "fb368c3aab1efd494555690250a5493523c0c9dd",
+          "modified": false
+        },
+        "helpers": [
+          {
+            "entry": "bin/dzs",
+            "size": 48345351,
+            "sha256": "794bb656ad43613cfe49792ec123d56c3138fd9358586b79546274a4c1c0a4fe",
+            "os": "linux",
+            "architectures": [
+              "amd64"
+            ],
+            "program": "github.com/qiyuanhuakai/deziroslides",
+            "module": "github.com/qiyuanhuakai/deziroslides",
+            "version": "v0.3.0",
+            "revision": "fb368c3aab1efd494555690250a5493523c0c9dd",
+            "modified": false
+          }
+        ],
+        "resources": {
+          "files": 17,
+          "bytes": 645169,
+          "sha256": "422ec83a0ad2f8923eaf03e45d0f6ba994ff8efba3554c5b38afc7048542e12c"
+        },
+        "entries": 19
+      }
+    },
+    {
+      "id": "deziroslides",
+      "profile": "manifest-proof-v1",
+      "version": "v0.3.0",
+      "platform": "linux-arm64",
+      "manifestSHA256": "6eae337dd6e9683fe383afc8cb81adfb40e693d153a7843d6b41928dad68557a",
+      "archive": {
+        "target": "linux-arm64-mygo",
+        "asset": {
+          "name": "DeziroSlides-0.3.0-linux-arm64.update",
+          "size": 36528341,
+          "sha256": "c17d2e66b6c0e6533e26f603169e055d9a51504e3d3022bbb01e631252ccc04d"
+        },
+        "binary": {
+          "entry": "DeziroSlides",
+          "size": 44957959,
+          "sha256": "ab088b22401ed37788269b5eadc54c6fb3112c16af50842af96c9f11d9bdedfd",
+          "os": "linux",
+          "architectures": [
+            "arm64"
+          ],
+          "program": "github.com/qiyuanhuakai/deziroslides",
+          "module": "github.com/qiyuanhuakai/deziroslides",
+          "version": "v0.3.0",
+          "revision": "fb368c3aab1efd494555690250a5493523c0c9dd",
+          "modified": false
+        },
+        "helpers": [
+          {
+            "entry": "bin/dzs",
+            "size": 44761351,
+            "sha256": "43a04915b0d7bcfb1b12858a3551992aed4d14155a47574e421d2ea1236ae039",
+            "os": "linux",
+            "architectures": [
+              "arm64"
+            ],
+            "program": "github.com/qiyuanhuakai/deziroslides",
+            "module": "github.com/qiyuanhuakai/deziroslides",
+            "version": "v0.3.0",
+            "revision": "fb368c3aab1efd494555690250a5493523c0c9dd",
+            "modified": false
+          }
+        ],
+        "resources": {
+          "files": 17,
+          "bytes": 645169,
+          "sha256": "422ec83a0ad2f8923eaf03e45d0f6ba994ff8efba3554c5b38afc7048542e12c"
+        },
+        "entries": 19
+      }
+    },
+    {
+      "id": "deziroslides",
+      "profile": "manifest-proof-v1",
+      "version": "v0.3.0",
+      "platform": "windows-amd64",
+      "manifestSHA256": "1b08117c16dd2bf3db03a893b3bb508784fd0d2b1ff1a25de786ac251fa2c5ee",
+      "archive": {
+        "target": "windows-amd64-mygo",
+        "asset": {
+          "name": "DeziroSlides-0.3.0-windows-amd64.update",
+          "size": 40940338,
+          "sha256": "7a1c1340050131ce6182084794c9acfdc1fc22fab009064866dd9fc55d95c8fb"
+        },
+        "binary": {
+          "entry": "DeziroSlides.exe",
+          "size": 49939456,
+          "sha256": "88ac623792d4bd3406646e91e5a8c045f2719a748568222784a427a6bd403b52",
+          "os": "windows",
+          "architectures": [
+            "amd64"
+          ],
+          "program": "github.com/qiyuanhuakai/deziroslides",
+          "module": "github.com/qiyuanhuakai/deziroslides",
+          "version": "v0.3.0",
+          "revision": "fb368c3aab1efd494555690250a5493523c0c9dd",
+          "modified": false
+        },
+        "helpers": [
+          {
+            "entry": "bin/dzs.exe",
+            "size": 49709568,
+            "sha256": "ade102ed1f396c09654e515851a355f69ee6fcb5816bd8570b0237741bdff67d",
+            "os": "windows",
+            "architectures": [
+              "amd64"
+            ],
+            "program": "github.com/qiyuanhuakai/deziroslides",
+            "module": "github.com/qiyuanhuakai/deziroslides",
+            "version": "v0.3.0",
+            "revision": "fb368c3aab1efd494555690250a5493523c0c9dd",
+            "modified": false
+          }
+        ],
+        "resources": {
+          "files": 17,
+          "bytes": 645169,
+          "sha256": "422ec83a0ad2f8923eaf03e45d0f6ba994ff8efba3554c5b38afc7048542e12c"
+        },
+        "entries": 19
+      }
+    },
+    {
+      "id": "deziroslides",
+      "profile": "manifest-proof-v1",
+      "version": "v0.3.0",
+      "platform": "windows-arm64",
+      "manifestSHA256": "ce223d0814ac101345a010b024fc19df3d0f2f4a5798f12781a3d340fd9d44c6",
+      "archive": {
+        "target": "windows-arm64-mygo",
+        "asset": {
+          "name": "DeziroSlides-0.3.0-windows-arm64.update",
+          "size": 37072195,
+          "sha256": "829ac2150677e86da5bf528c1cb36905a656452f158df3c020dc0330eabfa8ad"
+        },
+        "binary": {
+          "entry": "DeziroSlides.exe",
+          "size": 45809152,
+          "sha256": "1c240a0fb33a2349fc4ac0dce3af36ecb8a7a04fe627304af61f7f5f80aa3dcf",
+          "os": "windows",
+          "architectures": [
+            "arm64"
+          ],
+          "program": "github.com/qiyuanhuakai/deziroslides",
+          "module": "github.com/qiyuanhuakai/deziroslides",
+          "version": "v0.3.0",
+          "revision": "fb368c3aab1efd494555690250a5493523c0c9dd",
+          "modified": false
+        },
+        "helpers": [
+          {
+            "entry": "bin/dzs.exe",
+            "size": 45605376,
+            "sha256": "72ae28f62cdd5b5d790124576f28a348a95a9e1b8b6e3925609fa8b6c5199128",
+            "os": "windows",
+            "architectures": [
+              "arm64"
+            ],
+            "program": "github.com/qiyuanhuakai/deziroslides",
+            "module": "github.com/qiyuanhuakai/deziroslides",
+            "version": "v0.3.0",
+            "revision": "fb368c3aab1efd494555690250a5493523c0c9dd",
+            "modified": false
+          }
+        ],
+        "resources": {
+          "files": 17,
+          "bytes": 645169,
+          "sha256": "422ec83a0ad2f8923eaf03e45d0f6ba994ff8efba3554c5b38afc7048542e12c"
+        },
+        "entries": 19
+      }
+    }
+  ],
+  "routes": [
+    {
+      "id": "deziroslides",
+      "version": "v0.2.8",
+      "host": "linux-amd64",
+      "platforms": [
+        "linux-amd64"
+      ]
+    },
+    {
+      "id": "deziroslides",
+      "version": "v0.2.8",
+      "host": "linux-arm64",
+      "platforms": [
+        "linux-arm64"
+      ]
+    },
+    {
+      "id": "deziroslides",
+      "version": "v0.2.8",
+      "host": "windows-amd64",
+      "platforms": [
+        "windows-amd64"
+      ]
+    },
+    {
+      "id": "deziroslides",
+      "version": "v0.2.8",
+      "host": "windows-arm64",
+      "platforms": [
+        "windows-arm64"
+      ]
+    },
+    {
+      "id": "dezirotransito",
+      "version": "v0.4.10",
+      "host": "darwin-amd64",
+      "platforms": [
+        "darwin-amd64",
+        "darwin-universal"
+      ]
+    },
+    {
+      "id": "dezirotransito",
+      "version": "v0.4.10",
+      "host": "darwin-arm64",
+      "platforms": [
+        "darwin-arm64",
+        "darwin-universal"
+      ]
+    },
+    {
+      "id": "dezirotransito",
+      "version": "v0.4.10",
+      "host": "linux-amd64",
+      "platforms": [
+        "linux-amd64"
+      ]
+    },
+    {
+      "id": "dezirotransito",
+      "version": "v0.4.10",
+      "host": "linux-arm64",
+      "platforms": [
+        "linux-arm64"
+      ]
+    },
+    {
+      "id": "dezirotransito",
+      "version": "v0.4.10",
+      "host": "windows-amd64",
+      "platforms": [
+        "windows-amd64"
+      ]
+    },
+    {
+      "id": "dezirotransito",
+      "version": "v0.4.10",
+      "host": "windows-arm64",
+      "platforms": [
+        "windows-arm64"
+      ]
+    },
+    {
+      "id": "deziroslides",
+      "version": "v0.3.0",
+      "host": "linux-amd64",
+      "platforms": [
+        "linux-amd64"
+      ]
+    },
+    {
+      "id": "deziroslides",
+      "version": "v0.3.0",
+      "host": "linux-arm64",
+      "platforms": [
+        "linux-arm64"
+      ]
+    },
+    {
+      "id": "deziroslides",
+      "version": "v0.3.0",
+      "host": "windows-amd64",
+      "platforms": [
+        "windows-amd64"
+      ]
+    },
+    {
+      "id": "deziroslides",
+      "version": "v0.3.0",
+      "host": "windows-arm64",
+      "platforms": [
+        "windows-arm64"
+      ]
+    }
+  ]
+}

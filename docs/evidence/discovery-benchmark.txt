@@ -1,0 +1,12 @@
+goos: windows
+goarch: amd64
+pkg: github.com/qiyuanhuakai/dezirosdk/sdk/verify
+cpu: Intel(R) Core(TM) Ultra 9 275HX
+BenchmarkDiscovery/fresh-24         	     135	   2670448 ns/op	  434972 B/op	    5179 allocs/op
+BenchmarkDiscovery/fresh-24         	     133	   2687138 ns/op	  433443 B/op	    5178 allocs/op
+BenchmarkDiscovery/fresh-24         	     123	   2907547 ns/op	  436213 B/op	    5180 allocs/op
+BenchmarkDiscovery/reuse-24         	  122522	      3140 ns/op	     146 B/op	       4 allocs/op
+BenchmarkDiscovery/reuse-24         	  124654	      3173 ns/op	     146 B/op	       4 allocs/op
+BenchmarkDiscovery/reuse-24         	  113347	      3413 ns/op	     146 B/op	       4 allocs/op
+PASS
+ok  	github.com/qiyuanhuakai/dezirosdk/sdk/verify	2.831s

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "engineBuild": "0.2.0-dev",
+  "scope": "offline_demo_text_only",
+  "id": "deziro-offline-demo",
+  "target": "windows-amd64-portable",
+  "versions": [
+    "v1.0.0",
+    "v2.0.0"
+  ],
+  "validUntil": "2026-12-27T17:48:07Z",
+  "rollback": "CATALOG_ROLLBACK",
+  "tamperedArchive": "DIGEST_MISMATCH",
+  "staged": {
+    "name": "demo-v2.0.0.zip",
+    "size": 245,
+    "sha256": "0db041d43747df83dd624342f44d77fa180e99bd72026882bacb3024273afd6b"
+  },
+  "temporaryFilesRemoved": true,
+  "productionReady": false
+}

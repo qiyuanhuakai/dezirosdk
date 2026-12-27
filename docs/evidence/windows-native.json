@@ -1,0 +1,10 @@
+{
+  "platform": "windows",
+  "ready": true,
+  "nativeHandle": true,
+  "hidden": true,
+  "resized": true,
+  "settingsPersisted": true,
+  "closed": true,
+  "quit": true
+}

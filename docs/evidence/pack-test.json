@@ -1,0 +1,357 @@
+{
+  "schema": 1,
+  "scope": "temporary_git_project_simulated_github",
+  "productionReady": false,
+  "built": {
+    "schema": 1,
+    "engineBuild": "0.2.0-dev",
+    "scope": "local_unsigned_portable",
+    "dryRun": false,
+    "id": "demo-minimal",
+    "version": "v0.1.0",
+    "program": "github.com/qiyuanhuakai/demo-minimal",
+    "projectSHA256": "b3e3dc77ab185283d1739573154407ac6446c4b1dd71c9376dfecc51dbad9540",
+    "goModSHA256": "3a7a27acf96b6535dcfde82a319eed4079e03f577e2d68c694c41dd7f956c596",
+    "profile": "candidate",
+    "targets": [
+      {
+        "target": "windows-amd64-portable",
+        "name": "demo-minimal_0.1.0_windows_amd64.zip",
+        "entry": "demo-minimal.exe"
+      },
+      {
+        "target": "windows-arm64-portable",
+        "name": "demo-minimal_0.1.0_windows_arm64.zip",
+        "entry": "demo-minimal.exe"
+      },
+      {
+        "target": "linux-amd64-portable",
+        "name": "demo-minimal_0.1.0_linux_amd64.tar.gz",
+        "entry": "demo-minimal"
+      },
+      {
+        "target": "linux-arm64-portable",
+        "name": "demo-minimal_0.1.0_linux_arm64.tar.gz",
+        "entry": "demo-minimal"
+      },
+      {
+        "target": "darwin-amd64-portable",
+        "name": "demo-minimal_0.1.0_darwin_amd64.zip",
+        "entry": "demo-minimal"
+      },
+      {
+        "target": "darwin-arm64-portable",
+        "name": "demo-minimal_0.1.0_darwin_arm64.zip",
+        "entry": "demo-minimal"
+      }
+    ],
+    "revision": "9bf72217acefa5daceef62afd5d7286d01feacd0",
+    "go": "go1.27.5",
+    "archives": [
+      {
+        "target": "windows-amd64-portable",
+        "asset": {
+          "name": "demo-minimal_0.1.0_windows_amd64.zip",
+          "size": 6271603,
+          "sha256": "8ea408cceec0e692c53edb08abdeac2fff7f38b14a67fe21c371360ec96dab9b"
+        },
+        "binary": {
+          "entry": "demo-minimal.exe",
+          "size": 14740480,
+          "sha256": "4aee71087acd8675f2a8d170cbc52cb103bdedfdb837973a5bda9179971f99ea",
+          "os": "windows",
+          "architectures": [
+            "amd64"
+          ],
+          "program": "github.com/qiyuanhuakai/demo-minimal",
+          "module": "github.com/qiyuanhuakai/demo-minimal",
+          "version": "v0.1.0",
+          "revision": "9bf72217acefa5daceef62afd5d7286d01feacd0",
+          "modified": false
+        },
+        "entries": 1
+      },
+      {
+        "target": "windows-arm64-portable",
+        "asset": {
+          "name": "demo-minimal_0.1.0_windows_arm64.zip",
+          "size": 5574006,
+          "sha256": "bcc62268c080c680130ca111a94071530dc34ff9c5c2b151c6d29295959aa55a"
+        },
+        "binary": {
+          "entry": "demo-minimal.exe",
+          "size": 13311488,
+          "sha256": "7857f3bef09afbb5277c42f2087e101843b8f23ff1014b16a3d70002be43a6de",
+          "os": "windows",
+          "architectures": [
+            "arm64"
+          ],
+          "program": "github.com/qiyuanhuakai/demo-minimal",
+          "module": "github.com/qiyuanhuakai/demo-minimal",
+          "version": "v0.1.0",
+          "revision": "9bf72217acefa5daceef62afd5d7286d01feacd0",
+          "modified": false
+        },
+        "entries": 1
+      },
+      {
+        "target": "linux-amd64-portable",
+        "asset": {
+          "name": "demo-minimal_0.1.0_linux_amd64.tar.gz",
+          "size": 6071184,
+          "sha256": "1f28710cd602a3c060169c30366fbff05afe690102c22be8c2a7c0c08a1da4f1"
+        },
+        "binary": {
+          "entry": "demo-minimal",
+          "size": 14184711,
+          "sha256": "badc8d2f4a733019df0125aa94376a2ceada13e0e7b39113e5ac3e6e3a817352",
+          "os": "linux",
+          "architectures": [
+            "amd64"
+          ],
+          "program": "github.com/qiyuanhuakai/demo-minimal",
+          "module": "github.com/qiyuanhuakai/demo-minimal",
+          "version": "v0.1.0",
+          "revision": "9bf72217acefa5daceef62afd5d7286d01feacd0",
+          "modified": false
+        },
+        "entries": 1
+      },
+      {
+        "target": "linux-arm64-portable",
+        "asset": {
+          "name": "demo-minimal_0.1.0_linux_arm64.tar.gz",
+          "size": 5453585,
+          "sha256": "5da609be077b766743fb996f6df866fa985c305700807be59b58d84797ecbdf3"
+        },
+        "binary": {
+          "entry": "demo-minimal",
+          "size": 12976391,
+          "sha256": "76aa88ed721b05c45dc708dd2bf7bf680a6b9e527a5dcc6fd711e381976ccbcd",
+          "os": "linux",
+          "architectures": [
+            "arm64"
+          ],
+          "program": "github.com/qiyuanhuakai/demo-minimal",
+          "module": "github.com/qiyuanhuakai/demo-minimal",
+          "version": "v0.1.0",
+          "revision": "9bf72217acefa5daceef62afd5d7286d01feacd0",
+          "modified": false
+        },
+        "entries": 1
+      },
+      {
+        "target": "darwin-amd64-portable",
+        "asset": {
+          "name": "demo-minimal_0.1.0_darwin_amd64.zip",
+          "size": 6105930,
+          "sha256": "17375b5ca3891b930867ca6426181293204ce32e5dca566b42c02b9223db2c54"
+        },
+        "binary": {
+          "entry": "demo-minimal",
+          "size": 14231856,
+          "sha256": "5b9e3c9c6e63b52ca72bf9914dc500ae3ebd9c7968d7ffdb619f798558beb3b9",
+          "os": "darwin",
+          "architectures": [
+            "amd64"
+          ],
+          "program": "github.com/qiyuanhuakai/demo-minimal",
+          "module": "github.com/qiyuanhuakai/demo-minimal",
+          "version": "v0.1.0",
+          "revision": "9bf72217acefa5daceef62afd5d7286d01feacd0",
+          "modified": false
+        },
+        "entries": 1
+      },
+      {
+        "target": "darwin-arm64-portable",
+        "asset": {
+          "name": "demo-minimal_0.1.0_darwin_arm64.zip",
+          "size": 5627826,
+          "sha256": "bd9665f918dc9f2692925de4dc5d135ef7264beca5dfcbdb66acc04a01d84ad6"
+        },
+        "binary": {
+          "entry": "demo-minimal",
+          "size": 13092018,
+          "sha256": "236e2044f912e318045d47792acb4b9d69db8bedb3a34f44772be046dfac5497",
+          "os": "darwin",
+          "architectures": [
+            "arm64"
+          ],
+          "program": "github.com/qiyuanhuakai/demo-minimal",
+          "module": "github.com/qiyuanhuakai/demo-minimal",
+          "version": "v0.1.0",
+          "revision": "9bf72217acefa5daceef62afd5d7286d01feacd0",
+          "modified": false
+        },
+        "entries": 1
+      }
+    ],
+    "auditMatrix": true,
+    "productionReady": false
+  },
+  "matched": 6,
+  "modifiedDigest": "DIGEST_MISMATCH",
+  "dirtySourceBlocked": true,
+  "trial": {
+    "schema": 1,
+    "engineBuild": "0.2.0-dev",
+    "scope": "portable_trial_ephemeral_keys_offline_http",
+    "id": "demo-minimal",
+    "tag": "v0.1.0",
+    "current": "v0.0.1",
+    "preview": false,
+    "status": "allow",
+    "code": "OK",
+    "archivesMatched": 6,
+    "matrixSHA256": "f0dec19befe43ab13454bf6fae49161d6e4eca40afae8401c7674190653c9c42",
+    "suppliedSnapshotSHA256": "dd1d60346fe1ccc9424047c6a5af201a4b1c2673bfa0ec64ae36139e70c73292",
+    "testRootSHA256": "2fcdf591fc021780718f6dd3d65027fdb2ad04bf5562db1cb8359c08150ae2d7",
+    "testPolicySHA256": "12a74dddc0c4f5f2e8acca9844a89244db0c422473e099dc66497478442be938",
+    "localRevision": "cf94b188eb004cc71966b5c176a0b2276a1f7346a9998b5ece7b28a02045730c",
+    "catalogSHA256": "a398c5bf40eb8850f32ac3f40096fc81972338f2d76dba9c546725b7f071596c",
+    "validUntil": "2026-12-27T17:55:22Z",
+    "idempotentRetry": true,
+    "targets": [
+      {
+        "target": "darwin-amd64-portable",
+        "asset": {
+          "name": "demo-minimal_0.1.0_darwin_amd64.zip",
+          "size": 6105930,
+          "sha256": "17375b5ca3891b930867ca6426181293204ce32e5dca566b42c02b9223db2c54"
+        },
+        "entry": "demo-minimal",
+        "sourceRevision": "9bf72217acefa5daceef62afd5d7286d01feacd0",
+        "programSHA256": "5b9e3c9c6e63b52ca72bf9914dc500ae3ebd9c7968d7ffdb619f798558beb3b9",
+        "pipe": {
+          "scope": "read_only_pipe",
+          "size": 6105930,
+          "sha256": "17375b5ca3891b930867ca6426181293204ce32e5dca566b42c02b9223db2c54"
+        },
+        "resume": {
+          "scope": "simulated_http_range",
+          "offset": 3052965,
+          "remaining": 3052965,
+          "requests": 2
+        }
+      },
+      {
+        "target": "darwin-arm64-portable",
+        "asset": {
+          "name": "demo-minimal_0.1.0_darwin_arm64.zip",
+          "size": 5627826,
+          "sha256": "bd9665f918dc9f2692925de4dc5d135ef7264beca5dfcbdb66acc04a01d84ad6"
+        },
+        "entry": "demo-minimal",
+        "sourceRevision": "9bf72217acefa5daceef62afd5d7286d01feacd0",
+        "programSHA256": "236e2044f912e318045d47792acb4b9d69db8bedb3a34f44772be046dfac5497",
+        "pipe": {
+          "scope": "read_only_pipe",
+          "size": 5627826,
+          "sha256": "bd9665f918dc9f2692925de4dc5d135ef7264beca5dfcbdb66acc04a01d84ad6"
+        },
+        "resume": {
+          "scope": "simulated_http_range",
+          "offset": 2813913,
+          "remaining": 2813913,
+          "requests": 2
+        }
+      },
+      {
+        "target": "linux-amd64-portable",
+        "asset": {
+          "name": "demo-minimal_0.1.0_linux_amd64.tar.gz",
+          "size": 6071184,
+          "sha256": "1f28710cd602a3c060169c30366fbff05afe690102c22be8c2a7c0c08a1da4f1"
+        },
+        "entry": "demo-minimal",
+        "sourceRevision": "9bf72217acefa5daceef62afd5d7286d01feacd0",
+        "programSHA256": "badc8d2f4a733019df0125aa94376a2ceada13e0e7b39113e5ac3e6e3a817352",
+        "pipe": {
+          "scope": "read_only_pipe",
+          "size": 6071184,
+          "sha256": "1f28710cd602a3c060169c30366fbff05afe690102c22be8c2a7c0c08a1da4f1"
+        },
+        "resume": {
+          "scope": "simulated_http_range",
+          "offset": 3035592,
+          "remaining": 3035592,
+          "requests": 2
+        }
+      },
+      {
+        "target": "linux-arm64-portable",
+        "asset": {
+          "name": "demo-minimal_0.1.0_linux_arm64.tar.gz",
+          "size": 5453585,
+          "sha256": "5da609be077b766743fb996f6df866fa985c305700807be59b58d84797ecbdf3"
+        },
+        "entry": "demo-minimal",
+        "sourceRevision": "9bf72217acefa5daceef62afd5d7286d01feacd0",
+        "programSHA256": "76aa88ed721b05c45dc708dd2bf7bf680a6b9e527a5dcc6fd711e381976ccbcd",
+        "pipe": {
+          "scope": "read_only_pipe",
+          "size": 5453585,
+          "sha256": "5da609be077b766743fb996f6df866fa985c305700807be59b58d84797ecbdf3"
+        },
+        "resume": {
+          "scope": "simulated_http_range",
+          "offset": 2726792,
+          "remaining": 2726793,
+          "requests": 2
+        }
+      },
+      {
+        "target": "windows-amd64-portable",
+        "asset": {
+          "name": "demo-minimal_0.1.0_windows_amd64.zip",
+          "size": 6271603,
+          "sha256": "8ea408cceec0e692c53edb08abdeac2fff7f38b14a67fe21c371360ec96dab9b"
+        },
+        "entry": "demo-minimal.exe",
+        "sourceRevision": "9bf72217acefa5daceef62afd5d7286d01feacd0",
+        "programSHA256": "4aee71087acd8675f2a8d170cbc52cb103bdedfdb837973a5bda9179971f99ea",
+        "pipe": {
+          "scope": "read_only_pipe",
+          "size": 6271603,
+          "sha256": "8ea408cceec0e692c53edb08abdeac2fff7f38b14a67fe21c371360ec96dab9b"
+        },
+        "resume": {
+          "scope": "simulated_http_range",
+          "offset": 3135801,
+          "remaining": 3135802,
+          "requests": 2
+        }
+      },
+      {
+        "target": "windows-arm64-portable",
+        "asset": {
+          "name": "demo-minimal_0.1.0_windows_arm64.zip",
+          "size": 5574006,
+          "sha256": "bcc62268c080c680130ca111a94071530dc34ff9c5c2b151c6d29295959aa55a"
+        },
+        "entry": "demo-minimal.exe",
+        "sourceRevision": "9bf72217acefa5daceef62afd5d7286d01feacd0",
+        "programSHA256": "7857f3bef09afbb5277c42f2087e101843b8f23ff1014b16a3d70002be43a6de",
+        "pipe": {
+          "scope": "read_only_pipe",
+          "size": 5574006,
+          "sha256": "bcc62268c080c680130ca111a94071530dc34ff9c5c2b151c6d29295959aa55a"
+        },
+        "resume": {
+          "scope": "simulated_http_range",
+          "offset": 2787003,
+          "remaining": 2787003,
+          "requests": 2
+        }
+      }
+    ],
+    "temporaryFilesRemoved": true,
+    "pipeCheckRequested": true,
+    "resumeCheckRequested": true,
+    "installed": false,
+    "productionReady": false
+  },
+  "generatedClientReadback": true,
+  "generatedStartup": true
+}

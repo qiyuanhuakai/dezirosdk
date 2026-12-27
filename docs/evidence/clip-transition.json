@@ -1,0 +1,438 @@
+{
+  "schema": 1,
+  "scope": "client_advice_with_simulated_successor",
+  "productionReady": false,
+  "last": {
+    "schema": 1,
+    "engineBuild": "0.2.0-dev",
+    "scope": "release_plan",
+    "tag": "v0.3.3",
+    "lastTauri": "v0.3.3",
+    "phase": "final-tauri",
+    "status": "allow",
+    "code": "OK",
+    "expected": [
+      {
+        "variant": "mygo",
+        "target": "windows-amd64-setup",
+        "platform": "windows-x86_64",
+        "name": "DezirClip-v0.3.3-windows-x64-MyGo-setup.exe"
+      },
+      {
+        "variant": "mygo",
+        "target": "windows-arm64-setup",
+        "platform": "windows-aarch64",
+        "name": "DezirClip-v0.3.3-windows-arm64-MyGo-setup.exe"
+      },
+      {
+        "variant": "mygo",
+        "target": "linux-amd64-appimage",
+        "platform": "linux-x86_64",
+        "name": "DezirClip-MyGo_0.3.3_amd64.AppImage"
+      },
+      {
+        "variant": "mygo",
+        "target": "linux-arm64-appimage",
+        "platform": "linux-aarch64",
+        "name": "DezirClip-MyGo_0.3.3_aarch64.AppImage"
+      },
+      {
+        "variant": "mygo",
+        "target": "darwin-amd64-dmg",
+        "platform": "darwin-x86_64",
+        "name": "DezirClip-MyGo_0.3.3_x86_64.dmg"
+      },
+      {
+        "variant": "mygo",
+        "target": "darwin-arm64-dmg",
+        "platform": "darwin-aarch64",
+        "name": "DezirClip-MyGo_0.3.3_aarch64.dmg"
+      },
+      {
+        "variant": "tauri",
+        "target": "windows-amd64-setup",
+        "platform": "windows-x86_64",
+        "name": "DezirClip_0.3.3_x64-setup.exe"
+      },
+      {
+        "variant": "tauri",
+        "target": "windows-arm64-setup",
+        "platform": "windows-aarch64",
+        "name": "DezirClip_0.3.3_arm64-setup.exe"
+      },
+      {
+        "variant": "tauri",
+        "target": "linux-amd64-appimage",
+        "platform": "linux-x86_64",
+        "name": "DezirClip_0.3.3_amd64.AppImage"
+      },
+      {
+        "variant": "tauri",
+        "target": "linux-arm64-appimage",
+        "platform": "linux-aarch64",
+        "name": "DezirClip_0.3.3_aarch64.AppImage"
+      }
+    ],
+    "minisignVerified": 0,
+    "productionReady": false
+  },
+  "next": {
+    "schema": 1,
+    "engineBuild": "0.2.0-dev",
+    "scope": "release_plan",
+    "tag": "v0.4.0",
+    "lastTauri": "v0.3.3",
+    "phase": "mygo-only",
+    "status": "allow",
+    "code": "OK",
+    "expected": [
+      {
+        "variant": "mygo",
+        "target": "windows-amd64-setup",
+        "platform": "windows-x86_64",
+        "name": "DezirClip-v0.4.0-windows-x64-MyGo-setup.exe"
+      },
+      {
+        "variant": "mygo",
+        "target": "windows-arm64-setup",
+        "platform": "windows-aarch64",
+        "name": "DezirClip-v0.4.0-windows-arm64-MyGo-setup.exe"
+      },
+      {
+        "variant": "mygo",
+        "target": "linux-amd64-appimage",
+        "platform": "linux-x86_64",
+        "name": "DezirClip-MyGo_0.4.0_amd64.AppImage"
+      },
+      {
+        "variant": "mygo",
+        "target": "linux-arm64-appimage",
+        "platform": "linux-aarch64",
+        "name": "DezirClip-MyGo_0.4.0_aarch64.AppImage"
+      },
+      {
+        "variant": "mygo",
+        "target": "darwin-amd64-dmg",
+        "platform": "darwin-x86_64",
+        "name": "DezirClip-MyGo_0.4.0_x86_64.dmg"
+      },
+      {
+        "variant": "mygo",
+        "target": "darwin-arm64-dmg",
+        "platform": "darwin-aarch64",
+        "name": "DezirClip-MyGo_0.4.0_aarch64.dmg"
+      }
+    ],
+    "minisignVerified": 0,
+    "productionReady": false
+  },
+  "migration": {
+    "schema": 1,
+    "engineBuild": "0.2.0-dev",
+    "scope": "release_plan",
+    "tag": "v0.4.0",
+    "lastTauri": "v0.3.3",
+    "phase": "mygo-only",
+    "status": "pending",
+    "code": "MANUAL_MIGRATION",
+    "current": "v0.3.3",
+    "installedVariant": "tauri",
+    "target": "windows-amd64-setup",
+    "advice": "manual_migration_to_mygo",
+    "clientIndexes": [
+      "stable.json"
+    ],
+    "expected": [
+      {
+        "variant": "mygo",
+        "target": "windows-amd64-setup",
+        "platform": "windows-x86_64",
+        "name": "DezirClip-v0.4.0-windows-x64-MyGo-setup.exe"
+      },
+      {
+        "variant": "mygo",
+        "target": "windows-arm64-setup",
+        "platform": "windows-aarch64",
+        "name": "DezirClip-v0.4.0-windows-arm64-MyGo-setup.exe"
+      },
+      {
+        "variant": "mygo",
+        "target": "linux-amd64-appimage",
+        "platform": "linux-x86_64",
+        "name": "DezirClip-MyGo_0.4.0_amd64.AppImage"
+      },
+      {
+        "variant": "mygo",
+        "target": "linux-arm64-appimage",
+        "platform": "linux-aarch64",
+        "name": "DezirClip-MyGo_0.4.0_aarch64.AppImage"
+      },
+      {
+        "variant": "mygo",
+        "target": "darwin-amd64-dmg",
+        "platform": "darwin-x86_64",
+        "name": "DezirClip-MyGo_0.4.0_x86_64.dmg"
+      },
+      {
+        "variant": "mygo",
+        "target": "darwin-arm64-dmg",
+        "platform": "darwin-aarch64",
+        "name": "DezirClip-MyGo_0.4.0_aarch64.dmg"
+      }
+    ],
+    "minisignVerified": 0,
+    "productionReady": false
+  },
+  "retained": {
+    "schema": 1,
+    "engineBuild": "0.2.0-dev",
+    "scope": "release_plan",
+    "tag": "v0.4.0",
+    "lastTauri": "v0.3.3",
+    "phase": "mygo-only",
+    "status": "allow",
+    "code": "OK",
+    "current": "v0.3.3",
+    "installedVariant": "mygo",
+    "target": "windows-amd64-setup",
+    "advice": "same_desktop_only",
+    "clientIndexes": [
+      "native-stable.json"
+    ],
+    "expected": [
+      {
+        "variant": "mygo",
+        "target": "windows-amd64-setup",
+        "platform": "windows-x86_64",
+        "name": "DezirClip-v0.4.0-windows-x64-MyGo-setup.exe"
+      },
+      {
+        "variant": "mygo",
+        "target": "windows-arm64-setup",
+        "platform": "windows-aarch64",
+        "name": "DezirClip-v0.4.0-windows-arm64-MyGo-setup.exe"
+      },
+      {
+        "variant": "mygo",
+        "target": "linux-amd64-appimage",
+        "platform": "linux-x86_64",
+        "name": "DezirClip-MyGo_0.4.0_amd64.AppImage"
+      },
+      {
+        "variant": "mygo",
+        "target": "linux-arm64-appimage",
+        "platform": "linux-aarch64",
+        "name": "DezirClip-MyGo_0.4.0_aarch64.AppImage"
+      },
+      {
+        "variant": "mygo",
+        "target": "darwin-amd64-dmg",
+        "platform": "darwin-x86_64",
+        "name": "DezirClip-MyGo_0.4.0_x86_64.dmg"
+      },
+      {
+        "variant": "mygo",
+        "target": "darwin-arm64-dmg",
+        "platform": "darwin-aarch64",
+        "name": "DezirClip-MyGo_0.4.0_aarch64.dmg"
+      }
+    ],
+    "minisignVerified": 0,
+    "productionReady": false
+  },
+  "beta": {
+    "schema": 1,
+    "engineBuild": "0.2.0-dev",
+    "scope": "release_plan",
+    "tag": "v0.4.0-rc.1",
+    "lastTauri": "v0.3.3",
+    "phase": "mygo-only",
+    "status": "no_change",
+    "code": "WAIT_FOR_STABLE",
+    "current": "v0.3.3",
+    "installedVariant": "tauri",
+    "target": "windows-amd64-setup",
+    "clientIndexes": [
+      "stable.json"
+    ],
+    "expected": [
+      {
+        "variant": "mygo",
+        "target": "windows-amd64-setup",
+        "platform": "windows-x86_64",
+        "name": "DezirClip-v0.4.0-rc.1-windows-x64-MyGo-setup.exe"
+      },
+      {
+        "variant": "mygo",
+        "target": "windows-arm64-setup",
+        "platform": "windows-aarch64",
+        "name": "DezirClip-v0.4.0-rc.1-windows-arm64-MyGo-setup.exe"
+      },
+      {
+        "variant": "mygo",
+        "target": "linux-amd64-appimage",
+        "platform": "linux-x86_64",
+        "name": "DezirClip-MyGo_0.4.0-rc.1_amd64.AppImage"
+      },
+      {
+        "variant": "mygo",
+        "target": "linux-arm64-appimage",
+        "platform": "linux-aarch64",
+        "name": "DezirClip-MyGo_0.4.0-rc.1_aarch64.AppImage"
+      },
+      {
+        "variant": "mygo",
+        "target": "darwin-amd64-dmg",
+        "platform": "darwin-x86_64",
+        "name": "DezirClip-MyGo_0.4.0-rc.1_x86_64.dmg"
+      },
+      {
+        "variant": "mygo",
+        "target": "darwin-arm64-dmg",
+        "platform": "darwin-aarch64",
+        "name": "DezirClip-MyGo_0.4.0-rc.1_aarch64.dmg"
+      }
+    ],
+    "minisignVerified": 0,
+    "productionReady": false
+  },
+  "early": {
+    "schema": 1,
+    "engineBuild": "0.2.0-dev",
+    "scope": "release_plan",
+    "tag": "v0.4.0",
+    "lastTauri": "v0.3.3",
+    "phase": "mygo-only",
+    "status": "pending",
+    "code": "BRIDGE_REQUIRED",
+    "current": "v0.3.2",
+    "installedVariant": "mygo",
+    "target": "windows-amd64-setup",
+    "advice": "upgrade_mygo_bridge_first",
+    "requiredBridge": "v0.3.3",
+    "clientIndexes": [
+      "stable.json"
+    ],
+    "expected": [
+      {
+        "variant": "mygo",
+        "target": "windows-amd64-setup",
+        "platform": "windows-x86_64",
+        "name": "DezirClip-v0.4.0-windows-x64-MyGo-setup.exe"
+      },
+      {
+        "variant": "mygo",
+        "target": "windows-arm64-setup",
+        "platform": "windows-aarch64",
+        "name": "DezirClip-v0.4.0-windows-arm64-MyGo-setup.exe"
+      },
+      {
+        "variant": "mygo",
+        "target": "linux-amd64-appimage",
+        "platform": "linux-x86_64",
+        "name": "DezirClip-MyGo_0.4.0_amd64.AppImage"
+      },
+      {
+        "variant": "mygo",
+        "target": "linux-arm64-appimage",
+        "platform": "linux-aarch64",
+        "name": "DezirClip-MyGo_0.4.0_aarch64.AppImage"
+      },
+      {
+        "variant": "mygo",
+        "target": "darwin-amd64-dmg",
+        "platform": "darwin-x86_64",
+        "name": "DezirClip-MyGo_0.4.0_x86_64.dmg"
+      },
+      {
+        "variant": "mygo",
+        "target": "darwin-arm64-dmg",
+        "platform": "darwin-aarch64",
+        "name": "DezirClip-MyGo_0.4.0_aarch64.dmg"
+      }
+    ],
+    "minisignVerified": 0,
+    "productionReady": false
+  },
+  "bridge": {
+    "schema": 1,
+    "engineBuild": "0.2.0-dev",
+    "scope": "release_plan",
+    "tag": "v0.3.3",
+    "lastTauri": "v0.3.3",
+    "phase": "final-tauri",
+    "status": "allow",
+    "code": "OK",
+    "current": "v0.3.2",
+    "installedVariant": "mygo",
+    "target": "windows-amd64-setup",
+    "advice": "switch_to_native_channels",
+    "clientIndexes": [
+      "stable.json"
+    ],
+    "expected": [
+      {
+        "variant": "mygo",
+        "target": "windows-amd64-setup",
+        "platform": "windows-x86_64",
+        "name": "DezirClip-v0.3.3-windows-x64-MyGo-setup.exe"
+      },
+      {
+        "variant": "mygo",
+        "target": "windows-arm64-setup",
+        "platform": "windows-aarch64",
+        "name": "DezirClip-v0.3.3-windows-arm64-MyGo-setup.exe"
+      },
+      {
+        "variant": "mygo",
+        "target": "linux-amd64-appimage",
+        "platform": "linux-x86_64",
+        "name": "DezirClip-MyGo_0.3.3_amd64.AppImage"
+      },
+      {
+        "variant": "mygo",
+        "target": "linux-arm64-appimage",
+        "platform": "linux-aarch64",
+        "name": "DezirClip-MyGo_0.3.3_aarch64.AppImage"
+      },
+      {
+        "variant": "mygo",
+        "target": "darwin-amd64-dmg",
+        "platform": "darwin-x86_64",
+        "name": "DezirClip-MyGo_0.3.3_x86_64.dmg"
+      },
+      {
+        "variant": "mygo",
+        "target": "darwin-arm64-dmg",
+        "platform": "darwin-aarch64",
+        "name": "DezirClip-MyGo_0.3.3_aarch64.dmg"
+      },
+      {
+        "variant": "tauri",
+        "target": "windows-amd64-setup",
+        "platform": "windows-x86_64",
+        "name": "DezirClip_0.3.3_x64-setup.exe"
+      },
+      {
+        "variant": "tauri",
+        "target": "windows-arm64-setup",
+        "platform": "windows-aarch64",
+        "name": "DezirClip_0.3.3_arm64-setup.exe"
+      },
+      {
+        "variant": "tauri",
+        "target": "linux-amd64-appimage",
+        "platform": "linux-x86_64",
+        "name": "DezirClip_0.3.3_amd64.AppImage"
+      },
+      {
+        "variant": "tauri",
+        "target": "linux-arm64-appimage",
+        "platform": "linux-aarch64",
+        "name": "DezirClip_0.3.3_aarch64.AppImage"
+      }
+    ],
+    "minisignVerified": 0,
+    "productionReady": false
+  }
+}
