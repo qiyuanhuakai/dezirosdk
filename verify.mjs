@@ -80,10 +80,15 @@ try {
   report.node=process.version;
   await step('Local documentation links and previews',()=>JSON.parse(run(root,process.execPath,['scripts/check-docs.mjs'])));
   if (flags.baseline) await step('Reproduce 0.1.0 R01–R09',()=>replay(flags.baseline));
-  await step('Build dz and dzfeed',()=>{
+  await step('Build dz and dzfeed',async()=>{
     go(sdk,'build','-trimpath','-buildvcs=false','-o',dz,'./cmd/dz');
     go(sdk,'build','-trimpath','-buildvcs=false','-o',feed,'./cmd/dzfeed');
-    return run(root,dz,['version']);
+    const banner=run(root,dz,['version']);
+    const project=JSON.parse(await readFile(join(starter,'deziro.project.json'),'utf8'));
+    assert.equal(banner,'dz '+project.version,'Starter and dz must ship the same version');
+    assert.equal(project.templateVersion,project.version);
+    assert.equal(project.sdkVersion,'v'+project.version);
+    return banner;
   });
   const suites=[['sdk',sdk],['starter',starter]];
   if(flags.full||flags.menu||flags['all-presets'])suites.push(['Sigstore',sigstore]);

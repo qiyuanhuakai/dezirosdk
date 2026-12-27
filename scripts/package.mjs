@@ -67,6 +67,10 @@ try {
     assert(!/-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----/.test(b.toString('latin1')),'Private material in '+rel);
     await put(join(stage,rel),b);
   }
+  const config=JSON.parse(await readFile(join(stage,'starter/deziro.project.json'),'utf8'));
+  assert.equal(config.version,version,'Starter does not match the distribution');
+  assert.equal(config.templateVersion,version);
+  assert.equal(config.sdkVersion,'v'+version);
   const meta=JSON.parse(run(stage,process.execPath,['scripts/site-bundle.mjs']));
   const patchBytes=await readFile(join(stage,'dist',patch));
   assert.equal(hash(patchBytes),meta.patchSHA256);
