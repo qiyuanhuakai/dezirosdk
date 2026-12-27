@@ -1,9 +1,12 @@
 package fsx
 
 import (
-	"golang.org/x/sys/windows"
+	"os"
 	"path/filepath"
 	"strings"
+	"time"
+
+	"golang.org/x/sys/windows"
 )
 
 // Supply absolute extended-length paths for deeply nested workspaces.
@@ -31,5 +34,17 @@ func moveNew(from, to string) error {
 	if err != nil {
 		return err
 	}
-	return windows.MoveFileEx(src, dst, 0)
+	// A reader without FILE_SHARE_DELETE can briefly pin a freshly built
+	// directory. Retry for at most 630 ms of backoff. Every attempt still
+	// uses a no-replace move, even if another writer races the retry.
+	for delay := 10 * time.Millisecond; ; delay *= 2 {
+		err = windows.MoveFileEx(src, dst, 0)
+		if err != windows.ERROR_ACCESS_DENIED && err != windows.ERROR_SHARING_VIOLATION {
+			return err
+		}
+		if _, e := os.Lstat(to); !os.IsNotExist(e) || delay > 320*time.Millisecond {
+			return err
+		}
+		time.Sleep(delay)
+	}
 }

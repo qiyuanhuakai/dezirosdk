@@ -147,13 +147,30 @@ func (p Plan) populate(ctx context.Context, tmp string) error {
 	}
 	work := "off"
 	if p.DependencyMode == "workspace" {
-		sdk := filepath.Join(p.Kit, "sdk")
+		// Go compares the module root to its working directory. Resolve both
+		// paths before computing the replacement (e.g. /var on macOS).
+		logical := tmp
+		tmp, err = filepath.EvalSymlinks(tmp)
+		if err != nil {
+			return err
+		}
+		sdk, err := filepath.EvalSymlinks(filepath.Join(p.Kit, "sdk"))
+		if err != nil {
+			return err
+		}
 		if _, err := os.Stat(filepath.Join(sdk, "go.mod")); err != nil {
 			return errors.New("missing SDK module")
 		}
 		rel, err := filepath.Rel(tmp, sdk)
 		if err != nil {
 			rel = sdk
+		} else if logical != tmp {
+			// A shell can retain the logical PWD. Prefer a relative path
+			// only if it selects the same module from both locations.
+			fromLink, err := filepath.EvalSymlinks(filepath.Join(logical, rel))
+			if err != nil || fromLink != sdk {
+				rel = sdk
+			}
 		}
 		rel = filepath.ToSlash(rel)
 		if !strings.HasPrefix(rel, ".") && !filepath.IsAbs(rel) {
@@ -167,7 +184,7 @@ func (p Plan) populate(ctx context.Context, tmp string) error {
 	goCmd := func(args ...string) error {
 		c := exec.CommandContext(ctx, "go", args...)
 		c.Dir = tmp
-		c.Env = append(os.Environ(), "GOWORK="+work)
+		c.Env = append(c.Environ(), "GOWORK="+work)
 		var stderr bytes.Buffer
 		c.Stderr = &stderr
 		if err := c.Run(); err != nil {

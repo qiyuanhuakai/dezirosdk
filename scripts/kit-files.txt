@@ -139,6 +139,7 @@ sdk/internal/fsx/movenew_darwin.go
 sdk/internal/fsx/movenew_linux.go
 sdk/internal/fsx/movenew_other.go
 sdk/internal/fsx/movenew_test.go
+sdk/internal/fsx/movenew_windows_test.go
 sdk/internal/fsx/movenew_windows.go
 sdk/internal/fsx/scratch_test.go
 sdk/internal/fsx/scratch_unix.go

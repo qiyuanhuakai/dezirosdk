@@ -12,6 +12,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"runtime"
 	"strings"
 	"testing"
 
@@ -98,6 +99,24 @@ func TestPlanRejectsProjectDrift(t *testing.T) {
 	}
 	if _, err := os.Stat(o.Out); !os.IsNotExist(err) {
 		t.Fatal("dry run wrote files")
+	}
+}
+
+func TestDevelopmentPackWithLinkedWorkspace(t *testing.T) {
+	o, _ := sample(t)
+	write(t, filepath.Join(o.Project, "go.work"), []byte("go 1.25.0\n\nuse .\n"))
+	alias := filepath.Join(t.TempDir(), "project alias")
+	if err := os.Symlink(o.Project, alias); err != nil {
+		if runtime.GOOS == "windows" {
+			t.Skipf("directory symlinks unavailable: %v", err)
+		}
+		t.Fatal(err)
+	}
+	o.Project = alias
+	o.Targets = []string{"linux-amd64-portable"}
+	r, err := Build(t.Context(), o)
+	if err != nil || len(r.Archives) != 1 || r.ProductionReady || r.Matrix {
+		t.Fatal("package through alias", err, r)
 	}
 }
 

@@ -23,7 +23,7 @@ import (
 func command(ctx context.Context, dir string, env []string, name string, args ...string) (string, error) {
 	c := exec.CommandContext(ctx, name, args...)
 	c.Dir = dir
-	for _, pair := range os.Environ() {
+	for _, pair := range c.Environ() {
 		key, _, _ := strings.Cut(pair, "=")
 		switch strings.ToUpper(key) {
 		case "GITHUB_TOKEN", "GH_TOKEN", "GOFLAGS", "GOWORK", "GOOS", "GOARCH", "CGO_ENABLED", "GOAMD64", "GOARM64", "GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR", "GIT_OBJECT_DIRECTORY", "GIT_ALTERNATE_OBJECT_DIRECTORIES":
@@ -85,6 +85,11 @@ func Build(ctx context.Context, o Options) (Report, error) {
 		return r, err
 	}
 	project, err := filepath.Abs(o.Project)
+	if err != nil {
+		return Report{}, err
+	}
+	// Use the same physical project path for Go's cwd and explicit GOWORK.
+	project, err = filepath.EvalSymlinks(project)
 	if err != nil {
 		return Report{}, err
 	}
