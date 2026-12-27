@@ -1,0 +1,10 @@
+package hostlink
+
+import (
+	"os/exec"
+	"syscall"
+)
+
+func init() {
+	configureProcess = func(c *exec.Cmd) { c.SysProcAttr = &syscall.SysProcAttr{HideWindow: true} }
+}

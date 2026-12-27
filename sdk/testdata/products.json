@@ -1,0 +1,68 @@
+[
+  {
+    "id": "dezirocanvas",
+    "version": "v0.1.0",
+    "target": "windows-amd64-portable",
+    "requirement": "archive",
+    "asset": {
+      "name": "deziro-canvas_0.1.0_windows_amd64.zip",
+      "size": 20709895,
+      "sha256": "4c54fbbfc5581a49729f7d042a6b165fa88f256a360d272c5aebe9de36e3f69b"
+    }
+  },
+  {
+    "id": "dezirotransito",
+    "version": "v0.4.10",
+    "target": "windows-amd64-mygo",
+    "requirement": "mygo",
+    "asset": {
+      "name": "update-windows-amd64.json",
+      "size": 800,
+      "sha256": "199de64bdbabcf49fa6d14d8eabec4777f47b45c21a1631ae31b4ede8bd7fb62"
+    }
+  },
+  {
+    "id": "deziroslides",
+    "version": "v0.2.8",
+    "target": "windows-amd64-mygo",
+    "requirement": "manifest-proof",
+    "asset": {
+      "name": "update-windows-amd64.json",
+      "size": 554,
+      "sha256": "53b12f320164dca5badc5873aaab40f5ca98cb766ee0eb200c6051748dc68ca9"
+    }
+  },
+  {
+    "id": "deziromenu",
+    "version": "v0.2.0",
+    "target": "windows-amd64-setup",
+    "requirement": "sigstore",
+    "asset": {
+      "name": "deziromenu-0.2.0-windows-amd64-setup.exe",
+      "size": 25859564,
+      "sha256": "f7b9623452f60770d89cd6b629b0387d699bb9a173a00ffaa1e4ca81c96ce41b"
+    }
+  },
+  {
+    "id": "dezirobroso",
+    "version": "v0.4.60",
+    "target": "windows-amd64-setup",
+    "requirement": "workbench",
+    "asset": {
+      "name": "dezirobroso-0.4.60-windows-x64-setup.exe",
+      "size": 25907021,
+      "sha256": "ff5dafddfad016f106870ace906c6d10f748aeed55c94c6e83b29c83e4918268"
+    }
+  },
+  {
+    "id": "dezirclip",
+    "version": "v0.3.0",
+    "target": "windows-amd64-setup",
+    "requirement": "hybrid-host",
+    "asset": {
+      "name": "DezirClip-v0.3.0-windows-x64-MyGo-setup.exe",
+      "size": 19035628,
+      "sha256": "cf8d7f0c0411f308c0552fa9aa6f53abef0815e6561c4ecdc0bf87a50b3f7d00"
+    }
+  }
+]

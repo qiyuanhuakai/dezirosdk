@@ -1,0 +1,68 @@
+{
+  "assets": [
+    {
+      "digest": "sha256:ccef9bfc7239543d766d1a34145b3a7f3517243ff7ac193d210085d764635c0c",
+      "name": "default.SRCINFO",
+      "size": 732,
+      "state": "uploaded"
+    },
+    {
+      "digest": "sha256:7b0feed29f3d68d0d6b32d045157ddbc849f452d8adb64ec832ff96cad94afa1",
+      "name": "deziromenu-0.2.0-1.aarch64.rpm",
+      "size": 22222166,
+      "state": "uploaded"
+    },
+    {
+      "digest": "sha256:b1640c2f5e46011c289a5868f386758ade2772935868bd99cf341f87366442d9",
+      "name": "deziromenu-0.2.0-1.x86_64.rpm",
+      "size": 24575610,
+      "state": "uploaded"
+    },
+    {
+      "digest": "sha256:f7b9623452f60770d89cd6b629b0387d699bb9a173a00ffaa1e4ca81c96ce41b",
+      "name": "deziromenu-0.2.0-windows-amd64-setup.exe",
+      "size": 25859564,
+      "state": "uploaded"
+    },
+    {
+      "digest": "sha256:4d974beb2988fa4faf0fe714ecca421b1fa26a8e9863ef21ecbc2d77711af407",
+      "name": "deziromenu-0.2.0-windows-arm64-setup.exe",
+      "size": 21957177,
+      "state": "uploaded"
+    },
+    {
+      "digest": "sha256:3aa30e7bdb813fdc3c8c32741dd73788f2cf5eb37645a618b953d19a094feb05",
+      "name": "deziromenu-0.2.0.sigstore.json",
+      "size": 12129,
+      "state": "uploaded"
+    },
+    {
+      "digest": "sha256:97d4c63629b70623d7a72f92b772a52c3e1614bb522d42ef1aafc6a852816e7b",
+      "name": "deziromenu_0.2.0_amd64.deb",
+      "size": 19569126,
+      "state": "uploaded"
+    },
+    {
+      "digest": "sha256:4e93e2de4f0f1be964c52c176c10efa27c5950f2bb679ca1eb86e977cd17194d",
+      "name": "deziromenu_0.2.0_arm64.deb",
+      "size": 17489662,
+      "state": "uploaded"
+    },
+    {
+      "digest": "sha256:12c2cf97e782ae8cb9b219c0e4e637b67cb1509c4227be748041d31af3a660b3",
+      "name": "PKGBUILD",
+      "size": 2638,
+      "state": "uploaded"
+    },
+    {
+      "digest": "sha256:c06c7d74bbef42c0c033bf553453c133d77f7486e65cf9ae4871dad2fb5b55a5",
+      "name": "SHA256SUMS.txt",
+      "size": 750,
+      "state": "uploaded"
+    }
+  ],
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-12-20T12:26:11Z",
+  "tag_name": "v0.2.0"
+}

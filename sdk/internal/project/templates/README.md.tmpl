@@ -1,0 +1,73 @@
+# {{.ID}}
+
+MyGo native desktop application · `{{.Preset}}`
+
+- Go module · `{{.Module}}`
+- Application ID · `{{.InstallID}}`
+
+## 运行和测试 / Quick start
+
+在本项目根目录使用 Go 1.27.5 或兼容的更新版本。首次构建可能会下载依赖。Linux 图形窗口需要 GTK 4.14 或更高版本。
+{{if eq .Mode "workspace"}}
+生成器已写入本地 `go.work`。请保留本项目和 Kit 的相对位置。`go.work` 和 `go.work.sum` 不会提交到 Git。
+**刚从 Git 拉取项目，缺少 `go.work` 时**，将 Kit 放在本项目旁的 `deziro-kit` 目录，执行下列命令。已有 `go.work` 时只需检查其中的路径。
+
+After a fresh checkout, put the Kit in `../deziro-kit` and recreate the local workspace if `go.work` is missing.
+
+~~~sh
+go work init .
+go work edit "-replace=github.com/qiyuanhuakai/dezirosdk/sdk=../deziro-kit/sdk"
+~~~
+{{else if eq .Mode "none"}}
+此预设可独立移动。构建只需 Go 和项目声明的依赖。The Kit is optional after generation.
+{{else}}
+本项目通过 `go.mod` 使用指定版本的 SDK。The SDK version is pinned in `go.mod`.
+{{end}}
+~~~sh
+go test ./...
+go vet ./...
+go run .{{if or (has "workbench") (has "overlay") (has "resident") (has "hybrid")}} -tools{{end}}
+~~~
+
+无需打开窗口即可渲染预览。Use a new file name to keep an earlier preview.
+
+~~~sh
+go run . -snapshot preview.png{{if or (has "workbench") (has "overlay") (has "resident") (has "hybrid")}} -tools{{end}}
+~~~
+
+## 开始修改 / Edit the app
+
+- `deziro.project.json` 保存应用名称、版本与平台。`packaging/targets.json` 列出打包目标。
+{{- if eq .Preset "minimal"}}
+- 在 `main.go` 修改窗口和计数按钮，在 `main_test.go` 测试。
+{{- else}}
+- 在 `workspace.go` 修改工作区，在 `view.go` 调整导航和标识，在 `strings.go` 修改中英文文案。
+- 使用 `go run . -diagnostics` 查看本地诊断。`go run . -config-dir ./build/settings` 将本次设置与日常使用隔离。
+{{- end}}
+{{- if has "workbench"}}
+- `workbench.go` 管理文档窗口、保存和恢复。点击“新建文档”可试写。
+{{- end}}
+{{- if has "resident"}}
+- `resident.go` 管理单实例、托盘和后台任务。可在托盘菜单中退出。
+{{- end}}
+{{- if has "overlay"}}
+- `overlay.go` 管理浮动窗口、鼠标穿透和快捷键。
+{{- end}}
+{{- if has "hybrid"}}
+- `hybrid.go` 管理示例子进程，`internal/hostlink` 实现进程间通信。
+{{- end}}
+{{- if has "cli"}}
+- `go run . -info` 输出项目描述，入口在 `info.go`。
+{{- end}}
+
+## 持续集成 / CI
+{{if eq .Mode "workspace"}}
+`packaging/check.yml.example` 是待启用的工作流。CI 需要先配置本地 Kit 的检出和工作区，或将 SDK 固定到已发布的模块版本。The example workflow is inactive until the runner can resolve the SDK.
+{{else}}
+`.github/workflows/check.yml` 包含测试、静态检查和跨平台编译。The workflow checks the project on Windows, Linux and macOS.
+{{end}}
+## 模板许可 / Template license
+
+本项目使用 [Deziro Native Kit](https://github.com/qiyuanhuakai/dezirosdk) 生成。模板代码适用 [MITNC-1.0](LICENSE-Deziro-Native-Kit.txt)，请保留完整许可和版权声明。项目新增代码和第三方依赖的许可另行说明。
+
+The generated template includes code from Deziro Native Kit under [MITNC-1.0](LICENSE-Deziro-Native-Kit.txt). Keep the full notice with redistributed template code. See the license for its restrictions.

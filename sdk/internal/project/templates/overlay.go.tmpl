@@ -1,0 +1,160 @@
+package main
+
+import (
+	"os"
+	"runtime"
+	"time"
+
+	"github.com/egoist/mygo"
+	s "github.com/egoist/mygo/style"
+	"github.com/egoist/mygo/ui"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
+)
+
+func init() { factories = append(factories, overlayFeature) }
+
+const overlayHotkey = "CmdOrCtrl+Shift+F9"
+
+// WorkArea and SetBounds are in MyGo screen coordinates. Leave conversion
+// to device pixels to the native window, including on mixed-scale displays.
+func overlayPlacement(area mygo.Rectangle) mygo.Rectangle {
+	w, h := min(186, max(1, area.Width)), min(64, max(1, area.Height))
+	x, y := max(0, area.Width-w-20), min(20, max(0, area.Height-h))
+	return mygo.Rectangle{X: area.X + x, Y: area.Y + y, Width: w, Height: h}
+}
+
+func clockView() {
+	c := ui.Current()
+	clock := ui.NewSignal(time.Now().Format("15:04:05"))
+	var cancel func()
+	var tick func()
+	tick = func() {
+		clock.Set(time.Now().Format("15:04:05"))
+		cancel = c.After(time.Second, tick)
+	}
+	cancel = c.After(time.Second, tick)
+	ui.OnCleanup(func() { cancel() })
+	ui.Row().DragWindow().Style(s.Width(s.Fill), s.Height(s.Fill), s.Radius(19), s.Gap(12), s.Padding(14, 18),
+		s.Background(s.RGBA(9, 50, 53, 0.96))).Children(func() {
+		ui.Icon(mark).Style(s.Width(28), s.Height(28), s.TextColor(s.Hex("#92e3d8")))
+		ui.Text(clock.Get).Style(s.FontWeight(650), s.FontSize(23), s.TextColor(s.Hex("#f2fffd")))
+	})
+}
+
+func overlayFeature(h *desktop) feature {
+	var w *mygo.Window
+	var off func()
+	shown := ui.NewSignal(false)
+	pass := ui.NewSignal(false)
+	key := ui.NewSignal("off")
+	wayland := runtime.GOOS == "linux" && os.Getenv("WAYLAND_DISPLAY") != ""
+	position := func() {
+		if w == nil || w.IsDestroyed() || wayland {
+			return
+		}
+		d := mygo.Screen.DisplayNearestPoint(mygo.Screen.CursorScreenPoint())
+		if d.WorkArea.Width > 0 && d.WorkArea.Height > 0 {
+			w.SetBounds(overlayPlacement(d.WorkArea))
+		}
+	}
+	toggle := func() {
+		if !h.live || h.ctx.Err() != nil {
+			return
+		}
+		if w != nil && !w.IsDestroyed() && w.IsVisible() {
+			w.Hide()
+			shown.Set(false)
+			return
+		}
+		if w == nil || w.IsDestroyed() {
+			w = mygo.NewWindow(mygo.WindowOptions{
+				Title: h.model.Config.Name + " · Clock", Width: 186, Height: 64, Hidden: true, Transparent: true, Frameless: true,
+				AlwaysOnTop: true, SkipTaskbar: true, DisableFocus: true, IgnoreMouseEvents: pass.Peek(), Content: ui.View(clockView),
+			})
+			w.OnClosed(func() { shown.Set(false); w = nil })
+		}
+		position()
+		w.ShowInactive()
+		shown.Set(true)
+	}
+	toggleHotkey := func() {
+		if !h.live {
+			return
+		}
+		if key.Peek() == "on" {
+			mygo.GlobalShortcut.Unregister(overlayHotkey)
+			key.Set("off")
+			return
+		}
+		if err := mygo.GlobalShortcut.Register(overlayHotkey, toggle); err != nil {
+			key.Set("error")
+			return
+		}
+		key.Set("on")
+	}
+	panel := func(c *ui.Context, k controls.Kit, l locale) {
+		ui.Text(l.pick("桌面时钟", "Floating clock")).Style(s.FontSize(19), s.FontWeight(650))
+		msg := l.pick("在光标所在的屏幕显示。可拖动时钟，或让鼠标点击穿透。", "Show a clock on the pointer’s screen. Drag it or let clicks pass through.")
+		if wayland {
+			msg = l.pick("当前桌面负责窗口定位。可在这里显示或隐藏时钟。", "This desktop controls placement. Show or hide the clock here.")
+		}
+		ui.Text(msg).Style(s.Wrap(true), s.FontSize(14))
+		ui.Row().Style(s.Gap(8), s.Width(s.Fill)).Children(func() {
+			ui.DynamicOn(shown.Get, func(on bool) {
+				label := l.pick("显示时钟", "Show clock")
+				if on {
+					label = l.pick("隐藏时钟", "Hide clock")
+				}
+				k.Button(c, controls.ButtonOptions{Label: label, Primary: true}).OnClick(toggle)
+			})
+			if !wayland {
+				ui.DynamicOn(pass.Get, func(on bool) {
+					label := l.pick("点击穿透", "Pass clicks")
+					if on {
+						label = l.pick("允许拖动", "Allow drag")
+					}
+					k.Button(c, controls.ButtonOptions{Label: label}).OnClick(func() {
+						pass.Set(!on)
+						if w != nil && !w.IsDestroyed() {
+							w.SetIgnoreMouseEvents(!on)
+						}
+					})
+				})
+				k.Button(c, controls.ButtonOptions{Label: l.pick("复位", "Reposition")}).Disabled(func() bool { return !shown.Get() }).OnClick(position)
+			}
+		})
+		ui.Divider()
+		ui.Row().Style(s.Width(s.Fill), s.Gap(10)).Children(func() {
+			mod := "Ctrl"
+			if runtime.GOOS == "darwin" {
+				mod = "Command"
+			}
+			ui.Text(mod+" + Shift + F9").Style(s.Grow(1), s.FontSize(14))
+			ui.DynamicOn(key.Get, func(state string) {
+				label := l.pick("启用全局快捷键", "Enable shortcut")
+				if state == "on" {
+					label = l.pick("停用快捷键", "Disable shortcut")
+				}
+				k.Button(c, controls.ButtonOptions{Label: label}).OnClick(toggleHotkey)
+			})
+		})
+		ui.DynamicOn(key.Get, func(state string) {
+			if state == "error" {
+				ui.Text(l.pick("快捷键不可用，仍可通过上方按钮操作。", "Shortcut unavailable. Use the buttons above.")).Style(s.Wrap(true)).Role(ui.RoleStatus)
+			}
+		})
+	}
+	return feature{id: "overlay", panel: panel,
+		ready: func() { off = mygo.Screen.OnDisplaysChanged(position) },
+		release: func() {
+			if off != nil {
+				off()
+			}
+			if key.Peek() == "on" {
+				mygo.GlobalShortcut.Unregister(overlayHotkey)
+			}
+			if w != nil && !w.IsDestroyed() {
+				w.Close()
+			}
+		}}
+}

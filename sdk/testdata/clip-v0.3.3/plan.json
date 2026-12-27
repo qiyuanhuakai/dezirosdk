@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "dezirclip",
+  "tag": "v0.3.3",
+  "releaseID": 498288254,
+  "publishedAt": "2026-12-26T10:45:24Z",
+  "revision": "522da9db643d618a04cc9f2bb061d81eed27aae6",
+  "snapshotSHA256": "091add179b2c82bc558ed15067971978e0a3382d1d86f25bb370c0a906241138",
+  "channelReleaseID": 418413063,
+  "channels": [
+    {
+      "name": "stable.json",
+      "id": 945895838,
+      "size": 8888,
+      "state": "uploaded",
+      "digest": "sha256:e0e2b70acfef5d5606e036cec3cf671b0f3b250474c1216e77708646ca773a76",
+      "updated_at": "2026-12-26T10:45:39Z"
+    },
+    {
+      "name": "native-stable.json",
+      "id": 945900367,
+      "size": 6454,
+      "state": "uploaded",
+      "digest": "sha256:6b56d242573a0e47355cdfc888954f3f9a3a52257a585084a9bac8440b4278d3",
+      "updated_at": "2026-12-26T10:46:36Z"
+    }
+  ],
+  "publicKey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDVGMTkzNzRFREU0MUIyN0EKUldSNnNrSGVUamNaWDhYd3FiTDNld1l6U0dvaUY5TTZnS09JK21JRWlMVTBzWmhRSkoxR1VVY20K"
+}

@@ -1,0 +1,16 @@
+package main
+
+import "testing"
+
+func TestHostMessages(t *testing.T) {
+	for _, l := range []locale{"zh-CN", "en"} {
+		seen := map[string]bool{}
+		for _, key := range []string{"off", "ready", "busy", "healthy", "failed"} {
+			text := hostStatus(l, key)
+			if text == "" || seen[text] {
+				t.Fatal("missing connection state", key)
+			}
+			seen[text] = true
+		}
+	}
+}

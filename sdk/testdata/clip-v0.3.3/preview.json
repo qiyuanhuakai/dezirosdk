@@ -1,0 +1,48 @@
+{
+  "version": "0.3.0-rc.4",
+  "notes": "## 澄湾的圆角与磨砂背景\n\n在「设置 → 界面设置」选择 **澄湾**。已经使用澄湾的用户升级后就能看到变化。\n\n- MyGo Native 的普通和紧凑卡片统一使用 16 DIP 圆角。选中边框沿四个圆角绘制，紧凑卡片的置顶标记移到了边框内侧。\n- 修复悬停预览和固定预览在圆角处露出底色的问题。预览和列表式快速粘贴的底色、边框与模糊区域贴合同一条轮廓。\n- 在支持窗后合成的 Windows 11 上，MyGo Native 和 Tauri 的澄湾改用柔化背景与主题自己的高光和色调，停用系统亚克力。自定义背景图也会应用磨砂效果。独立的「亚克力」主题保持原样。\n- 两端均升级到 [Deziro UI v0.8.4](https://github.com/qiyuanhuakai/deziro-ui/releases/tag/v0.8.4)。\n\n## Rounded corners and frosted backgrounds in Cove\n\nChoose **Cove** under Settings → Appearance. If you already use Cove, the changes take effect automatically after the update.\n\n- Standard and compact cards in MyGo Native now use a 16 DIP radius on all four corners. The selection outline follows the curves, and the pin marker stays inside the edge of compact cards.\n- Fixed background bleed around the corners of hover and pinned previews. Previews and the Quick Paste list now clip the background, border and blur to the same outline.\n- On supported Windows 11 systems, Cove uses a softened backdrop with its own highlights and tint in both MyGo Native and Tauri. This replaces system Acrylic for Cove. Custom background images also get a frosted finish. The separate Acrylic theme is unchanged.\n- Both frontends use [Deziro UI v0.8.4](https://github.com/qiyuanhuakai/deziro-ui/releases/tag/v0.8.4).\n\n\n**Full Changelog**: https://github.com/qiyuanhuakai/dezirclip/compare/v0.3.0-rc.3...v0.3.0-rc.4",
+  "platforms": {
+    "windows-x86_64": {
+      "url": "https://github.com/qiyuanhuakai/dezirclip/releases/download/v0.3.0-rc.4/DezirClip_0.3.0-rc.4_x64-setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNnNrSGVUamNaWDRrYXRLcENYSjY0Y2pEUGdSWDFQdlJKUkl5YXRwNUR6aFZJSWQ1QUpwKzdFUEY5MnJBNk1zYk5PYU1DTmNDNGNUcml3dUF6QVVna0ZBcXkzVGdhUndnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODQ5MzYyCWZpbGU6RGV6aXJDbGlwXzAuMy4wLXJjLjRfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMy4wLXJjLjQKV0ZaV3p6SGxuVCt4UkdOOTlJeDAxYUtHRGM1dVFDdXVOTWFpRjBmdUdWRUQ5OVBtUjZkZHVTdHpRelVkUzVQRVNBRHVSTXhQRVdFK1J0QmVHR1ZlRGc9PQo="
+    },
+    "windows-aarch64": {
+      "url": "https://github.com/qiyuanhuakai/dezirclip/releases/download/v0.3.0-rc.4/DezirClip_0.3.0-rc.4_arm64-setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNnNrSGVUamNaWHlzemtvbkhuRmtvRFJPQnVTL2hTakcxQVdXT1h6MjJaSmJ5UVJqV1A4ajRCTXg1K2lhM2NXaEdML0xiS2d5emdjNVpvb2dJWUk2RnlPcFl0cXlxSndrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODQ5NDI5CWZpbGU6RGV6aXJDbGlwXzAuMy4wLXJjLjRfYXJtNjQtc2V0dXAuZXhlCXZlcnNpb246MC4zLjAtcmMuNApRRUZlWlpDV3JYbEJ2dHFEM2FIenhjWkFpL291WHNMdjJuc3diRFR4b0tKeHFvKzFtUmprQTZJa2RKSit4Y0paVjEvWTlzVWk4YVdNTXlibzZCQzREZz09Cg=="
+    },
+    "linux-x86_64": {
+      "url": "https://github.com/qiyuanhuakai/dezirclip/releases/download/v0.3.0-rc.4/DezirClip_0.3.0-rc.4_amd64.AppImage",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNnNrSGVUamNaWDU2WjhwMFRXRnljZUdMbW9ETFZROWR2UXV6RVJDOVF3YjBib2wvK1cyeVkwaWNuZ1piNDgrZWcxVi83aVZDM2c0VlRRN3dEL1F6YmRuOEwxNnZIOWdZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODQ5MzQ2CWZpbGU6RGV6aXJDbGlwXzAuMy4wLXJjLjRfYW1kNjQuQXBwSW1hZ2UJdmVyc2lvbjowLjMuMC1yYy40CjFzSG4xd2NpMnNHYUdXOEdSWVVLVmNVdUwzMy9mMGZPbmtKNTZQcXdwL3oxZm1rT0FGdWIxK1pSTnZ4VlloT1h6TktPaVorR3I0M2g4Q3JvVmVEUkR3PT0K"
+    },
+    "linux-aarch64": {
+      "url": "https://github.com/qiyuanhuakai/dezirclip/releases/download/v0.3.0-rc.4/DezirClip_0.3.0-rc.4_aarch64.AppImage",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNnNrSGVUamNaWDBkd2JPbTFMZXlBa1NORzREN25qRHdTTERTZDVESVpxYkZ0WFZBTmEvWE10OGRlVHhRY29yd2hrVFlwUWpTQllheHVOYmxOQUl1bEhFbm9weU1Bc3dvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODQ5MzQzCWZpbGU6RGV6aXJDbGlwXzAuMy4wLXJjLjRfYWFyY2g2NC5BcHBJbWFnZQl2ZXJzaW9uOjAuMy4wLXJjLjQKZ3pYV1BzNHFvaDFNaSt1R3Zua2k0NmFrcjFVdVA1VjFTTXVvcUg0OEFPWVlWcUZxOG5pNmVyeGZiZjB2bmFKRmRkSkc2Q040MnBqOTF6VHQ3c1VuRHc9PQo="
+    }
+  },
+  "mygo_platforms": {
+    "windows-x86_64": {
+      "url": "https://github.com/qiyuanhuakai/dezirclip/releases/download/v0.3.0-rc.4/DezirClip-v0.3.0-rc.4-windows-x64-MyGo-setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNnNrSGVUamNaWHhMeFl1NjZYcmxxNmNBendrTSs0UWxpY3ZPRU5LUHowcFdmSnlWcGFFQyticURSUGN5dzFETG1ESEJod1NhaUQ5YWFhSEVKZnpCbWFBL2ZVNjNrYkFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODQ5MzgyCWZpbGU6RGV6aXJDbGlwLXYwLjMuMC1yYy40LXdpbmRvd3MteDY0LU15R28tc2V0dXAuZXhlCXZlcnNpb246MC4zLjAtcmMuNApjc3o3SVJxQWxOOE5CVjJaMjk1WkNUUno4c3JFY2RGdnlEUjVHd0lzMHZqb0hJUE5oMm5ZOVg5SXduMzRLcmZKM1ByU1c2UklWYVVqOG9qanBIb2lEZz09Cg=="
+    },
+    "windows-aarch64": {
+      "url": "https://github.com/qiyuanhuakai/dezirclip/releases/download/v0.3.0-rc.4/DezirClip-v0.3.0-rc.4-windows-arm64-MyGo-setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNnNrSGVUamNaWCs2a2MzdkdtSDJDVXBkSURLaWNGTHl2alN1V2hVVTNHSk5ZSWliQkkzeVZuTS93dUtqSitGbTNYZWNDVTdSN043c25uY0lUNEZHWENrQVFWVlc0NkFnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODQ5NDM0CWZpbGU6RGV6aXJDbGlwLXYwLjMuMC1yYy40LXdpbmRvd3MtYXJtNjQtTXlHby1zZXR1cC5leGUJdmVyc2lvbjowLjMuMC1yYy40CkxyZThsODVCUzhjK3k5WUpSTC9vT0djMGJmRlJsSDlMZDBTOGE3Qzd3QThoK0l1UHdsd1JGV1ZmVzRCS2l3UjJZa0s0VGpQN3pFa0V6dkp1UnVHRkN3PT0K"
+    },
+    "linux-x86_64": {
+      "url": "https://github.com/qiyuanhuakai/dezirclip/releases/download/v0.3.0-rc.4/DezirClip-MyGo_0.3.0-rc.4_amd64.AppImage",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNnNrSGVUamNaWHhXcTZRdU0vZEppa016RTljSTd3S2J1Q20zaWtRbzhZMTlYQ3JtMnZKazdhTUg4L2dFbmU4OGpiQ2RYYkJGaWsreDZpbTgzWjg3RFF3d3FVWERic3dVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODQ5NDE2CWZpbGU6RGV6aXJDbGlwLU15R29fMC4zLjAtcmMuNF9hbWQ2NC5BcHBJbWFnZQl2ZXJzaW9uOjAuMy4wLXJjLjQKSXJ6UXJSc1N5Y1ZaeVRuK0VnN0RlNlBOLytuMmNyN0Q4OG80UjZ0TjFWZ2E1eUsyakk5M0MwN0RzS2FvSTViZXcwYitiL1RkQ3pCWjd2WEZndmpTQVE9PQo="
+    },
+    "linux-aarch64": {
+      "url": "https://github.com/qiyuanhuakai/dezirclip/releases/download/v0.3.0-rc.4/DezirClip-MyGo_0.3.0-rc.4_aarch64.AppImage",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNnNrSGVUamNaWHcra2tKNXNFMDBsTUZOVlB0UjZncjF2SEdmTXlaaE0rOVNwSlkrTldndDZoc3ArY1A3OUtuOGVNQ2VISXc5NzlPckJTejkvaE9GZlgyOEd0eS9kSGdrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODQ5NDQyCWZpbGU6RGV6aXJDbGlwLU15R29fMC4zLjAtcmMuNF9hYXJjaDY0LkFwcEltYWdlCXZlcnNpb246MC4zLjAtcmMuNApQbFBFczlGQ0JXMWF1bzJFSll5WHYyS3l3Znh2ckVjT1ZZWERjRnY5NjFrTlRxNlptczBNeWJvTkVnVUUwUVo5VXhHM1VxTUVUc2RRR3dmRWk5R0tEUT09Cg=="
+    },
+    "darwin-x86_64": {
+      "url": "https://github.com/qiyuanhuakai/dezirclip/releases/download/v0.3.0-rc.4/DezirClip-MyGo_0.3.0-rc.4_x86_64.dmg",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNnNrSGVUamNaWDIxN2J1REhmT2ZRa3IvSlJsN2V0bktQUDJsYjJvcHQ3UEEyOEwxZElsYS9pb1F1b3JoSWRpTWNoVVg3ZzEvKzVPTW4vWldqWkx3NlIyVlN5VFh6ZEFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODUwMTEwCWZpbGU6RGV6aXJDbGlwLU15R29fMC4zLjAtcmMuNF94ODZfNjQuZG1nCXZlcnNpb246MC4zLjAtcmMuNApYbzQ2NDdMcU5mMVBCZFZUeFQ5MnVEb3FDT1NrOXBpRzZhc3V0ZkNwbEQ3b1JPZldYU253TDlsMElqeGVPdGJobXc0Sjh6Z1UraTVKKzVKUk5LMVNBQT09Cg=="
+    },
+    "darwin-aarch64": {
+      "url": "https://github.com/qiyuanhuakai/dezirclip/releases/download/v0.3.0-rc.4/DezirClip-MyGo_0.3.0-rc.4_aarch64.dmg",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNnNrSGVUamNaWHk1aGRiNGlUQmhSY3ppSHJPVnM1c093cVgrUUc5dnVOTk9za25jNE1NZ0dBWTBOWTdtSEVWMnBaeFo3b3FYanBzQmpnTFo2NlRzeU1NSkFsTEF3TlFrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODQ5MzgwCWZpbGU6RGV6aXJDbGlwLU15R29fMC4zLjAtcmMuNF9hYXJjaDY0LmRtZwl2ZXJzaW9uOjAuMy4wLXJjLjQKYmN3NEd1aFFNQTJINkx4bmlHZ1c3MUdwejNmQjc3aDFwcGtFQWw0SkVmeGs0dnNsOEVvU3lOU2hDU01vUU1yTFdJbDRuZnlVRVBGNlRVd0hrSm9PQVE9PQo="
+    }
+  }
+}

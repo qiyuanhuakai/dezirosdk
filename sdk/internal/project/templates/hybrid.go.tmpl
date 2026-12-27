@@ -1,0 +1,93 @@
+package main
+
+import (
+	"flag"
+	"os"
+	"sync"
+
+	"example.org/deziro-starter/internal/hostlink"
+	s "github.com/egoist/mygo/style"
+	"github.com/egoist/mygo/ui"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
+)
+
+func init() {
+	factories = append(factories, hybridFeature)
+	flag.BoolFunc("demo-backend", "run the private stdio example backend", func(string) error {
+		if err := hostlink.Serve(os.Stdin, os.Stdout); err != nil {
+			os.Exit(1)
+		}
+		os.Exit(0)
+		return nil
+	})
+}
+
+func hostStatus(l locale, status string) string {
+	switch status {
+	case "ready":
+		return l.pick("连接成功，协议版本 1。", "Connected using protocol 1.")
+	case "healthy":
+		return l.pick("后端已响应健康检查。", "The host responded to the health check.")
+	case "busy":
+		return l.pick("正在等待后端响应…", "Waiting for the host…")
+	case "failed":
+		return l.pick("后端未就绪，请重新连接。", "Host unavailable. Connect again.")
+	default:
+		return l.pick("当前未连接。", "Disconnected.")
+	}
+}
+
+func hybridFeature(h *desktop) feature {
+	client := new(hostlink.Client)
+	var workers sync.WaitGroup
+	state := ui.NewSignal("off")
+	panel := func(c *ui.Context, k controls.Kit, l locale) {
+		ui.Text(l.pick("后端连接", "Host connection")).Style(s.FontSize(19), s.FontWeight(650))
+		ui.Text(l.pick("连接时启动本地示例进程。它只通过标准输入输出收发消息，不打开网络端口。", "Connect to start a local sample process. It uses standard input and output without opening a network port.")).Style(s.Wrap(true), s.FontSize(14))
+		act := func(method string) {
+			if !h.live || h.ctx.Err() != nil || state.Peek() == "busy" {
+				return
+			}
+			state.Set("busy")
+			workers.Add(1)
+			go func() {
+				var err error
+				next := "off"
+				switch method {
+				case "connect":
+					err = client.Connect(h.ctx)
+					next = "ready"
+				case "health":
+					err = client.Health(h.ctx)
+					next = "healthy"
+				case "close":
+					err = client.Close()
+				}
+				if err != nil {
+					_ = client.Close()
+					next = "failed"
+				}
+				workers.Done()
+				if h.ctx.Err() == nil {
+					c.Post(func() {
+						if h.ctx.Err() == nil {
+							state.Set(next)
+						}
+					})
+				}
+			}()
+		}
+		ui.Row().Style(s.Width(s.Fill), s.Gap(10)).Children(func() {
+			ui.DynamicOn(state.Get, func(v string) {
+				if v == "ready" || v == "healthy" {
+					k.Button(c, controls.ButtonOptions{Label: l.pick("健康检查", "Check health"), Primary: true}).OnClick(func() { act("health") })
+					k.Button(c, controls.ButtonOptions{Label: l.pick("断开连接", "Disconnect")}).OnClick(func() { act("close") })
+				} else {
+					k.Button(c, controls.ButtonOptions{Label: l.pick("连接后端", "Connect"), Primary: true, Disabled: v == "busy"}).OnClick(func() { act("connect") })
+				}
+			})
+		})
+		ui.Text(func() string { return hostStatus(l, state.Get()) }).Role(ui.RoleStatus).Style(s.FontSize(14), s.TextColor(func() s.Color { return k.Theme(c).TextMuted }), s.Wrap(true))
+	}
+	return feature{id: "hybrid", panel: panel, release: func() { workers.Wait(); _ = client.Close() }}
+}

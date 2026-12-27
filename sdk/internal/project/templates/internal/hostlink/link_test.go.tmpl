@@ -1,0 +1,81 @@
+package hostlink
+
+import (
+	"bytes"
+	"context"
+	"errors"
+	"io"
+	"os"
+	"os/exec"
+	"strings"
+	"testing"
+	"time"
+)
+
+func TestMain(m *testing.M) {
+	if len(os.Args) == 2 {
+		switch os.Args[1] {
+		case "-demo-backend":
+			if Serve(os.Stdin, os.Stdout) != nil {
+				os.Exit(1)
+			}
+			os.Exit(0)
+		case "-stuck-demo":
+			time.Sleep(10 * time.Second)
+			os.Exit(1)
+		}
+	}
+	os.Exit(m.Run())
+}
+
+func TestSessions(t *testing.T) {
+	var c Client
+	defer c.Close()
+	if !errors.Is(c.Health(t.Context()), ErrDisconnected) {
+		t.Fatal("no process")
+	}
+	for i := 0; i < 2; i++ {
+		if err := c.Connect(t.Context()); err != nil {
+			t.Fatal(err)
+		}
+		if err := c.Health(t.Context()); err != nil {
+			t.Fatal(err)
+		}
+		if err := c.Close(); err != nil {
+			t.Fatal(err)
+		}
+		if c.Close() != nil || c.proc != nil {
+			t.Fatal("incomplete shutdown")
+		}
+	}
+	exe, err := os.Executable()
+	if err != nil {
+		t.Fatal(err)
+	}
+	c.proc, err = launch(exec.Command(exe, "-stuck-demo"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	ctx, cancel := context.WithTimeout(t.Context(), 100*time.Millisecond)
+	defer cancel()
+	if err := c.Health(ctx); !errors.Is(err, context.DeadlineExceeded) || c.proc != nil {
+		t.Fatal("stale host", err)
+	}
+}
+func TestProtocol(t *testing.T) {
+	hello := `{"v":1,"id":1,"kind":"hello"}` + "\n"
+	var out bytes.Buffer
+	if err := Serve(strings.NewReader(hello), &out); err != nil || !strings.Contains(out.String(), "ready") {
+		t.Fatal(err)
+	}
+	for _, in := range []string{
+		hello + hello, strings.Replace(hello, "hello", "health", 1),
+		strings.Replace(hello, `"v":1`, `"v":2`, 1),
+		strings.Replace(hello, `"v":1`, `"v":1,"v":1`, 1),
+		strings.TrimSpace(hello), strings.Repeat("a", frameLimit+1) + "\n",
+	} {
+		if !errors.Is(Serve(strings.NewReader(in), io.Discard), ErrProtocol) {
+			t.Fatal("invalid request accepted")
+		}
+	}
+}

@@ -1,0 +1,102 @@
+package main
+
+import (
+	"bytes"
+	"encoding/json"
+	"io"
+	"net/http"
+	"os"
+	"runtime"
+	"strings"
+	"testing"
+	"time"
+
+	update "github.com/qiyuanhuakai/dezirosdk/sdk"
+	"github.com/qiyuanhuakai/dezirosdk/sdk/verify"
+	"github.com/qiyuanhuakai/dezirocanvas/internal/app"
+)
+
+func TestAppV2(t *testing.T) {
+	if product.UpdateProtocol != "v2" || len(product.TrustRoot) == 0 {
+		t.Fatal("no anchor in app")
+	}
+	cache, state := t.TempDir(), t.TempDir()
+	run := func(filename string, want verify.Code) {
+		b, err := os.ReadFile(filename)
+		var files map[string][]byte
+		if err != nil || json.Unmarshal(b, &files) != nil {
+			t.Fatal("fixture read", err)
+		}
+		rt := fakeHTTP(func(req *http.Request) (*http.Response, error) {
+			path := req.URL.String()
+			status := 200
+			var data []byte
+			prefix := "https://deziro.qiyuaner.moe/updates/v2/dezirocanvas/"
+			switch {
+			case path == prefix+"roots/2.root.json":
+				status = 404
+			case strings.HasPrefix(path, prefix):
+				data = files[strings.TrimPrefix(path, prefix)]
+				if data == nil {
+					t.Errorf("unexpected v2 request %s", path)
+					status = 404
+				}
+			case path == "https://github.com/qiyuanhuakai/dezirocanvas/releases/download/v1.0.0/demo-"+runtime.GOOS+"-"+runtime.GOARCH+"-portable.zip":
+				data = []byte("demo")
+			default:
+				t.Errorf("unexpected fallback %s", path)
+				status = 404
+			}
+			return &http.Response{StatusCode: status, Header: http.Header{}, Body: io.NopCloser(bytes.NewReader(data))}, nil
+		})
+		c := app.Model{Config: product, Cache: cache, StateDir: state, Client: update.Client{Transport: rt, RawFallback: true}}.Start()
+		defer c.Close()
+		send := func(a app.Action) app.State {
+			t.Helper()
+			if err := c.Dispatch(t.Context(), a); err != nil {
+				t.Fatal(err, c.Snapshot())
+			}
+			end := time.Now().Add(10 * time.Second)
+			for c.Snapshot().CanCancel && time.Now().Before(end) {
+				time.Sleep(time.Millisecond)
+			}
+			s := c.Snapshot()
+			if s.CanCancel || s.CanInstall {
+				t.Fatal(s)
+			}
+			return s
+		}
+		s := send(app.Check)
+		if s.Code != want || s.CanDownload != (want == verify.OK) {
+			t.Fatal(want, s)
+		}
+		if want != verify.OK {
+			return
+		}
+		if s.Candidate != "v1.0.0" || c.ReleaseURL() == "" {
+			t.Fatal(s)
+		}
+		// The fixture is correctly signed but its .zip contains plain text.
+		// See packed_v2.go.tmpl for the positive, real-archive path.
+		if s = send(app.Download); s.CanReveal || s.CanDownload || s.Code != verify.InvalidSchema {
+			t.Fatal(s)
+		}
+		if path, err := c.DisplayPath(); err == nil || path != "" {
+			t.Fatal("unverified archive exposed")
+		}
+		c.Close()
+		if r, err := update.DefaultCachePolicy().Prune(t.Context(), cache); err != nil || r != (update.CacheReport{}) {
+			t.Fatal("invalid archive retained", r, err)
+		}
+	}
+	run("2.fixture.json", verify.OK)
+	run("1.fixture.json", verify.CatalogRollback)
+	run("2.fixture.json", verify.OK)
+	invalid := product
+	invalid.TrustRoot = nil
+	c := app.Model{Config: invalid}.Start()
+	defer c.Close()
+	if s := c.Snapshot(); s.CanCheck || s.Code != verify.ConfigError {
+		t.Fatal("silent v1 downgrade", s)
+	}
+}

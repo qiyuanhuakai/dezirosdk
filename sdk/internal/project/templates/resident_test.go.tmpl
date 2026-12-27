@@ -1,0 +1,21 @@
+package main
+
+import (
+	"bytes"
+	"image/png"
+	"testing"
+)
+
+func TestResidentScope(t *testing.T) {
+	a := residentScope("sample", "one", true)
+	if a == residentScope("sample", "two", true) || a == residentScope("sample", "one", false) || a == residentScope("other", "one", true) {
+		t.Fatal("shared lock scope")
+	}
+	if !closeToTray(false, true) || closeToTray(true, true) || closeToTray(false, false) {
+		t.Fatal("window cannot be recovered")
+	}
+	img, err := png.Decode(bytes.NewReader(trayIcon()))
+	if err != nil || img.Bounds().Dx() != 32 {
+		t.Fatal(err)
+	}
+}

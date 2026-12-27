@@ -1,0 +1,130 @@
+package main
+
+import (
+	"bytes"
+	"crypto/sha256"
+	"fmt"
+	"image/png"
+	"path/filepath"
+	"runtime"
+	"strings"
+	"time"
+
+	"github.com/egoist/mygo"
+	s "github.com/egoist/mygo/style"
+	"github.com/egoist/mygo/ui"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
+)
+
+func init() { factories = append(factories, residentFeature) }
+
+// Keep development instances and explicitly chosen profiles separate.
+// The second instance only activates the existing window. Never dispatch the
+// incoming arguments as commands or treat them as trusted filenames.
+func residentScope(id, path string, development bool) string {
+	if abs, err := filepath.Abs(path); err == nil {
+		path = abs
+	}
+	if runtime.GOOS == "windows" {
+		path = strings.ToLower(path)
+	}
+	sum := sha256.Sum256([]byte(fmt.Sprintf("%t\n%s", development, path)))
+	return fmt.Sprintf("%s-%x", id, sum[:12])
+}
+func closeToTray(quitting, visible bool) bool { return !quitting && visible }
+func trayIcon() []byte {
+	var b bytes.Buffer
+	img := ui.Render(func() { ui.Icon(mark).Style(s.Width(32), s.Height(32), s.TextColor(s.Hex("#000000"))) }, 32, 32, 1)
+	if png.Encode(&b, img) != nil {
+		return nil
+	}
+	return b.Bytes()
+}
+func residentFeature(h *desktop) feature {
+	active := ui.NewSignal(false)
+	var tray *mygo.Tray
+	var quitting bool
+	cfg := h.model.Config
+	prepare := func() (bool, error) {
+		mygo.App.SetName(residentScope(cfg.ID, h.model.SettingsPath, cfg.PublicKey == ""))
+		ok := mygo.App.RequestSingleInstanceLock()
+		mygo.App.SetName(cfg.Name)
+		if ok {
+			mygo.App.OnSecondInstance(func(_ []string, _ string) { h.show() })
+			mygo.App.OnActivate(func(bool) { h.show() })
+		}
+		return ok, nil
+	}
+	ready := func() {
+		// Maintenance only revisits the current session. No scheduled network I/O.
+		go func() {
+			tick := time.NewTicker(time.Minute)
+			defer tick.Stop()
+			for {
+				select {
+				case <-h.ctx.Done():
+					return
+				case <-tick.C:
+					if h.ctrl.Snapshot().CanReveal {
+						_, _ = h.ctrl.DisplayPath()
+					}
+				}
+			}
+		}()
+		l := h.language()
+		menu := mygo.NewMenu([]*mygo.MenuItem{
+			{Label: l.pick("显示主窗口", "Show window"), Click: func(*mygo.MenuItem, *mygo.Window) { h.show() }},
+			mygo.Separator(),
+			{Label: l.pick("退出", "Quit"), Click: func(*mygo.MenuItem, *mygo.Window) { mygo.App.Quit() }},
+		})
+		var err error
+		tray, err = mygo.NewTray(mygo.TrayOptions{ID: cfg.ID, Icon: trayIcon(), IconIsTemplate: true, ToolTip: cfg.Name, Menu: menu})
+		if err != nil || tray == nil {
+			return
+		}
+		active.Set(tray.Visible())
+		tray.OnVisibleChange(func(visible bool) {
+			if h.ctx.Err() != nil {
+				return
+			}
+			active.Set(visible)
+			if !visible && !quitting {
+				h.show()
+			}
+		})
+		mygo.App.OnBeforeQuit(func(*mygo.QuitEvent) { quitting = true })
+		mygo.App.OnQuitCanceled(func() { quitting = false; h.show() })
+		h.main.OnClose(func(e *mygo.CloseEvent) {
+			if closeToTray(quitting, active.Peek() && tray.Visible()) {
+				e.PreventDefault()
+				h.main.Hide()
+			}
+		})
+	}
+	panel := func(c *ui.Context, k controls.Kit, l locale) {
+		ui.Text(l.pick("常驻与托盘", "Background mode")).Style(s.FontSize(19), s.FontWeight(650))
+		ui.Text(func() string {
+			if active.Get() {
+				return l.pick("关闭窗口后继续运行。通过托盘菜单重新显示或退出。", "Closing hides the window. Use the tray menu to reopen it or quit.")
+			}
+			return l.pick("托盘未就绪时，关闭窗口会退出应用。", "Without a tray icon, closing this window quits the app.")
+		}).Style(s.Wrap(true), s.FontSize(14)).Role(ui.RoleStatus)
+		ui.Row().Style(s.Gap(10)).Children(func() {
+			k.Button(c, controls.ButtonOptions{Label: l.pick("隐藏到托盘", "Hide to tray"), Primary: true}).Disabled(func() bool { return !active.Get() }).OnClick(func() {
+				if h.main != nil && tray != nil && tray.Visible() {
+					h.main.Hide()
+				}
+			})
+			k.Button(c, controls.ButtonOptions{Label: l.pick("退出应用", "Quit app")}).OnClick(func() {
+				if h.live {
+					mygo.App.Quit()
+				}
+			})
+		})
+	}
+	return feature{id: "resident", prepare: prepare, ready: ready, panel: panel, release: func() {
+		if tray != nil {
+			tray.Destroy()
+		}
+	}}
+}

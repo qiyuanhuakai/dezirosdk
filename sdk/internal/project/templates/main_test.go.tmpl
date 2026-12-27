@@ -1,0 +1,16 @@
+package main
+
+import (
+	"github.com/egoist/mygo/ui"
+	"testing"
+)
+
+func TestMinimal(t *testing.T) {
+	if product.Name == "" || product.ID == "" || product.Version == "" {
+		t.Fatal("missing identity")
+	}
+	im := ui.Render(view(), 420, 230, 1)
+	if im.Bounds().Empty() {
+		t.Fatal("empty window")
+	}
+}

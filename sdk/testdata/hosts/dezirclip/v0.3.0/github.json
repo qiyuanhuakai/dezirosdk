@@ -1,0 +1,401 @@
+{
+  "id": 497977159,
+  "tag_name": "v0.3.0",
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-12-26T03:33:13Z",
+  "assets": [
+    {
+      "id": 944186268,
+      "name": "DezirClip-0.3.0-1.aarch64.rpm",
+      "size": 19226981,
+      "digest": "sha256:2897c7451f1e1a68a860569071085ac33d2a825d1736e47f964876e919729724",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:18:34Z"
+    },
+    {
+      "id": 944186295,
+      "name": "DezirClip-0.3.0-1.aarch64.rpm.sig",
+      "size": 440,
+      "digest": "sha256:c287fc239a98a53354c22485ccb2ead12709644594c79311abc47ae2cc3d0147",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:18:34Z"
+    },
+    {
+      "id": 944185318,
+      "name": "DezirClip-0.3.0-1.x86_64.rpm",
+      "size": 19881291,
+      "digest": "sha256:fe0808a0a4abd804f5a3843342d48d154d305e881862871ee5690a14ed1f4deb",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:18:18Z"
+    },
+    {
+      "id": 944185384,
+      "name": "DezirClip-0.3.0-1.x86_64.rpm.sig",
+      "size": 436,
+      "digest": "sha256:2fd47e219f80254125c158e5e626cc5af8443b926ec3e8d1af939b17c5ec56e6",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:18:18Z"
+    },
+    {
+      "id": 944185997,
+      "name": "dezirclip-bin-0.3.0-1-x86_64.pkg.tar.zst",
+      "size": 18686896,
+      "digest": "sha256:cbd77307f87d3b7ac9968de32ea899754f738d0df7299c8bedc07abb700f5847",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:18:29Z"
+    },
+    {
+      "id": 944186008,
+      "name": "dezirclip-bin-0.3.0-1.src.tar.gz",
+      "size": 927,
+      "digest": "sha256:89bce865413242e8a434d008850eddac96004ad6edbf1026a2de7f867ccccd85",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:18:28Z"
+    },
+    {
+      "id": 944234729,
+      "name": "dezirclip-candidate.json",
+      "size": 19948,
+      "digest": "sha256:f05e688f7469fd7b2041a7adc86a9a2c59216a41accf8e07783d056a85221bb1",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:32:21Z"
+    },
+    {
+      "id": 944186431,
+      "name": "DezirClip-MyGo-0.3.0-1.aarch64.rpm",
+      "size": 20695762,
+      "digest": "sha256:3decfd3462ff8ed9e09da5efb8a3d65724f8605df6650135d3e24e7fc352947f",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:18:37Z"
+    },
+    {
+      "id": 944186507,
+      "name": "DezirClip-MyGo-0.3.0-1.aarch64.rpm.sig",
+      "size": 444,
+      "digest": "sha256:82bd3d0a9520e93faaa9e91d5a2225aec6d8b8155480865a72902778d747f024",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:18:37Z"
+    },
+    {
+      "id": 944185829,
+      "name": "DezirClip-MyGo-0.3.0-1.x86_64.rpm",
+      "size": 22178323,
+      "digest": "sha256:a71b464c1868433957eb1692090f6df55990dff91871af2b9ecc5de939414611",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:18:26Z"
+    },
+    {
+      "id": 944185969,
+      "name": "DezirClip-MyGo-0.3.0-1.x86_64.rpm.sig",
+      "size": 444,
+      "digest": "sha256:3a8cd4411c8b5a9a19d37af1af54c1fa7b25be679355221d87b70987e5922b24",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:18:27Z"
+    },
+    {
+      "id": 944186015,
+      "name": "dezirclip-mygo-bin-0.3.0-1-x86_64.pkg.tar.zst",
+      "size": 21153904,
+      "digest": "sha256:addde7ad68d04606f51e6653bd720659ba7d5d7aeabd99ce6a54c157b8a0c252",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:18:40Z"
+    },
+    {
+      "id": 944186045,
+      "name": "dezirclip-mygo-bin-0.3.0-1.src.tar.gz",
+      "size": 928,
+      "digest": "sha256:f5e20f9472552731ab7c94d7730090d98c428beeaa205c17600af40eaa33d53f",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:18:29Z"
+    },
+    {
+      "id": 944186341,
+      "name": "DezirClip-MyGo_0.3.0_aarch64.AppImage",
+      "size": 99580424,
+      "digest": "sha256:867eabeb348539a66799a7ce49ec61037d360002714078748f1c7bf7b2a66598",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:18:38Z"
+    },
+    {
+      "id": 944186346,
+      "name": "DezirClip-MyGo_0.3.0_aarch64.AppImage.sig",
+      "size": 448,
+      "digest": "sha256:c9db80896fde498691d8d9f11e5c846dd0f9f1a1035a665643e713443924a8b0",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:18:35Z"
+    },
+    {
+      "id": 944186563,
+      "name": "DezirClip-MyGo_0.3.0_aarch64.dmg",
+      "size": 16585686,
+      "digest": "sha256:1eab4287e1d9b39f161b5e7af4543a0b19f2bb75a42372fcd4307489371f3733",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:18:40Z"
+    },
+    {
+      "id": 944186588,
+      "name": "DezirClip-MyGo_0.3.0_aarch64.dmg.sig",
+      "size": 444,
+      "digest": "sha256:dc369ed550aa58da73b85ae707da552173cccc9fd881f456948093de64469cbb",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:18:39Z"
+    },
+    {
+      "id": 944185412,
+      "name": "DezirClip-MyGo_0.3.0_amd64.AppImage",
+      "size": 103229944,
+      "digest": "sha256:e8c0eb2f415650a51aa837ea47194a27418dba00bffbb3c1d52cf03f16ef2b36",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:18:24Z"
+    },
+    {
+      "id": 944185427,
+      "name": "DezirClip-MyGo_0.3.0_amd64.AppImage.sig",
+      "size": 448,
+      "digest": "sha256:8ef4e0cdddac04a1e9cb8e101b335194194e434ea023a67de737177bd82fbeca",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:18:19Z"
+    },
+    {
+      "id": 944185503,
+      "name": "DezirClip-MyGo_0.3.0_amd64.deb",
+      "size": 22173478,
+      "digest": "sha256:09965126713e88494ca868bd644f9eec67cdd92ef47e0beceaebed1de6201313",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:18:32Z"
+    },
+    {
+      "id": 944185788,
+      "name": "DezirClip-MyGo_0.3.0_amd64.deb.sig",
+      "size": 440,
+      "digest": "sha256:569bf0447b46f613fdf7967079e9e30c5148108d0ce75faf120b150bc85be0df",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:18:24Z"
+    },
+    {
+      "id": 944186400,
+      "name": "DezirClip-MyGo_0.3.0_arm64.deb",
+      "size": 20688396,
+      "digest": "sha256:e18f3dfa8c028a63c305049c20fafe583dc1e5116b9aae6cd92da6544760a1a6",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:18:37Z"
+    },
+    {
+      "id": 944186402,
+      "name": "DezirClip-MyGo_0.3.0_arm64.deb.sig",
+      "size": 440,
+      "digest": "sha256:1bff79baa6a8605c1c01d19e882b6cdb6b20afa2812d5de141f01635dacbbe74",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:18:35Z"
+    },
+    {
+      "id": 944186536,
+      "name": "DezirClip-MyGo_0.3.0_x86_64.dmg",
+      "size": 18431102,
+      "digest": "sha256:57caf56a517eb12d5c30d0cfce08c6fb90b10f62c849894aab4848672de4274c",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:18:40Z"
+    },
+    {
+      "id": 944186549,
+      "name": "DezirClip-MyGo_0.3.0_x86_64.dmg.sig",
+      "size": 440,
+      "digest": "sha256:376e413e3d465eb8333c961ccc0f01de95dfe993497063a2f3b1a6b2f69d0bdb",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:18:38Z"
+    },
+    {
+      "id": 944185189,
+      "name": "DezirClip-v0.3.0-windows-arm64-MyGo-setup.exe",
+      "size": 17446031,
+      "digest": "sha256:1bd872f2229c42e0d6d0df80644569e79fad828a0fb741ede2c5b514cc5f094f",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:18:27Z"
+    },
+    {
+      "id": 944185233,
+      "name": "DezirClip-v0.3.0-windows-arm64-MyGo-setup.exe.sig",
+      "size": 460,
+      "digest": "sha256:da493d95440c9953772ea4e5999564b17a61a3a0ce752470dda36da5f09b955f",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:18:15Z"
+    },
+    {
+      "id": 944185141,
+      "name": "DezirClip-v0.3.0-windows-x64-MyGo-setup.exe",
+      "size": 19035628,
+      "digest": "sha256:cf8d7f0c0411f308c0552fa9aa6f53abef0815e6561c4ecdc0bf87a50b3f7d00",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:18:15Z"
+    },
+    {
+      "id": 944185146,
+      "name": "DezirClip-v0.3.0-windows-x64-MyGo-setup.exe.sig",
+      "size": 456,
+      "digest": "sha256:8e401ed2b0289ece90d193aa346f8c4eff0d126f3d293e61abd1bd28abba6410",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:18:14Z"
+    },
+    {
+      "id": 944186152,
+      "name": "DezirClip_0.3.0_aarch64.AppImage",
+      "size": 94267912,
+      "digest": "sha256:286e426129319ba005d1e12aca72c251fead93127b2b333a608960d55e12330b",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:18:34Z"
+    },
+    {
+      "id": 944186264,
+      "name": "DezirClip_0.3.0_aarch64.AppImage.sig",
+      "size": 444,
+      "digest": "sha256:65313287223dcce73a0d16ecaa00f4308c264f6a5e9df539b8fc63b0b90bc8b9",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:18:33Z"
+    },
+    {
+      "id": 944185266,
+      "name": "DezirClip_0.3.0_amd64.AppImage",
+      "size": 97061368,
+      "digest": "sha256:6e4710f65f8140783f26da7b7d47ddfc0a41d1f0c6c94b35d125b230fc990166",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:18:32Z"
+    },
+    {
+      "id": 944185286,
+      "name": "DezirClip_0.3.0_amd64.AppImage.sig",
+      "size": 440,
+      "digest": "sha256:5b131e8feff5204614e6edaa878cdf5791a06f08cf64f1482c5ff5f7c7cd641f",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:18:16Z"
+    },
+    {
+      "id": 944185237,
+      "name": "DezirClip_0.3.0_amd64.deb",
+      "size": 19876972,
+      "digest": "sha256:203b7fa66af730950e1aeb13422834c1752d9a4c8797d77cd23ec1a1ae99f077",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:18:17Z"
+    },
+    {
+      "id": 944185247,
+      "name": "DezirClip_0.3.0_amd64.deb.sig",
+      "size": 432,
+      "digest": "sha256:03c5e84adaa7b7ec3618a38de70638cc5332718e725360cbc871b7b96a42eeb0",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:18:16Z"
+    },
+    {
+      "id": 944185144,
+      "name": "DezirClip_0.3.0_arm64-setup.exe",
+      "size": 15041792,
+      "digest": "sha256:8c63f06323facf954db95a22e5d109707a9db15c26071469d8291a074b0461ae",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:18:27Z"
+    },
+    {
+      "id": 944185196,
+      "name": "DezirClip_0.3.0_arm64-setup.exe.sig",
+      "size": 440,
+      "digest": "sha256:215a8790c221bd9f4d9be54233641d29507be288d4e4290ea9f52291cc1a7363",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:18:15Z"
+    },
+    {
+      "id": 944186079,
+      "name": "DezirClip_0.3.0_arm64.deb",
+      "size": 19218770,
+      "digest": "sha256:a6d639fdc1fed564051a261bb0fe12f59b4e50d3eb7aa73531e522e5b5c50f31",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:18:43Z"
+    },
+    {
+      "id": 944186118,
+      "name": "DezirClip_0.3.0_arm64.deb.sig",
+      "size": 432,
+      "digest": "sha256:1027bb5b2c6488ac28c5415bfb3e682378c624c8a49c95d6e3578195a62f4014",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:18:30Z"
+    },
+    {
+      "id": 944185145,
+      "name": "DezirClip_0.3.0_x64-setup.exe",
+      "size": 15823434,
+      "digest": "sha256:34549d73699eebba1ef0bc8b3d64f4f021804f72aeafdefcc1cda8f25dd5d4d3",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:18:15Z"
+    },
+    {
+      "id": 944185147,
+      "name": "DezirClip_0.3.0_x64-setup.exe.sig",
+      "size": 440,
+      "digest": "sha256:a091c3d883dc8e6b5ceca9ba8a505754bf021d3aa0a43e60dc1f36d983646eaf",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:18:14Z"
+    },
+    {
+      "id": 944122795,
+      "name": "dzc-0.3.0-linux-aarch64.tar.gz",
+      "size": 3445005,
+      "digest": "sha256:626e9248b94d434750d48f57d0586b081dddbc6d6cc6760e578ca2c1a851beec",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:01:02Z"
+    },
+    {
+      "id": 944122824,
+      "name": "dzc-0.3.0-linux-aarch64.tar.gz.sha256",
+      "size": 97,
+      "digest": "sha256:0367f18022cef65b3dfc3823ba152dcec608d43b453b3b2756c10adba1808237",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:01:02Z"
+    },
+    {
+      "id": 944122761,
+      "name": "dzc-0.3.0-linux-x86_64.tar.gz",
+      "size": 3608895,
+      "digest": "sha256:aa0381c5eab330b1d97903bed9f7635b5cc6d1d5a91ed27178a337d39a3b079f",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:01:01Z"
+    },
+    {
+      "id": 944122799,
+      "name": "dzc-0.3.0-linux-x86_64.tar.gz.sha256",
+      "size": 96,
+      "digest": "sha256:99f278e56a85d4d49c3e25878b43cd60adef71f4176991339ca4270c4d921977",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:01:01Z"
+    },
+    {
+      "id": 944122764,
+      "name": "dzc-0.3.0-windows-aarch64.zip",
+      "size": 2993181,
+      "digest": "sha256:ecc2cda4c3539d4c7a548d26bc08d8b78008999fb537db765b0aecf44e7f12f6",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:01:01Z"
+    },
+    {
+      "id": 944122766,
+      "name": "dzc-0.3.0-windows-aarch64.zip.sha256",
+      "size": 97,
+      "digest": "sha256:b31bf10b7af5a039b3f01fb1bf6d313d71ea26e38d408ff0b54399eef91efa1e",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:01:01Z"
+    },
+    {
+      "id": 944122765,
+      "name": "dzc-0.3.0-windows-x86_64.zip",
+      "size": 3201374,
+      "digest": "sha256:1d9715710b4e2f1b998d048fb51c2d0c4a1969e14a3d5e9b554791efd6260686",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:01:01Z"
+    },
+    {
+      "id": 944122767,
+      "name": "dzc-0.3.0-windows-x86_64.zip.sha256",
+      "size": 96,
+      "digest": "sha256:549e230094dea311818bfd96a07e128330dbf78e97d6aed8fa1b99d70613b4dc",
+      "state": "uploaded",
+      "updated_at": "2026-12-26T03:01:01Z"
+    }
+  ]
+}

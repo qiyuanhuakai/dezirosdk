@@ -1,0 +1,73 @@
+// Minimal native window. No network client or background service is linked.
+package main
+
+import (
+	_ "embed"
+	"encoding/json"
+	"flag"
+	"fmt"
+	"image/png"
+	"log"
+	"os"
+
+	"github.com/egoist/mygo"
+	s "github.com/egoist/mygo/style"
+	"github.com/egoist/mygo/ui"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
+)
+
+//go:embed deziro.project.json
+var description []byte
+var product struct{ ID, Name, Version string }
+
+func init() {
+	if err := json.Unmarshal(description, &product); err != nil || product.ID == "" {
+		log.Fatal("invalid project description")
+	}
+}
+
+func view() func() {
+	count := ui.NewSignal(0)
+	return func() {
+		c := ui.Current()
+		kit := controls.Kit{}
+		kit.WindowSurface(c).Style(s.Width(s.Fill), s.Height(s.Fill), s.Padding(24), s.Gap(16)).Children(func() {
+			ui.Text(product.Name).Style(s.FontSize(22), s.FontWeight(700))
+			ui.Text(func() string { return fmt.Sprintf("计数  %d", count.Get()) }).Role(ui.RoleStatus)
+			kit.Button(c, controls.ButtonOptions{Label: "加一", Primary: true}).OnClick(func() { count.Set(count.Peek() + 1) })
+		})
+	}
+}
+func main() {
+	version := flag.Bool("version", false, "print product version")
+	shot := flag.String("snapshot", "", "write a PNG instead of opening a window")
+	flag.Parse()
+	if *version {
+		fmt.Println(product.Name, product.Version)
+		return
+	}
+	if *shot != "" {
+		f, err := os.Create(*shot)
+		if err != nil {
+			log.Fatal(err)
+		}
+		err = png.Encode(f, ui.Render(view(), 420, 230, 1))
+		ce := f.Close()
+		if err != nil {
+			log.Fatal(err)
+		}
+		if ce != nil {
+			log.Fatal(ce)
+		}
+		return
+	}
+	mygo.App.SetName(product.Name)
+	mygo.App.SetVersion(product.Version)
+	mygo.App.WhenReady(func() {
+		mygo.NewWindow(mygo.WindowOptions{Title: product.Name, Width: 420, Height: 230, Content: ui.View(view())})
+	})
+	mygo.App.OnWindowAllClosed(mygo.App.Quit)
+	if err := mygo.App.Run(); err != nil {
+		log.Fatal(err)
+	}
+}

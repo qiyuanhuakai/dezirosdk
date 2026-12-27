@@ -1,0 +1,25 @@
+{
+  "id": 496982005,
+  "tag_name": "v0.4.60",
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-12-25T05:45:10Z",
+  "assets": [
+    {
+      "id": 938795096,
+      "name": "dezirobroso-0.4.60-windows-x64-setup.exe",
+      "size": 25907021,
+      "digest": "sha256:ff5dafddfad016f106870ace906c6d10f748aeed55c94c6e83b29c83e4918268",
+      "state": "uploaded",
+      "updated_at": "2026-12-25T05:45:10Z"
+    },
+    {
+      "id": 938795097,
+      "name": "SHA256SUMS.txt",
+      "size": 108,
+      "digest": "sha256:5102c0eb16ace7c9e8dcbf1b731d3c6177d74d0325ccc14d635e2de516cd3389",
+      "state": "uploaded",
+      "updated_at": "2026-12-25T05:44:52Z"
+    }
+  ]
+}

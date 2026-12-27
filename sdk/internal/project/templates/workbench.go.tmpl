@@ -1,0 +1,184 @@
+package main
+
+import (
+	"errors"
+	"io"
+	"strings"
+	"unicode/utf8"
+
+	"github.com/egoist/mygo"
+	s "github.com/egoist/mygo/style"
+	"github.com/egoist/mygo/ui"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
+)
+
+func init() { factories = append(factories, workbenchFeature) }
+
+const noteLimit = 4 << 20
+
+var errNote = errors.New("expected a plain UTF-8 text document of at most 4 MiB")
+
+type note struct {
+	Text      string
+	BOM, CRLF bool
+}
+
+// Preserve the source file's byte order marker and line endings. The sample
+// editor declines mixed or legacy encodings instead of silently rewriting them.
+func readNote(r io.Reader) (note, error) {
+	b, err := io.ReadAll(io.LimitReader(r, noteLimit+1))
+	if err != nil {
+		return note{}, err
+	}
+	if len(b) > noteLimit || !utf8.Valid(b) {
+		return note{}, errNote
+	}
+	text := string(b)
+	body, bom := strings.CutPrefix(text, "\ufeff")
+	crlf := strings.Contains(body, "\r\n")
+	if crlf {
+		if strings.Contains(strings.ReplaceAll(body, "\r\n", ""), "\n") {
+			return note{}, errNote
+		}
+		body = strings.ReplaceAll(body, "\r\n", "\n")
+	}
+	if strings.ContainsAny(body, "\x00\r") {
+		return note{}, errNote
+	}
+	return note{Text: body, BOM: bom, CRLF: crlf}, nil
+}
+func writeNote(w io.Writer, n note) error {
+	text := n.Text
+	if len(text) > noteLimit || !utf8.ValidString(text) || strings.ContainsAny(text, "\x00\r") {
+		return errNote
+	}
+	if n.CRLF {
+		text = strings.ReplaceAll(text, "\n", "\r\n")
+	}
+	if n.BOM {
+		text = "\ufeff" + text
+	}
+	if len(text) > noteLimit {
+		return errNote
+	}
+	size, err := io.WriteString(w, text)
+	if err == nil && size != len(text) {
+		return io.ErrShortWrite
+	}
+	return err
+}
+
+func documentStatus(state mygo.DocumentState, l locale) string {
+	switch {
+	case state.Conflict:
+		return l.pick("磁盘文件有更改，请核对后保存。", "File changed on disk. Review before saving.")
+	case state.Deleted:
+		return l.pick("原文件已删除。", "Original file was removed.")
+	case state.ReadOnly:
+		return l.pick("只读，可另存为新文件。", "Read-only. Save a copy instead.")
+	case state.Edited:
+		return l.pick("尚未保存", "Unsaved changes")
+	}
+	return l.pick("没有未保存的更改", "No unsaved changes")
+}
+
+func noteWindow(h *desktop, doc *mygo.Document[note]) *mygo.Window {
+	k, dark := kits()
+	switch h.ctrl.Snapshot().Theme {
+	case "dark":
+		k = dark
+	case "system":
+		if mygo.Theme.IsDark() {
+			k = dark
+		}
+	}
+	content := func() {
+		body := ui.NewSignal(doc.Content().Text)
+		language := ui.NewSignal(h.language())
+		state := ui.NewSignal(doc.State())
+		failed := ui.NewSignal(false)
+		ui.OnCleanup(mygo.App.OnLocaleChanged(func(string) { language.Set(h.language()) }))
+		ui.OnCleanup(doc.OnReload(func() { body.Set(doc.Content().Text) }))
+		ui.OnCleanup(doc.OnStateChange(func(st mygo.DocumentState) {
+			failed.Set(false)
+			state.Set(st)
+		}))
+		ui.Watch(body.Get, func(v, _ string) {
+			n := doc.Content()
+			if n.Text != v {
+				n.Text = v
+				doc.Set(n)
+			}
+		})
+		noteEditor(k, language, body, state, failed, func() { doc.Duplicate() }, func() {
+			err := doc.Save()
+			if !errors.Is(err, mygo.ErrCanceled) {
+				failed.Set(err != nil)
+			}
+		})
+	}
+	return mygo.NewWindow(mygo.WindowOptions{Width: 650, Height: 480, MinWidth: 460, MinHeight: 270, Content: ui.View(content)})
+}
+
+// Only rebuild the toolbar when the language changes. The text editor
+// keeps its selection, undo history and input method during the switch.
+func noteEditor(k controls.Kit, language *ui.Signal[locale], body *ui.Signal[string], state *ui.Signal[mygo.DocumentState], failed *ui.Signal[bool], duplicate, save func()) {
+	c := ui.Current()
+	k.WindowSurface(c).Style(s.Width(s.Fill), s.Height(s.Fill), s.Padding(18), s.Gap(12)).Children(func() {
+		ui.DynamicOn(language.Get, func(l locale) {
+			ui.Row().Style(s.Width(s.Fill), s.Gap(8)).Children(func() {
+				ui.Text(func() string {
+					if failed.Get() {
+						return l.pick("无法保存，文档仍保留在窗口中。", "Could not save. The document remains open.")
+					}
+					return documentStatus(state.Get(), l)
+				}).Role(ui.RoleStatus).Style(s.Grow(1), s.Basis(0), s.MinWidth(0), s.Wrap(true), s.FontSize(14))
+				k.Button(c, controls.ButtonOptions{Label: l.pick("创建副本", "Duplicate")}).OnClick(duplicate)
+				k.Button(c, controls.ButtonOptions{Label: l.pick("保存", "Save"), Primary: true}).OnClick(save)
+			})
+		})
+		editor := k.TextArea(c, body, controls.FieldOptions{})
+		editor.Label(func() string { return language.Get().pick("文档正文", "Document text") })
+		editor.Placeholder(func() string { return language.Get().pick("开始书写…", "Start writing…") })
+		editor.Style(s.Width(s.Fill), s.Grow(1), s.MinHeight(0), s.Padding(16), s.FontSize(16))
+	})
+}
+
+func workbenchFeature(h *desktop) feature {
+	var docs *mygo.Documents[note]
+	failed := ui.NewSignal(false)
+	prepare := func() (bool, error) {
+		docs = mygo.NewDocuments(mygo.DocumentsOptions[note]{
+			Types: []mygo.DocumentType{{Name: "UTF-8 Text", Extensions: []string{"txt", "md"}}},
+			Read:  readNote, Write: writeNote, Equal: func(a, b note) bool { return a == b },
+			Window:   func(doc *mygo.Document[note]) *mygo.Window { return noteWindow(h, doc) },
+			Autosave: mygo.AutosaveOff, AskOnQuit: true, NoUntitled: true,
+		})
+		return true, nil
+	}
+	panel := func(c *ui.Context, k controls.Kit, l locale) {
+		ui.Text(l.pick("文档工作台", "Documents")).Style(s.FontSize(19), s.FontWeight(650))
+		ui.Text(l.pick("每份文档在独立窗口打开。支持 UTF-8 文本和 Markdown，文件上限 4 MiB。", "Each document opens in its own window. Open UTF-8 text or Markdown files up to 4 MiB.")).Style(s.Wrap(true), s.FontSize(14))
+		ui.Row().Style(s.Width(s.Fill), s.Gap(10)).Children(func() {
+			k.Button(c, controls.ButtonOptions{Label: l.pick("新建文档", "New document"), Primary: true}).OnClick(func() {
+				if docs != nil {
+					failed.Set(false)
+					docs.New()
+				}
+			})
+			k.Button(c, controls.ButtonOptions{Label: l.pick("打开文件…", "Open file…")}).OnClick(func() {
+				if docs != nil {
+					_, err := docs.OpenDialog()
+					failed.Set(err != nil && !errors.Is(err, mygo.ErrCanceled))
+				}
+			})
+		})
+		ui.Text(func() string {
+			if failed.Get() {
+				return l.pick("无法打开文件。请检查文件大小、编码和读取权限。", "Could not open the file. Check its size, encoding and permissions.")
+			}
+			return l.pick("退出前会询问是否保存。MyGo 为未保存的内容保留本地恢复副本。", "You’ll be asked to save before quitting. MyGo keeps a local recovery copy of unsaved work.")
+		}).Style(s.Wrap(true), s.TextColor(func() s.Color { return k.Theme(c).TextMuted }), s.FontSize(13)).Role(ui.RoleStatus)
+	}
+	return feature{id: "workbench", prepare: prepare, panel: panel}
+}

@@ -1,0 +1,8 @@
+*.seed
+*.key
+.env
+build/
+dist/
+*.exe
+go.work
+go.work.sum

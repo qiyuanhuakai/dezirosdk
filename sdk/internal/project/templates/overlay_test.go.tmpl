@@ -1,0 +1,21 @@
+package main
+
+import (
+	"github.com/egoist/mygo"
+	"github.com/egoist/mygo/ui"
+	"testing"
+)
+
+func TestClockPlacement(t *testing.T) {
+	for _, area := range []mygo.Rectangle{{X: -1280, Y: -300, Width: 1280, Height: 695}, {X: 3840, Y: 12, Width: 1600, Height: 1000}, {Width: 130, Height: 56}} {
+		p := overlayPlacement(area)
+		if p.X < area.X || p.Y < area.Y || p.X+p.Width > area.X+area.Width || p.Y+p.Height > area.Y+area.Height {
+			t.Fatal(area, p)
+		}
+	}
+	tt := ui.NewTester(clockView, 186, 64)
+	defer tt.Close()
+	if !tt.DragRegionAt(ui.Point{X: 14, Y: 30}) {
+		t.Fatal("no clock drag region")
+	}
+}

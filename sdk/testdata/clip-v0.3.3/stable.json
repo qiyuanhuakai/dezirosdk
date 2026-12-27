@@ -1,0 +1,48 @@
+{
+  "version": "0.3.3",
+  "notes": "## DezirClip 0.3.3 · 桌面迁移\n\n**这是最后一个 Tauri 版本。** 0.4 起只提供 MyGo Native。\n\n- **MyGo Native** 请先升级至 0.3.3。新版使用独立的更新通道。要试用 0.4 候选版，请在“设置 → 关于”中选择预览版。正式版用户可以继续等待 0.4 正式版。\n- **Tauri** 仍可继续使用。应用内更新只会安装最后一版 Tauri。要迁移，请先在“设置 → 数据管理”备份到新的安全位置，记录当前数据目录，关闭旧版登录自启，从托盘彻底退出。下载 [MyGo Native](https://github.com/qiyuanhuakai/dezirclip/releases/tag/v0.3.3) 的对应系统与架构安装包，安装后核对历史、附件、受保护条目、标签、快捷键和外观。不要同时运行两个版本。\n- 如数据目录不同或无法读取受保护条目，先退出新版并保留两份数据。可重新打开旧版确认路径及系统密钥。切勿在尚未备份的数据库上执行覆盖导入。确认迁移后，可自行决定是否卸载旧版。\n- **Linux AppImage** 新包附带标准更新信息和同名 `.zsync` 文件。Native 跟踪同架构正式版，Tauri 固定在最后一个兼容版本。以前下载的 AppImage 不会自动获得这项元数据，请使用应用内更新或手动下载一次。\n\n## DezirClip 0.3.3 · Desktop migration\n\n**This is the final Tauri version.** Starting with 0.4, desktop releases use MyGo Native.\n\n- **MyGo Native** users should upgrade to 0.3.3 first to receive future in-app updates on separate Native channels. Choose Preview under Settings → About to try release candidates, or stay on Stable for the next stable version.\n- **Tauri** keeps working and will only offer the last Tauri update. To switch, create a backup in Settings → Data Management, note the data folder, disable launch at startup and quit from the tray. Install [MyGo Native](https://github.com/qiyuanhuakai/dezirclip/releases/tag/v0.3.3) for your OS and CPU. Verify history, attachments, protected items, tags, shortcuts and appearance. Run only one edition at a time.\n- If the data folders differ or a system key is unavailable, quit Native, keep both copies and reopen 0.3.3 to check the path and key. Never overwrite unbacked data. Uninstalling the old app is optional.\n- **Linux AppImages** include standard update information and companion `.zsync` files. Native tracks stable builds for the same architecture. Tauri stays on this release. Earlier AppImages need a one-time in-app or manual update.\n\n\n**Full Changelog**: https://github.com/qiyuanhuakai/dezirclip/compare/v0.3.2...v0.3.3",
+  "platforms": {
+    "windows-x86_64": {
+      "url": "https://github.com/qiyuanhuakai/dezirclip/releases/download/v0.3.3/DezirClip_0.3.3_x64-setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNnNrSGVUamNaWDVqWUZpdkkyWmNPMUIxdWw1RGY1c0Z1UUZIK2xhTHcxWjRYL05saGorVVRrZGh5THdiVjI5N0xVeG1QSXpPdTFmQk9iVmJwWHRIVDVkYStqOHFwZGc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MjgxMTczCWZpbGU6RGV6aXJDbGlwXzAuMy4zX3g2NC1zZXR1cC5leGUJdmVyc2lvbjowLjMuMwp5WnFXamNNMFRoK2czaCtITWJ0cHY3Z1NWeDgzdGlZeG9RVnI3dzUzQUl2aS9xQ1NHWkJTWlFMY2YzUjhKZUlvallOYVFUb1hPNUhKVUMrek9qempEZz09Cg=="
+    },
+    "windows-aarch64": {
+      "url": "https://github.com/qiyuanhuakai/dezirclip/releases/download/v0.3.3/DezirClip_0.3.3_arm64-setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNnNrSGVUamNaWCtPVkM4SGJ4TytmalRSbkFpamwrWHJzM0hKMVliM3N1QmpNTjF6U1k1dnAzdEYxYnFOK1N3K2tVMnV3RU51YmRMZTNKeElrWGNZV3NuMUVhOWZabXdnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MjgxNTAwCWZpbGU6RGV6aXJDbGlwXzAuMy4zX2FybTY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMy4zCmRJSzV4VndiVVZGbEw2QmljMWdpblRBbjU1WUpsYlFFbTh6QlpONjZDem9iMmZlSDlhSGlzbkZuR1RxdlFmQndMVnVYZ2RWWTJ2VlpIOTlBVGdabUFnPT0K"
+    },
+    "linux-x86_64": {
+      "url": "https://github.com/qiyuanhuakai/dezirclip/releases/download/v0.3.3/DezirClip_0.3.3_amd64.AppImage",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNnNrSGVUamNaWC9peHN4bmRneUM2bytaZkVBR09oUU5TOFBlM1RxK2M5YWx2QXRoWHlYSWJnTzlGQXJJeXFyQ0FxdkJ1RFN4S3BjSFkwaEVVQlFuZnE0c0xiTG93MHdNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MjgxMzUyCWZpbGU6RGV6aXJDbGlwXzAuMy4zX2FtZDY0LkFwcEltYWdlCXZlcnNpb246MC4zLjMKb0VlVlRNM0Q3dEVvZmJ3bWl0WFdpK2lPTEFIS0xpMUhyL3BKaFFmbkZMK2hlclhDckpDZXJaZkZBUEQ0eHR3QXRHK1RHZFVIU0pURFl2TXhIWkZSRFE9PQo="
+    },
+    "linux-aarch64": {
+      "url": "https://github.com/qiyuanhuakai/dezirclip/releases/download/v0.3.3/DezirClip_0.3.3_aarch64.AppImage",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNnNrSGVUamNaWDk2YXFtUXM2d2Y4N0VORGJ2ZnExY2RUa3dSZzRReUZDYmJ2MUl0N3BPZnFnbVQ5N1BURFZpR2Fvb2J6Z1NGVnNBWUJYanozbWpEdEhQeFVWUlZyUlFrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MjgxMzkxCWZpbGU6RGV6aXJDbGlwXzAuMy4zX2FhcmNoNjQuQXBwSW1hZ2UJdmVyc2lvbjowLjMuMwpyRFFYT1JBWTE1dkJzd2xWb21MUjQzRStibnI2RjMzV2Y1dmJ5K3JDeG11WS9lQ2hBbkdyRmJabXJvTld6MyszSVI1aUNVMTBzdTY0THRtMzVmQ3ZBQT09Cg=="
+    }
+  },
+  "mygo_platforms": {
+    "windows-x86_64": {
+      "url": "https://github.com/qiyuanhuakai/dezirclip/releases/download/v0.3.3/DezirClip-v0.3.3-windows-x64-MyGo-setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNnNrSGVUamNaWDdoWlVlSzV3UG43RDlYSWFEY2NsVk5xYmRraklxQ3NnVzRrSkZuVHBlVWQxbkwzR0JMWmlMUnAwOExvQWNGV2RBdDNVQlBpbEZGNjFHYnErVkYwcEFJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MjgxMTk1CWZpbGU6RGV6aXJDbGlwLXYwLjMuMy13aW5kb3dzLXg2NC1NeUdvLXNldHVwLmV4ZQl2ZXJzaW9uOjAuMy4zCmJmcnF0dUZ5MjdlTkdoalUyZ2cxSFRXRWdSTnkzUjdaSlRSeXlHVHN3TkQwa2N5VVY2dEhuNWFyOXplYjdCZkJCVnYrUkpMTmUxTXRrNFdJRDJ2ZEN3PT0K"
+    },
+    "windows-aarch64": {
+      "url": "https://github.com/qiyuanhuakai/dezirclip/releases/download/v0.3.3/DezirClip-v0.3.3-windows-arm64-MyGo-setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNnNrSGVUamNaWDhHV3NMLytIVjVDMGVyZGJBSGRTVjFvb3o3SHRaa0hjaHVKOTR5UnllK2JPV3Ixc1A0VVNDRjZ6azRWZE1udkVsUngzUmZXQ0l2RGcxNThaV2JRTlFZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MjgxNTA5CWZpbGU6RGV6aXJDbGlwLXYwLjMuMy13aW5kb3dzLWFybTY0LU15R28tc2V0dXAuZXhlCXZlcnNpb246MC4zLjMKMSsxOXNCYnBTU0kwOWxSTERMR2dnVVpQa2dyUXlML3pkZUhxRkNpRjJIV3VaUjRheG1FQVp4d1NSRkJES0VhVFpNaUJDL28xaUVlcG13UWtkN2tBQ1E9PQo="
+    },
+    "linux-x86_64": {
+      "url": "https://github.com/qiyuanhuakai/dezirclip/releases/download/v0.3.3/DezirClip-MyGo_0.3.3_amd64.AppImage",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNnNrSGVUamNaWHhKbHdPZ0VIcU5KTzNEL3ZVMkZoR2lvc0pjVy9UTFkrbzlHcFVETXZqOWduODJsQ0tVajQxOFRTQ3B1TFp2UkVEVW85MWZwRWdmSHVGRlprQmY5NlFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MjgxMzY2CWZpbGU6RGV6aXJDbGlwLU15R29fMC4zLjNfYW1kNjQuQXBwSW1hZ2UJdmVyc2lvbjowLjMuMwo2SXVXS1pIT0RIamZrSnFIRUdueFN2NU9ObWFjaHZvLzBjcmhidHljTXJhSTYvSzRDVk0reEc3bTExUFZNV3ByOFVOWGw1WWRpbUZabU9yNHlnWnREQT09Cg=="
+    },
+    "linux-aarch64": {
+      "url": "https://github.com/qiyuanhuakai/dezirclip/releases/download/v0.3.3/DezirClip-MyGo_0.3.3_aarch64.AppImage",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNnNrSGVUamNaWDltSVRUV01PYWRpUVc0VWFPdnlTS0tYRDJldldoOXRLYUZMOUtOa1pKaU5RSEJRKzl3MmQzejlGeGRnYUM2eHpJcEl3QUlSdkdWbTFZc3FDTkJhVHdNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MjgxNDA2CWZpbGU6RGV6aXJDbGlwLU15R29fMC4zLjNfYWFyY2g2NC5BcHBJbWFnZQl2ZXJzaW9uOjAuMy4zCnZXQlh0YkIyTzRVV0dWNHNWQUxhWVVsbGZuZm9NcERFU2xHb2RJd1Y3eGtSZENXeFY0bHBKL29YV2RPM1FyTkZFNnNkZnhzMEdOSjJiSHhWYlV2eEFRPT0K"
+    },
+    "darwin-x86_64": {
+      "url": "https://github.com/qiyuanhuakai/dezirclip/releases/download/v0.3.3/DezirClip-MyGo_0.3.3_x86_64.dmg",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNnNrSGVUamNaWDFrWFQ5RUlnekVPdlJwVlE3SWwyQTZlSGNRZC8xUldLS1J1SHE2OUNpemFUUlpBOEdGMC82YkxaRkhObmNQeHRQOTJNMHNiaTZpKzEzTUwwemtDUndRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MjgxNzA0CWZpbGU6RGV6aXJDbGlwLU15R29fMC4zLjNfeDg2XzY0LmRtZwl2ZXJzaW9uOjAuMy4zCmFLd1luVlVnSzhzcFlqaDIyNEcwandVeEVyWkhXOTJzNmZDTGJXcWt2UUZzbVIrNWdpQU5hVVFvZ3hBcGRnYXZoR25lbXJCTUgzclRrdnJWaTh2RUJnPT0K"
+    },
+    "darwin-aarch64": {
+      "url": "https://github.com/qiyuanhuakai/dezirclip/releases/download/v0.3.3/DezirClip-MyGo_0.3.3_aarch64.dmg",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNnNrSGVUamNaWDgzYUlPTVJQTU1lNy8xeno1ZTJXNGxBeEc5K0laOVd6WEIxR1d1dG44YTV3em9QUC94T1AxeGM2L0tOZUN4NXBDbFJxYllseWdSRmxvZHR3S3hHc2dVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MjgxNDQwCWZpbGU6RGV6aXJDbGlwLU15R29fMC4zLjNfYWFyY2g2NC5kbWcJdmVyc2lvbjowLjMuMwpwTVRITmJCOXdmSVBUa0FhaytpLzVTY1dlQ0N1enhOemxUT1ErajJBczNKanZKSkVZRmRNY1UvNVlCSndpT0xNVHBSY3JZUW00V0xOVTNVdmF5NUtEdz09Cg=="
+    }
+  }
+}

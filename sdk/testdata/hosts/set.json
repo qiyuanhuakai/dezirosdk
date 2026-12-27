@@ -1,0 +1,204 @@
+{
+  "schema": 1,
+  "products": [
+    {
+      "id": "dezirobroso",
+      "repo": "qiyuanhuakai/dezirobroso",
+      "tag": "v0.4.60",
+      "revision": "0c9cfd300a1e24bc3fce57547a4db38e5d4cf377",
+      "snapshotSHA256": "1e883f1f0f2c51b707b8cfb0146a8ee7ea5be24b2bbdf09a3e905e44844a975b",
+      "targets": [
+        {
+          "component": "app",
+          "variant": "native",
+          "target": "windows-amd64-setup",
+          "name": "dezirobroso-0.4.60-windows-x64-setup.exe",
+          "proof": "sha256"
+        }
+      ]
+    },
+    {
+      "id": "dezirclip",
+      "repo": "qiyuanhuakai/dezirclip",
+      "tag": "v0.3.0",
+      "revision": "ed0b4474e4cfb3153310e709032a1606e26c054d",
+      "snapshotSHA256": "c0291618bdd9c84c1b3da33a6bf0a5fe6fc5fd6cf1a1bf9d304e285e16f211b6",
+      "targets": [
+        {
+          "component": "app",
+          "variant": "tauri",
+          "target": "windows-amd64-setup",
+          "name": "DezirClip_0.3.0_x64-setup.exe",
+          "proof": "minisign"
+        },
+        {
+          "component": "app",
+          "variant": "tauri",
+          "target": "linux-amd64-appimage",
+          "name": "DezirClip_0.3.0_amd64.AppImage",
+          "proof": "minisign"
+        },
+        {
+          "component": "app",
+          "variant": "tauri",
+          "target": "linux-amd64-deb",
+          "name": "DezirClip_0.3.0_amd64.deb",
+          "proof": "minisign"
+        },
+        {
+          "component": "app",
+          "variant": "tauri",
+          "target": "linux-amd64-rpm",
+          "name": "DezirClip-0.3.0-1.x86_64.rpm",
+          "proof": "minisign"
+        },
+        {
+          "component": "app",
+          "variant": "mygo",
+          "target": "windows-amd64-setup",
+          "name": "DezirClip-v0.3.0-windows-x64-MyGo-setup.exe",
+          "proof": "minisign"
+        },
+        {
+          "component": "app",
+          "variant": "mygo",
+          "target": "linux-amd64-appimage",
+          "name": "DezirClip-MyGo_0.3.0_amd64.AppImage",
+          "proof": "minisign"
+        },
+        {
+          "component": "app",
+          "variant": "mygo",
+          "target": "linux-amd64-deb",
+          "name": "DezirClip-MyGo_0.3.0_amd64.deb",
+          "proof": "minisign"
+        },
+        {
+          "component": "app",
+          "variant": "mygo",
+          "target": "linux-amd64-rpm",
+          "name": "DezirClip-MyGo-0.3.0-1.x86_64.rpm",
+          "proof": "minisign"
+        },
+        {
+          "component": "app",
+          "variant": "mygo",
+          "target": "darwin-amd64-dmg",
+          "name": "DezirClip-MyGo_0.3.0_x86_64.dmg",
+          "proof": "minisign"
+        },
+        {
+          "component": "cli",
+          "variant": "dzc",
+          "target": "linux-amd64-portable",
+          "name": "dzc-0.3.0-linux-x86_64.tar.gz",
+          "proof": "sha256"
+        },
+        {
+          "component": "cli",
+          "variant": "dzc",
+          "target": "windows-amd64-portable",
+          "name": "dzc-0.3.0-windows-x86_64.zip",
+          "proof": "sha256"
+        },
+        {
+          "component": "app",
+          "variant": "tauri",
+          "target": "windows-arm64-setup",
+          "name": "DezirClip_0.3.0_arm64-setup.exe",
+          "proof": "minisign"
+        },
+        {
+          "component": "app",
+          "variant": "tauri",
+          "target": "linux-arm64-appimage",
+          "name": "DezirClip_0.3.0_aarch64.AppImage",
+          "proof": "minisign"
+        },
+        {
+          "component": "app",
+          "variant": "tauri",
+          "target": "linux-arm64-deb",
+          "name": "DezirClip_0.3.0_arm64.deb",
+          "proof": "minisign"
+        },
+        {
+          "component": "app",
+          "variant": "tauri",
+          "target": "linux-arm64-rpm",
+          "name": "DezirClip-0.3.0-1.aarch64.rpm",
+          "proof": "minisign"
+        },
+        {
+          "component": "app",
+          "variant": "mygo",
+          "target": "windows-arm64-setup",
+          "name": "DezirClip-v0.3.0-windows-arm64-MyGo-setup.exe",
+          "proof": "minisign"
+        },
+        {
+          "component": "app",
+          "variant": "mygo",
+          "target": "linux-arm64-appimage",
+          "name": "DezirClip-MyGo_0.3.0_aarch64.AppImage",
+          "proof": "minisign"
+        },
+        {
+          "component": "app",
+          "variant": "mygo",
+          "target": "linux-arm64-deb",
+          "name": "DezirClip-MyGo_0.3.0_arm64.deb",
+          "proof": "minisign"
+        },
+        {
+          "component": "app",
+          "variant": "mygo",
+          "target": "linux-arm64-rpm",
+          "name": "DezirClip-MyGo-0.3.0-1.aarch64.rpm",
+          "proof": "minisign"
+        },
+        {
+          "component": "app",
+          "variant": "mygo",
+          "target": "darwin-arm64-dmg",
+          "name": "DezirClip-MyGo_0.3.0_aarch64.dmg",
+          "proof": "minisign"
+        },
+        {
+          "component": "cli",
+          "variant": "dzc",
+          "target": "linux-arm64-portable",
+          "name": "dzc-0.3.0-linux-aarch64.tar.gz",
+          "proof": "sha256"
+        },
+        {
+          "component": "cli",
+          "variant": "dzc",
+          "target": "windows-arm64-portable",
+          "name": "dzc-0.3.0-windows-aarch64.zip",
+          "proof": "sha256"
+        },
+        {
+          "component": "app",
+          "variant": "tauri",
+          "target": "linux-amd64-managed",
+          "name": "dezirclip-bin-0.3.0-1-x86_64.pkg.tar.zst",
+          "proof": "github"
+        },
+        {
+          "component": "app",
+          "variant": "mygo",
+          "target": "linux-amd64-managed",
+          "name": "dezirclip-mygo-bin-0.3.0-1-x86_64.pkg.tar.zst",
+          "proof": "github"
+        }
+      ],
+      "channel": {
+        "name": "stable-previous-944238088-a93d5b6ec7636625f511a66977dff54225be84672873e8acd9da86707433c698.json",
+        "size": 10953,
+        "sha256": "24e498ae4cfa59569af511aef3eba1f30c9e36324065771f94a6bdf2608c5df0"
+      },
+      "publicKey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDVGMTkzNzRFREU0MUIyN0EKUldSNnNrSGVUamNaWDhYd3FiTDNld1l6U0dvaUY5TTZnS09JK21JRWlMVTBzWmhRSkoxR1VVY20K"
+    }
+  ]
+}

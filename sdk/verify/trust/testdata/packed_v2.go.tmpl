@@ -1,0 +1,163 @@
+// This test runs only in verify.mjs's generated desktop client. The locally
+// built minimal candidate is parsed as data. Its program is never launched.
+package main
+
+import (
+	"bytes"
+	"encoding/json"
+	"io"
+	"net/http"
+	"os"
+	"path/filepath"
+	"runtime"
+	"strings"
+	"sync/atomic"
+	"testing"
+	"time"
+
+	"github.com/qiyuanhuakai/demo-minimal/internal/app"
+	update "github.com/qiyuanhuakai/dezirosdk/sdk"
+	v "github.com/qiyuanhuakai/dezirosdk/sdk/verify"
+)
+
+func TestPackedV2(t *testing.T) {
+	var spec struct {
+		Version string
+		Objects map[string]string
+		Targets []struct {
+			Target string
+			Asset  v.Asset
+		}
+	}
+	raw, err := os.ReadFile("trial-input.json")
+	if err != nil || json.Unmarshal(raw, &spec) != nil || len(spec.Targets) != 6 || len(spec.Objects) != 10 {
+		t.Fatal("incomplete local trial", err)
+	}
+	target := runtime.GOOS + "-" + runtime.GOARCH + "-portable"
+	var expected v.Asset
+	for _, item := range spec.Targets {
+		if item.Target == target {
+			expected = item.Asset
+		}
+	}
+	if !expected.Valid() || product.UpdateProtocol != "v2" || len(product.TrustRoot) == 0 {
+		t.Fatal("no matching target or missing root")
+	}
+	cfg := product
+	cfg.Version = "0.0.1"
+	roots := "https://deziro.qiyuaner.moe/updates/v2/" + product.ID + "/roots/2.root.json"
+	assetURL := "https://github.com/qiyuanhuakai/" + product.ID + "/releases/download/" + spec.Version + "/" + expected.Name
+	cache, state := t.TempDir(), t.TempDir()
+	settings := filepath.Join(t.TempDir(), "settings.json")
+	for round, corrupt := range []bool{false, true, false, false} {
+		var downloads atomic.Int32
+		rt := fakeHTTP(func(req *http.Request) (*http.Response, error) {
+			url := req.URL.String()
+			if req.Method != "GET" {
+				t.Errorf("unexpected method %s", req.Method)
+			}
+			if url == roots {
+				return &http.Response{StatusCode: 404, Header: http.Header{}, Body: http.NoBody}, nil
+			}
+			path, found := spec.Objects[url]
+			if !found || strings.HasPrefix(url, "https://github.com/") && url != assetURL {
+				t.Errorf("unlisted request %s", url)
+				return &http.Response{StatusCode: 404, Header: http.Header{}, Body: http.NoBody}, nil
+			}
+			data, err := os.ReadFile(path)
+			if err != nil {
+				return nil, err
+			}
+			if url == assetURL {
+				downloads.Add(1)
+				if corrupt {
+					data[len(data)/2] ^= 1
+				}
+			}
+			return &http.Response{StatusCode: 200, ContentLength: int64(len(data)), Header: http.Header{}, Body: io.NopCloser(bytes.NewReader(data))}, nil
+		})
+		c := app.Model{Config: cfg, Cache: cache, SettingsPath: settings, StateDir: state, Client: update.Client{Transport: rt}}.Start()
+		t.Cleanup(func() { c.Close(); c.Drain() })
+		wait := func() app.State {
+			t.Helper()
+			until := time.Now().Add(45 * time.Second)
+			for c.Snapshot().CanCancel && time.Now().Before(until) {
+				time.Sleep(time.Millisecond * 5)
+			}
+			st := c.Snapshot()
+			if st.CanCancel || st.CanInstall {
+				t.Fatal(st)
+			}
+			return st
+		}
+		next := func(a app.Action) app.State {
+			t.Helper()
+			if err := c.Dispatch(t.Context(), a); err != nil {
+				t.Fatal(a, err, c.Snapshot())
+			}
+			return wait()
+		}
+		if err := c.OnLaunch(t.Context()); err != nil {
+			t.Fatal(err)
+		}
+		st := wait()
+		if round == 0 || round == 3 {
+			if round == 0 {
+				if st.Phase != "ready" || st.Updates.StartupMode() != app.ManualOnly {
+					t.Fatal(st)
+				}
+				next(app.StageAtStart)
+			} else if st.Phase != "deferred" || st.CanDownload || st.CanReveal || st.Deferred.Version != spec.Version {
+				t.Fatal(st)
+			}
+			checked := next(app.Check)
+			if checked.Code != v.OK || checked.Candidate != spec.Version || !checked.CanDownload || checked.CanReveal || downloads.Load() != 0 {
+				t.Fatal(checked)
+			}
+			if round == 3 {
+				next(app.RestoreVersion)
+				c.Drain()
+				if downloads.Load() != 0 {
+					t.Fatal("suppressed release was fetched")
+				}
+				continue
+			}
+			st = next(app.Download)
+		}
+		if downloads.Load() != 1 {
+			t.Fatal("unexpected downloads", downloads.Load())
+		}
+		file, err := c.DisplayPath()
+		if corrupt {
+			if err == nil || file != "" || st.Code != v.DigestMismatch || st.CanReveal {
+				t.Fatal("unexpected corrupted download", st)
+			}
+		} else {
+			if err != nil || !st.CanReveal || st.Code != v.OK || st.Phase != "staged" {
+				t.Fatal(st, err)
+			}
+			b, err := os.ReadFile(file)
+			if err != nil || int64(len(b)) != expected.Size || v.Digest(b) != expected.SHA256 {
+				t.Fatal("wrong download", err)
+			}
+			if round == 2 {
+				if !st.CanDefer || next(app.SkipVersion).Phase != "deferred" {
+					t.Fatal(st)
+				}
+				if _, e := os.Stat(file); !os.IsNotExist(e) {
+					t.Fatal("skip retained staged file", e)
+				}
+			}
+		}
+		c.Close()
+		c.Drain()
+		if file != "" {
+			if _, err := os.Lstat(file); !os.IsNotExist(err) {
+				t.Fatal("retained cache after exit")
+			}
+		}
+		if r, err := update.DefaultCachePolicy().Prune(t.Context(), cache); err != nil || r != (update.CacheReport{}) {
+			t.Fatal("staging not cleaned", r, err)
+		}
+	}
+}
