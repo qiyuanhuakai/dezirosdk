@@ -5,7 +5,7 @@
 ## 当前可以使用什么
 
 - [v0.2.0-dev.2](https://github.com/qiyuanhuakai/dezirosdk/releases/tag/v0.2.0-dev.2) 的仓库标签和 `sdk/v0.2.0-dev.2` 指向同一份 [GitHub 签名提交](https://github.com/qiyuanhuakai/dezirosdk/commit/732135f8aba2a61e9c5a7f3828f1d8bda4057bb8)。已通过公共 Go 模块代理和直连解析，模块校验和为 `h1:6Mg0cb4suymOZYPmd6JUh1KbVy4UCT6+g0MrMH99uow=`。[跨平台 CI](https://github.com/qiyuanhuakai/dezirosdk/actions/runs/52142177691) 和 [发布构建](https://github.com/qiyuanhuakai/dezirosdk/actions/runs/52142211625) 通过。
-- [Canvas v0.1.1](https://github.com/qiyuanhuakai/dezirocanvas/releases/tag/v0.1.1) 已使用固定的 SDK 模块正式发布。[官网](https://deziro.qiyuaner.moe/#dezirocanvas)已提供六个便携包和[签名更新目录](https://deziro.qiyuaner.moe/updates/v2/dezirocanvas/timestamp.json)。[首次上线记录](RELEASE.md)列出部署、读回和问题定位方法。
+- [Canvas v0.1.2](https://github.com/qiyuanhuakai/dezirocanvas/releases/tag/v0.1.2) 已沿用正式信任根发布。[官网](https://deziro.qiyuaner.moe/#dezirocanvas)提供六个便携包和[签名更新目录](https://deziro.qiyuaner.moe/updates/v2/dezirocanvas/timestamp.json)。Windows 与 Linux x64 的 v0.1.1 原版已接受序号 2，下载并校验 v0.1.2。保留下载包并手动启动新版后，再次检查确认已是最新。[验收范围](CANVAS.md)与[发布记录](RELEASE.md)分列两代正式程序和六目标面板测试。
 - [v0.2.0-dev.1](https://github.com/qiyuanhuakai/dezirosdk/releases/tag/v0.2.0-dev.1) 已通过 Go 公共代理和 GitHub 直连获取验证。仓库标签和 `sdk/v0.2.0-dev.1` 都指向 [61f25f4](https://github.com/qiyuanhuakai/dezirosdk/commit/61f25f4cd84042b2c4ffcb0aff373fd1b72d769c)。独立工程已验证 `sdk/portable` 和 `sdk/cmd/dz`，模块校验和为 `h1:gaodrYoEBKVF0tHffCrJA/UXTVL5+K462PUgKPU+XWw=`。
 - Starter 及由它生成的工程已升级到 [ui-native v0.10.2](https://github.com/qiyuanhuakai/deziro-ui/releases/tag/v0.10.2) 与 MyGo v1.0.0-beta.17。更新核心不依赖 MyGo 或界面模块。
 - 0.2.0-dev.1 修复了经过符号链接时 `dz new` 和 `dz pack` 对 Go 工作区的路径处理。Windows 在目录被短暂占用时会重试移动，总退避时间最多 630 毫秒，仍然拒绝覆盖已有目标。见[工作区回归测试](../sdk/internal/project/module_test.go)、[打包测试](../sdk/internal/packaging/build_test.go)和[Windows 占用测试](../sdk/internal/fsx/movenew_windows_test.go)。
@@ -18,7 +18,7 @@
 | --- | --- | --- |
 | M0 固化基线 | 原型 ZIP 逐字节指纹、9 个可重放差异、6 个产品向量和固定的公开附件记录 | 原型重放需另行提供原始 ZIP |
 | M1 统一核心 | `verify` 包驱动签发前检查、Go API、CLI 和官网目录构建。Canvas 已在正式构建中使用，R03、R04、R07 已有回归 | 其他产品逐个核定策略和接入范围 |
-| M2 可信发布 | [统一入口](RELEASE.md)核对 TUF、制品和 GitHub 托管构建证明，完成 Canvas 首次[有条件晋级](https://github.com/qiyuanhuakai/deziro-release/commit/b06f4f4c92fc4f32674c042a45e638db9abcae1f)、官网部署及回读。根和日常签发角色分开保管 | 真实续签、其他产品的生产策略、跨账户恢复及正式换根演练 |
+| M2 可信发布 | [统一入口](RELEASE.md)核对 TUF、制品和 GitHub 托管构建证明。Canvas 已完成两次有条件晋级、官网部署、回读及[序号 1 到 2 的客户端迁移](https://github.com/qiyuanhuakai/deziro-release/commit/a6bbe121330180fa1ecf5db899652136c45866a3)。根和日常签发角色分开保管 | 同版本正式续签、其他产品的生产策略、跨账户恢复及正式换根演练 |
 | M3 应用与模板 | 6 个预设、组合工程、独立模块模式、[启动检查与下载偏好](PREFERENCES.md)、多文档、[Starter 离线演练](../preview/lab-result.png)、[应用打包](BUILD.md)、[Windows 和 Linux 隐藏窗口](PLATFORMS.md) | 发布稳定版 Go 模块以及各平台可见桌面、快捷键、托盘和辅助功能验收 |
 | M4 安装协调 | [六目标只读管道交接](TRIAL.md)、[实例锁与 16 个重启恢复场景](LIFECYCLE.md)、已签名的 MyGo 清单、Slides 证明、Menu Sigstore、Transito universal、DezirClip 两份稳定通道与[迁移向导](../preview/migration.png) | 安装归属、宿主排他锁、实际安装、启动确认和回滚尚未投入产品运行 |
 | M5 分发扩展 | 直连和受控回退、[同会话续传](PROTOCOL.md#同一会话内的续传)、公开 GitHub 附件的范围请求实测、包管理器制品的只读验证 | 真实第三方线路、跨重启续传、系统包管理器和商店交接 |
@@ -33,7 +33,7 @@
 | R02 | [官网构建](../sdk/internal/site/build_test.go) 拒绝全过期目录，仅保留经重新校验的有效旧数据 | 生产回读使用受保护历史。过期旧目录不可继续使用 |
 | R03 | [共享校验](../sdk/verify/engine_test.go) 和 [跨入口测试](../sdk/cmd/dz/contract_test.go) 一致拒绝 `v01.0.0` | 已在本地关闭 |
 | R04 | 所有条目均由共享解析器核验。错误的 MyGo 文件名会阻止整份产品目录晋级 | 已在本地关闭 |
-| R05 | [只读归档检查](../sdk/verify/artifact/archive_test.go) 核对 PE、ELF、Mach-O 和通用切片。[Canvas 复验](CANVAS.md) 已复现 v0.1.1 六个主程序的字节并核对 86 个随附文件条目 | v0.1.0 的 3 个程序仍带 `+dirty`，旧版不会纳入应用内更新。后续版本均须提交独立来源证明并通过六目标核验 |
+| R05 | [只读归档检查](../sdk/verify/artifact/archive_test.go) 核对 PE、ELF、Mach-O 和通用切片。[Canvas 复验](CANVAS.md) 已逐版本复现 v0.1.1 和 v0.1.2 的六个主程序，每版核对 86 个随附文件条目 | v0.1.0 的 3 个程序仍带 `+dirty`，旧版不会纳入应用内更新。后续版本均须提交独立来源证明并通过六目标核验 |
 | R06 | [状态检查](../sdk/internal/site/build_test.go) 区分待启用、启用和停用，启用后缺少目录会拒绝空部署 | 静态官网可只发布营销页面，前提是无启用产品、无目录输入或输出 |
 | R07 | [生成器](../sdk/internal/project/plan_test.go) 拒绝设备保留名、非法模块路径和已有目标。生成或编译失败不残留半成品 | 已在本地关闭 |
 | R08 | [本地签发账本](../sdk/internal/release/ledger_test.go) 跨空输出目录约束同版本身份。[已受信历史](../sdk/verify/trust/store_test.go) 保护入口、提交和摘要。[本机指针](../sdk/internal/rehearsal/run_test.go) 拦截过时的并发写入 | [生产账本](RELEASE.md)已改用受保护历史和原子提交。旧的本地演练仍依赖本地状态，无法代替生产历史 |
@@ -55,6 +55,6 @@
 
 ## 下一批验收
 
-- Canvas 首次快照有效至 `2027-01-26T18:04:10Z`。在到期前至少一周复核当前有效期、验证同版本续签及客户端从序号 1 到下一序号的迁移。保留 v0.1.0 的旧样本。
+- Canvas 第 2 次发布的时间戳有效至 `2027-01-27T03:25:28Z`。以最新只读校验返回的 `validUntil` 为准。若仍是同一版，提前一周复核并完成同版续签。下次产品发布需复测进度刷新时取消下载、macOS 与 ARM64 的两代正式程序交接。
 - DezirClip 已核对 [v0.3.3 末版及两个稳定通道](evidence/clip-v0.3.3.json)，通过六个 MyGo 制品的[单文件验签](DEZIRCLIP.md#校验一个下载文件)和 [v0.3.2 与 v0.3.3 原版 Go 和 Rust 判断代码回放](DEZIRCLIP.md)。[取样](DEZIRCLIP.md#采集公开索引)包含旧预览通道。套件可[离线生成 Native 索引](DEZIRCLIP.md#离线生成-native-索引)，下一次发布仍需实际候选文件、发布方晋级与独立测试用户的数据保留和回退验收。
 - 继续核对官网已部署快照和客户端接受的序号。下一项是 Transito 的 MyGo 和包管理器路径，再根据两个产品的实际重复代码划分公共应用运行时。保持 deziro-ui 独立。

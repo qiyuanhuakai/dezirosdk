@@ -1,5 +1,29 @@
 # DeziroCanvas 便携包与源码复现
 
+## v0.1.1 到 v0.1.2 的实际更新
+
+2026 年 12 月 28 日，[v0.1.2](https://github.com/qiyuanhuakai/dezirocanvas/releases/tag/v0.1.2) 使用 [b6738b8](https://github.com/qiyuanhuakai/dezirocanvas/commit/b6738b8f5f5ebf38b9daa5efb25791ab96d4d62f) 和 SDK v0.2.0-dev.2 发布。[正式构建](https://github.com/qiyuanhuakai/dezirocanvas/actions/runs/52214558850)覆盖六个便携包和校验清单。公开的八个附件已匿名取回并核对。Windows、Ubuntu 分别从相同标签独立重建，六个程序均与正式包中的程序逐字节匹配，另核对 86 个随包文件条目。Windows 两种架构的文件版本、产品版本均为 0.1.2。
+
+| 范围 | 操作和结果 |
+| --- | --- |
+| Windows x64 和 Ubuntu x64 隔离桌面 | 官网更新前，用 v0.1.1 发行程序检查并保存序号 1。同一测试配置再次检查时接受序号 2，下载对应正式包。复制下载包、退出旧版、完整解压并启动 v0.1.2，再次检查确认已是最新。两个版本的历史均保留 |
+| 文件定位与清理 | Ubuntu 在独立 X11 桌面中实际打开 Nautilus 并选中归档。Windows 直接保留已验证的下载副本。两端退出均清理临时包，保留的副本与正式附件 SHA-256 一致 |
+| Linux 中文界面 | 系统中文字体数为 0 时，旧版可在设置里切到 English，再滚动到底部点击 Check for updates。新版内置后备字体，中文工具栏、设置、更新操作均可读，书写和撤销正常 |
+| [六个原生任务](https://github.com/qiyuanhuakai/dezirocanvas/actions/runs/52217592660) | Windows、Linux、macOS 的 amd64 和 arm64 使用新版更新面板模拟当前版本为 0.1.1，实际访问官网、下载、校验、检查交给显示文件回调的路径并验证清理。macOS 和 ARM64 尚未运行两代完整发行程序 |
+
+**已知问题**　旧版 Windows 实测中，若进度刷新发生在按下与松开「取消」之间，操作可能丢失。v0.1.2 的界面代码也能复现。请确认状态已变成「已取消」。临时包不会自动安装。验收覆盖手动保留便携包并启动新版，未启用自动替换、重启或回滚。
+
+下表的摘要对应解压后的程序。压缩包请另用 [v0.1.2 的校验清单](https://github.com/qiyuanhuakai/dezirocanvas/releases/download/v0.1.2/SHA256SUMS.txt) 和同版 `provenance.sigstore.json` 核对。更新元数据见[发布记录](RELEASE.md)。
+
+| 目标 | 主程序 SHA-256 |
+| --- | --- |
+| windows-amd64 | `9ac6e2dafed8e992b0d67d131cbaa100b34a6f01857672de9be09693996fdaa0` |
+| windows-arm64 | `506d259b336d950ae6bfbc4ef8469a4587bea8c860c88c208c9fc12fc3d9b8fc` |
+| linux-amd64 | `c50e19d9e1d721489995912ba3ee146ea7486e2ad871985fdcb03063b148b9b9` |
+| linux-arm64 | `13c5b45fe642efc761fc112043cca90ad27bcb76d1cf6942ba9c7f328d7b279a` |
+| darwin-amd64 | `eab60f8ca8d501eee3fc5e2d4815e24e965770b85c82a02c2cb17100eb5e5bf1` |
+| darwin-arm64 | `8c1138b0ec6ab02b18000f456e69e2fae34c05224efff2a960944fb0987d19e4` |
+
 ## v0.1.1 首次正式接入
 
 [六个公开归档](https://github.com/qiyuanhuakai/dezirocanvas/releases/tag/v0.1.1)都包含干净的 [04caac1](https://github.com/qiyuanhuakai/dezirocanvas/tree/04caac148a759320a8177c1cb396707451d81279) 构建信息，包含早期的 [8050d53](https://github.com/qiyuanhuakai/dezirocanvas/commit/8050d53f5eabb2bef02dc7da28184b3a4086a5ba) 修复。应用固定使用 `sdk@v0.2.0-dev.2`。六个压缩包和校验表共用一份 [GitHub Actions 来源证明](https://github.com/qiyuanhuakai/dezirocanvas/actions/runs/52147804370)。[发布校验](RELEASE.md)另外检查签名目录和各包中的实际程序。

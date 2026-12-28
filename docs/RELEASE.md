@@ -2,6 +2,14 @@
 
 Canvas 是第一个便携应用。生产校验只有一个入口，即 `dz verify --workspace . --profile release`。目录验签、附件检查、来源证明和受保护历史由一次调用收集。普通调用只读。增加 `--out` 可以在全新位置生成已批准的官网更新目录。只有带 `--candidate` 和 `--promote` 的调用才可能写入历史。
 
+## 第 2 次发布与期限复查
+
+2026 年 12 月 28 日，[Canvas v0.1.2](https://github.com/qiyuanhuakai/dezirocanvas/releases/tag/v0.1.2) 使用原有的更新公钥和初始信任根。生产校验核对了 26 条证据，在序号 1 的受保护提交上[有条件晋级至序号 2](https://github.com/qiyuanhuakai/deziro-release/commit/a6bbe121330180fa1ecf5db899652136c45866a3)。[Pages 部署](https://github.com/qiyuanhuakai/deziro/actions/runs/52217450262)后读回的五个更新文件与独立生成结果相同。[两个正式客户端的交接](CANVAS.md)覆盖 Windows 和 Linux x64。
+
+序号 2 的快照 SHA-256 为 `875b229485da38a52b9f8c3844496e274c71bf5c885ed6a18888a2fd53c4ef20`。本次最早到期的是时间戳，截止 `2027-01-27T03:25:28Z`，即北京时间 2027 年 1 月 27 日 11:25:28。序号 1 的期限不再决定最新目录的有效性。复核时请按[只读验证步骤](#现在可以验证什么)读取最新账本，查看获批产品的 `decision.validUntil`。历史日期不能代替实际校验。
+
+有效期限制客户端接受旧目录的时间，防止镜像长期隐藏新版，见 [TUF 角色及有效期](https://theupdateframework.io/docs/metadata/)。本地程序不会因目录过期停用。用两份真实签名目录和 SDK 的可注入时间验证，序号 1 过期后一秒仍能刷新到序号 2。序号 2 到期前一秒可发现新版，达到截止时间时相同目录返回 `EXPIRED` 并保留最后的有效记录。版号不变时只需为同一批附件续签元数据，无需重打程序。
+
 ## 首次上线记录
 
 2026 年 12 月 27 日（UTC），[Canvas v0.1.1](https://github.com/qiyuanhuakai/dezirocanvas/releases/tag/v0.1.1) 使用 [SDK v0.2.0-dev.2](https://github.com/qiyuanhuakai/dezirosdk/releases/tag/v0.2.0-dev.2) 完成第一次生产晋级。下列值用于复核当时的状态。日常检查请读取最新受保护历史。
@@ -10,7 +18,7 @@ Canvas 是第一个便携应用。生产校验只有一个入口，即 `dz verif
 | --- | --- |
 | 构建 | [六目标验证](https://github.com/qiyuanhuakai/dezirocanvas/actions/runs/52146458311) 与[标签构建](https://github.com/qiyuanhuakai/dezirocanvas/actions/runs/52147804370)来自同一份签名提交。另见[独立重建](CANVAS.md) |
 | 公开根 | [初始根](../site/update-roots/dezirocanvas.json) SHA-256 为 `249ff00a582f027657c4fd7d8bdf9e1000eff16363cb627372819db80914c5fc` |
-| 快照 | 序号 1，[快照文件](https://deziro.qiyuaner.moe/updates/v2/dezirocanvas/1.snapshot.json) SHA-256 为 `fa8f7df5d2625b0448875d11cffe83e7c51bcb0c9f5afdaa51f04b1395de2774`。本次批准截至 `2027-01-26T18:04:10Z`，应至少提前七天核对续签 |
+| 快照 | 序号 1，[历史账本](https://github.com/qiyuanhuakai/deziro-release/blob/b06f4f4c92fc4f32674c042a45e638db9abcae1f/ledger.json)中的快照 SHA-256 为 `fa8f7df5d2625b0448875d11cffe83e7c51bcb0c9f5afdaa51f04b1395de2774`。首次批准的期限为 `2027-01-26T18:04:10Z`，已由序号 2 接续 |
 | 决定 | 一个产品获批，其余五个待启用。26 条证据由 7 条快照与目标记录、1 条账本记录及各 6 条实物、公开附件和构建证明组成 |
 | 晋级 | [批准提交](https://github.com/qiyuanhuakai/deziro-release/commit/b06f4f4c92fc4f32674c042a45e638db9abcae1f)直接接续固定起点。重复提交相同候选返回 `no_change / CURRENT`，历史未新增 |
 | 官网 | [部署记录](https://github.com/qiyuanhuakai/deziro/actions/runs/52150575496)已回读。v1 目录、v2 时间戳、快照、目标和按摘要命名的目录共五份文件与独立生成的输出逐字节一致 |
@@ -70,10 +78,10 @@ go -C sdk build -trimpath -o ../build/dzsign.exe ./cmd/dzsign
 
 ## 版本签发和晋级
 
-以 `v0.1.1` 为例。产品仓库的 `release.yml` 从干净标签构建六个归档，生成 `SHA256SUMS.txt` 和 `provenance.sigstore.json`。先将这八个文件放到独立的 `build/canvas-assets`，目录中不要放日志、其他版本或私钥。签名工具会在读取日常密钥前检查标签和来源。仅将核对过的同一批文件发布到产品的 GitHub Release。公开回读完成后，更新目录才允许晋级。
+以 `v0.1.2` 为例。产品仓库的 `release.yml` 从干净标签构建六个归档，生成 `SHA256SUMS.txt` 和 `provenance.sigstore.json`。先将这八个文件放到独立的 `build/canvas-assets`，目录中不要放日志、其他版本或私钥。签名工具会在读取日常密钥前检查标签和来源。仅将核对过的同一批文件发布到产品的 GitHub Release。公开回读完成后，更新目录才允许晋级。下列命令会实际签发，请先核对计划发布或续签的标签。
 
 ~~~powershell
-$tag = 'v0.1.1'
+$tag = 'v0.1.2'
 $candidate = 'build/candidate-' + [guid]::NewGuid().ToString('N')
 $issue = & ./build/dzsign.exe issue --tag $tag --artifacts build/canvas-assets --out $candidate
 if ($LASTEXITCODE -ne 0) { throw 'Signing stopped' }
@@ -95,7 +103,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Inspect committed history before deploying' }
 
 **续签周期**　根有效期五年，目录和目标六个月，快照三个月，时间戳三十天。按最早失效时间管理，建议提前七天用同一批归档重新签发并晋级，随后检查 Pages 的新序号。保留原标签。单独重跑官网构建不会延长有效期。若已经过期，本地应用仍可用，更新暂停至有效目录恢复。
 
-续签前可使用 `gh release download v0.1.1 --repo qiyuanhuakai/dezirocanvas --dir build/canvas-assets` 在新目录取回原附件。请先确认这是当前批准的版本。不得重复 `init`，不得重新构建同一版本。签名回执的 `validUntil` 是本次可用期的截止时间。若发布方已换版本，改用新的批准标签。
+续签前先核对当前批准的版本。将 `$tag` 设为该版本后，用 `gh release download $tag --repo qiyuanhuakai/dezirocanvas --dir build/canvas-assets` 在新目录取回原附件。不得重复 `init`，不得重新构建同一版本。签名回执的 `validUntil` 是本次可用期的截止时间。若发布方已换版本，改用新的批准标签。
 
 账本成功读回后，在[官网工作流](https://github.com/qiyuanhuakai/deziro/actions/workflows/pages.yml)触发一次部署。核对 `https://deziro.qiyuaner.moe/updates/v2/dezirocanvas/timestamp.json` 和本次候选中的 `timestamp.json` 完全相同，再用受信客户端检查。若网站尚未更新，优先检查部署记录与缓存，避免重复签发。[签名回归](../sdk/internal/signing/vault_windows_test.go)用独立临时密钥验证了失效后的同版本续签、换包拒绝和未完成导出的序号保留。
 

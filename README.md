@@ -34,11 +34,11 @@ go -C ../my-notes run . -tools
 go get github.com/qiyuanhuakai/dezirosdk/sdk/portable@v0.2.0-dev.2
 ~~~
 
-[DeziroCanvas v0.1.1](https://github.com/qiyuanhuakai/dezirocanvas/releases/tag/v0.1.1) 已在正式构建中使用此模块。v0.1.0 用户请先从[官网](https://deziro.qiyuaner.moe/#dezirocanvas)手动下载并完整解压到新目录。从 v0.1.1 起可在「设置 → 软件更新」检查更新、下载并校验、显示文件。退出或重新检查前，请将临时包复制或解压到别处。程序替换由用户完成。
+[DeziroCanvas v0.1.2](https://github.com/qiyuanhuakai/dezirocanvas/releases/tag/v0.1.2) 沿用 v0.1.1 的 SDK、更新公钥和信任根。Windows 和 Linux x64 已用两个正式版完成[跨版本更新验收](docs/CANVAS.md)。在「设置 → 软件更新」检查更新、下载并校验，点击「显示文件」。**先复制或解压下载包，再退出旧版。** 退出或重新检查会清除临时包。请手动启动新目录中的程序。v0.1.0 用户请先到[官网](https://deziro.qiyuaner.moe/#dezirocanvas)下载。
 
 已有应用可以按需接入。[产品试点](docs/PILOTS.md)保留旧版 Canvas 的实验入口和 Transito 的 MyGo 接入示例。Transito 的正式更新通道保持原样。
 
-**Canvas 复验**　v0.1.1 的 6 个主程序均可由干净的标签源码逐字节复现。v0.1.0 的 3 个 `+dirty` 标记保留为回归样本。[阅读对照实验](docs/CANVAS.md)
+**Canvas 复验**　v0.1.1 和 v0.1.2 各自的 6 个主程序均可从对应标签源码逐字节复现。v0.1.0 的 3 个 `+dirty` 标记保留为回归样本。[阅读对照实验](docs/CANVAS.md)
 
 **DezirClip 迁移**　[v0.3.3](https://github.com/qiyuanhuakai/dezirclip/releases/tag/v0.3.3) 是 Tauri 末版。旧 MyGo 先升到 v0.3.3，Tauri 用户按提示手动迁移。v0.4.0-rc.1 和 rc.2 已用真实发布包[验证 MyGo Native 预览通道](docs/DEZIRCLIP.md#复验已发布的-native-预览版)。v0.4.0 正式切换仍为演练。
 
